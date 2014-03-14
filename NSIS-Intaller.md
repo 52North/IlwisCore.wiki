@@ -17,4 +17,4 @@ also **download the Large string special build** here:
  * arguments: \V4 installer.nsi (\V4 for full verbosity on compiling and the script)
  * working directory: %{sourceDir}..\..\output\win32debug (a relative or absolute path that points to the target output directory (outside the bin subdir).)
 
-2. 
+Run(+Build&Deploy) should now build the the complete TestCases project and packs selectively relevant binaries into the installer executable.
