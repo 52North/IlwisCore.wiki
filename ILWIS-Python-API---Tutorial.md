@@ -7,54 +7,7 @@ The core/backend of the new ILWIS Objects is a general purpose GIS library writt
 
 Table of contents
 =================
-
-[About](#h.8530vkh996y3)
-
-[Table of contents](#h.asjktoqpkpz7)
-
-[Getting Started](#h.17ruyb6fczol)
-
-[Download](#h.u0wgu5xaalj0)
-
-[Installation](#h.8hg2tt3sq9xp)
-
-[Hello World](#h.yfxkfnf1puhx)
-
-[Input data: ILWIS3 feature dataset of the world countries](#h.t6jxtegj2pqs)
-
-[A first Hello-World-Python-script:](#h.h1zoq5nkuim3)
-
-[IlwisObject](#h.ujdm2gt0kozt)
-
-[Coverage](#h.kvp2l5x1nc53)
-
-[AttributTable](#h.h84hi7vxginv)
-
-[CoordinateSystem](#h.6qqlscpmi37h)
-
-[Vector data processing](#h.ueo8lpuv9gdb)
-
-[FeatureIterator](#h.6ioz1m962mb1)
-
-[Geometry](#h.hehqcx8h4rlx)
-
-[Raster data processing](#h.iuy9v7egemv)
-
-[Georeference](#h.hkn1hek5laec)
-
-[RasterIterator](#h.dg4x73basgft)
-
-[Box, Envelope, Coordinate, Pixel (PixelD), Size](#h.wq4ap8bg6drr)
-
-[Numpy](#h.gtcbwfeo09d8)
-
-[Operation](#h.vyw1u9c106en)
-
-[Raster operations](#h.86hamdzi2rjh)
-
-[Gridding (example)](#h.86hamdzi2rjh)
-
-* * * * *
+{:toc}
 
 Getting Started
 ===============
