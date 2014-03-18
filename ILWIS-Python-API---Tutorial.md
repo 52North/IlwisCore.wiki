@@ -7,7 +7,9 @@ The core/backend of the new ILWIS Objects is a general purpose GIS library writt
 
 Table of contents
 =================
-[Download & Installation](#Download & Installation)
+[Download & Installation](#download--installation)
+[Hello World](#hello-world)
+[IlwisObject](ilwisobject)
 
 Getting Started
 ===============
@@ -16,19 +18,16 @@ Download & Installation
 -----------------------
 
 1.  Python 3.3.3 (win32)
+** Download [http://www.python.org/ftp/python/3.3.3/python-3.3.3.msi](http://www.python.org/ftp/python/3.3.3/python-3.3.3.msi) and start the installer wizzard.
+** You might want to enable the option to add the Python installation directory to the PATH environment during installation.
+**  IDLE (Python GUI) might also be useful if you have no other Python IDE installed.
 
-1.  Download [http://www.python.org/ftp/python/3.3.3/python-3.3.3.msi](http://www.python.org/ftp/python/3.3.3/python-3.3.3.msi) and start the installer wizzard.
-2.  You might want to enable the option to add the Python installation directory to the PATH environment during installation.
-3.  IDLE (Python GUI) might also be useful if you have no other Python IDE installed.
+2.  ILWIS Objects Python extension
+** Download the ILWISObjects-alpha1-forPython3.3.3-32bit.exe from [https://github.com/52North/IlwisCore/releases/tag/v1.0-alpha1](https://github.com/52North/IlwisCore/releases/tag/v1.0-alpha1)
+** Follow the ILWIS Objects install wizard, you will be asked to select Python 3.3.3 installation directory, to configure the extension.
 
-1.  ILWIS Objects Python extension
-
-1.  Download the ILWISObjects-alpha1-forPython3.3.3-32bit.exe from [https://github.com/52North/IlwisCore/releases/tag/v1.0-alpha1](https://github.com/52North/IlwisCore/releases/tag/v1.0-alpha1)
-2.  Follow the ILWIS Objects install wizard, you will be asked to select Python 3.3.3 installation directory, to configure the extension.
-
-1.  ILWISObjects-HelloWorld.zip
-
-1.  Download from [https://github.com/52North/IlwisCore/releases/tag/v1.0-alpha1](https://github.com/52North/IlwisCore/releases/tag/v1.0-alpha1)
+3. ILWISObjects-HelloWorld.zip
+** Download from [https://github.com/52North/IlwisCore/releases/tag/v1.0-alpha1](https://github.com/52North/IlwisCore/releases/tag/v1.0-alpha1)
 
 Hello World
 ===========
