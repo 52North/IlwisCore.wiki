@@ -1,1 +1,1 @@
-tech document
+[[SWIG-Toolchain(C++_-_Python).svg]]
