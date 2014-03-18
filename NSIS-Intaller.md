@@ -14,7 +14,7 @@ also **download the Large string special build** here:
 
 2. The TestCases project now get an extra deploy step with the following settings:
  * command: `C:\Program Files\NSIS\makensis.exe` (or your custom path to makensis.exe)
- * arguments: `\V4 installer.nsi` (\V4 for full verbosity on compiling and the script)
- * working directory: `%{sourceDir}..\..\output\win32debug` (a relative or absolute path that points to the target output directory (outside the bin subdir).)
+ * arguments: `/V4 installer.nsi` (/V4 for full verbosity on compiling and the script)
+ * working directory: `%{buildDir}\..\..\output\win32debug` (a relative or absolute path that points to the target output directory (outside the bin subdir).)
 
 Run(+Build&Deploy) should now build the the complete TestCases project and packs selectively relevant binaries into the installer executable.
