@@ -1,1 +1,1 @@
-[[SWIG-Toolchain_CPP_Python.png]]
+[[SWIG-Toolchain(C++_-_Python).png]]
