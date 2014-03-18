@@ -7,9 +7,9 @@ The core/backend of the new ILWIS Objects is a general purpose GIS library writt
 
 Table of contents
 =================
-[Download & Installation](#download--installation)
-[Hello World](#hello-world)
-[IlwisObject](ilwisobject)
+[Download & Installation](#download--installation)   
+[Hello World](#hello-world)   
+[IlwisObject](#ilwisobject)   
 
 Getting Started
 ===============
