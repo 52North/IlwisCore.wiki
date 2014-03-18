@@ -111,7 +111,7 @@ For some cases it might not be enough to just create a wrapper class, this can b
 ### PyContainer
 
 In order to add a new tuple you need to add a new method to pycontainer. This method should look like this:
-```python
+```cpp
 bool setTupleItem(PyObject *tuple, int i, const <your type> value)
 	PyObject *v = <Python function for reading a value of this type>(value);
 	if (!v) {
@@ -128,7 +128,7 @@ The function you should use to get the pyobject are generally retrieved from PyL
 ### Pyerror
 
 Adding a new error type the python API is relatively simple. You simply add a new else if statement to the excisting if else loop in the `translate_exception_type` method of `pyerror` which should look like this:
-```python
+```cpp
 else if(typeid(e) == typeid(<your QT/Ilwis exception>)){
 	return <the corresponding python exception type>;
 }
@@ -140,7 +140,7 @@ You can find the possible python errors in the `errors.h` file inside your pytho
 ### Pyvariant
 
 If you want to extend the pyvariant file you need to add a method of the following make-up
-```python
+```cpp
 <corresponding QType> PyVariant::__<Python type>__(){
 if(!this->_data->canConvert(QVariant::<corresponding QType>))
 	throw std::domain_error(QString("PyVariant cannot convert '%1' to int").arg(this->_data->toString()).toStdString());
@@ -162,7 +162,7 @@ For certain classes it is required you edit the SWIG interface file within the P
 Currently we have a `to<Class>` function in a couple of the python API classes, these are needed to cast the `object*` pointer from the do method as mentioned before, which means extending the interface file is only needed when the particular class can be a return type of the do function.
 
 Python code that is going to be added has to be inserted in the relevant class, this can be done using the following code block:
-```python
+```cpp
 %extend pythonapi::<class to be inserted in> {
 %insert("python") %{<python code>%}}
 ```
@@ -173,7 +173,7 @@ This is mainly used to create typecasting possibilities within the python interf
 In this example we will explain how to add FeatureCoverage to the Python API. Obviously this class already has a wrapper class and is working correctly, but the example may be relevant.
 
 The first that has to be done is creating the header and the source file, following the correct naming method these files should be `pythonape_featurecoverage.h` and `pythonape_featurecoverage.c`. The first thing that should be done in the header file is creating a `typdef` of the actual featurecoverage class, you should however not import it. In our case:  
-```python
+```cpp
 namespace Ilwis {
     class FeatureCoverage;
     typedef IlwisData<FeatureCoverage> IFeatureCoverage;
@@ -181,7 +181,7 @@ namespace Ilwis {
 ```  
 Once this is done we start to work in the pythonapi namespace, in this namespace we have to define the feature coverage class, in certain cases it is possible we also need to define a return class if this is needed for some of the access methods we will add next. Our header now looks like this:
 
-```python
+```cpp
 namespace Ilwis {
     class FeatureCoverage;
     typedef IlwisData<FeatureCoverage> IFeatureCoverage;
@@ -192,7 +192,7 @@ namespace pythonapi {
 ```
 Next up is the adding of our access methods, because we want the python side of the code to able to actually use this class. Also important is a pointer to an instance of the actual Ilwis Featurecoverage, we need this to get the actual functionality inside our wrapper. Which access methods you add depends on the functionality you want the python API to have. In this example we implement 2 different constructors, a method to get a feature iterator of the coverage, a query for the feature count and a new feature function. Additionally we need to implement a toFeatureCoverage method in this example, this helps casting the `Object*` in the do function to the correct type. Our header now looks like this:
 
-```python
+```cpp
 namespace Ilwis {
 	class FeatureCoverage;
 	typedef IlwisData<FeatureCoverage> IFeatureCoverage;
