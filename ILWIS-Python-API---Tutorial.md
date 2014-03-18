@@ -129,7 +129,6 @@ columns = table.columns()  # ('column1','column2',...
 
 Where .recordCount() returns the number of records (rows) and .columnCount() the number of columns in the Table. In line 10 .columns() will return a tuple of column names (str). Instead of column names you can always also use its column index (unsigned integer).
 
-[](#)[](#)
 ```python
 <tbody>
 <tr>
@@ -138,7 +137,7 @@ Where .recordCount() returns the number of records (rows) and .columnCount() the
 </tr>
 </tbody>
 ```
-[](#)[](#)
+
 
 ```python
 column = table.column("iso_a2")
@@ -177,19 +176,11 @@ where the first argument defines the name and the second the DataType/Domain of 
 
 [](#)[](#)
 
-|CODE|DESCRIPTION|
-
-<tr class="even">
-<td align="left">text</td>
-<td align="left">strings</td>
-</tr>
-<tr class="odd">
-<td align="left">value</td>
-<td align="left">numeric values with variable step size fitting into a double (floating point)</td>
-</tr>
-<tr class="even">
-<td align="left">count</td>
-<td align="left">positive integer values from zero to 999999999</td>
+|CODE	|DESCRIPTION	|
+|-------|---------------|
+|text|strings|
+|value|numeric values with variable step size fitting into a double (floating point)|
+|count|positive integer values from zero to 999999999</td>
 </tr>
 <tr class="odd">
 <td align="left">integer</td>
