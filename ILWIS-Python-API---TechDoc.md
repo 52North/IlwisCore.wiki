@@ -36,7 +36,7 @@ Make sure the build directory is: `<your Ilwis>\projects\temp\core\Debug`
 1. Done, wheeeeeeee!
 
 #### Python
-The python API is compiled for python 3.0 and higher<sup>[1](#ref1), which means we recommend you install the most recent [version](http://www.python.org/getit/). Again it is recommended to do a full installation. It might also be useful to install a python editor for the creation and eventual running of test scripts.
+The python API is compiled for python 3.0 and higher<sup>[1](#ref1)</sup>, which means we recommend you install the most recent [version](http://www.python.org/getit/). Again it is recommended to do a full installation. It might also be useful to install a python editor for the creation and eventual running of test scripts.
 
 #### SWIG
 
