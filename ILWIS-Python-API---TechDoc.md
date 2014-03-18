@@ -36,7 +36,7 @@ Make sure the build directory is: `<your Ilwis>\projects\temp\core\Debug`
 1. Done, wheeeeeeee!
 
 #### Python
-The python API is compiled for python 3.0 and higher<sup>[1](#ref1)</sup>, which means we recommend you install the most recent [version](https://www.python.org/downloads/). Again it is recommended to do a full installation. It might also be useful to install a python editor for the creation and eventual running of test scripts.
+The python API is compiled for python 3.0 and higher<sup>[\[1\]](#ref1)</sup>, which means we recommend you install the most recent [version](https://www.python.org/downloads/). Again it is recommended to do a full installation. It might also be useful to install a python editor for the creation and eventual running of test scripts.
 
 #### SWIG
 
@@ -220,4 +220,4 @@ namespace pythonapi {
 The only thing left to do is the actual implementation of these access methods, and adding the relevant code to the swig interface file. A great example of this is in the source file the above example, `pythonapi_featurecoverage.c`.
 
 ### Footnotes
-<a name="ref1">[1]</a>: Not yet compiled with Py_LIMITED_API. See [Issue #25](https://github.com/52North/IlwisConnectors/issues/25).
+<a name="ref1">[1]</a>: Not yet compiled with `define Py_LIMITED_API` (stable ABI). See [Issue #25](https://github.com/52North/IlwisConnectors/issues/25).
