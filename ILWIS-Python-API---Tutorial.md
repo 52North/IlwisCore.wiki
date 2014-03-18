@@ -18,9 +18,9 @@ Download & Installation
 -----------------------
 
 1.  Python 3.3.3 (win32)
-** Download [http://www.python.org/ftp/python/3.3.3/python-3.3.3.msi](http://www.python.org/ftp/python/3.3.3/python-3.3.3.msi) and start the installer wizzard.
-** You might want to enable the option to add the Python installation directory to the PATH environment during installation.
-**  IDLE (Python GUI) might also be useful if you have no other Python IDE installed.
+1.1. Download [http://www.python.org/ftp/python/3.3.3/python-3.3.3.msi](http://www.python.org/ftp/python/3.3.3/python-3.3.3.msi) and start the installer wizzard.   
+1.2. You might want to enable the option to add the Python installation directory to the PATH environment during installation.
+1.3. IDLE (Python GUI) might also be useful if you have no other Python IDE installed.
 
 2.  ILWIS Objects Python extension
 ** Download the ILWISObjects-alpha1-forPython3.3.3-32bit.exe from [https://github.com/52North/IlwisCore/releases/tag/v1.0-alpha1](https://github.com/52North/IlwisCore/releases/tag/v1.0-alpha1)
@@ -45,8 +45,8 @@ A first ILWIS-Objects-Hello-World-Python-script (helloworld.py):
 [](#)[](#)
 
 <table>
-<col width="50%" />
-<col width="50%" />
+<col width="5%" />
+<col width="95%" />
 <tbody>
 <tr class="odd">
 <td align="left"><p>1234567</p></td>
