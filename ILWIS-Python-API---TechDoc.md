@@ -70,7 +70,7 @@ In this chapter the actual design behind the Python API is explained, as well as
 
 The python API is made using SWIG to wrap C++ headers, and this way generating a library usable by python code. It is however not as easy as it looks to wrap the ILWIS header files with SWIG. Because Python on windows is compiled using MSVC++ (Microsoft visual studio) and ILWIS is compiled using gcc for multiplatform purposes. This creates an interesting problem with headers during the SWIG compilation: MSVC imports the standard libraries because it gets called first, which causes gcc to not find its required libraries. This required us to create our own C++ header which tells SWIG exactly what to import from where.
 
-[[SWIG-Toolchain_CPP_Python.png]]
+[[SWIG-Toolchain(C++_-_Python).png]]
 
 *The layout of the Python API. Blue is python, green is QT gray is homemade*
 
@@ -244,4 +244,4 @@ namespace pythonapi {
 The only thing left to do is the actual implementation of these access methods, and adding the relevant code to the swig interface file. A great example of this is in the source file the above example, `pythonapi_featurecoverage.c`.
 
 ### Footnotes
-<a name="ref1">[1]</a>: Not yet compiled with Py_LIMITED_API. See [Issue #25](#25).
+<a name="ref1">[1]</a>: Not yet compiled with Py_LIMITED_API. See [Issue #25](https://github.com/52North/IlwisConnectors/issues/25).
