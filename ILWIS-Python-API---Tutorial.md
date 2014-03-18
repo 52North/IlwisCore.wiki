@@ -185,7 +185,7 @@ Adding a new column to the Table looks like this:
 table.addColumn("newCol", "value")
 ```
 
-where the first argument defines the name and the second the DataType/Domain of the new column. The codes of the following internal standard Domains can already <sup>[a](#cmnt_ref1)</sup><sup>[[b]](#cmnt_ref2)</sup>be used for column definitions:
+where the first argument defines the name and the second the DataType/Domain of the new column. The codes of the following internal standard Domains can already <sup>[a](#a_ref)</sup><sup>[b](#b_ref)</sup>be used for column definitions:
 
 CODE|DESCRIPTION
 ----|-----------
@@ -252,6 +252,7 @@ Raster operations
 Gridding (example)
 ------------------
 
-[a](#cmnt_ref1) implementation of Domain class for Python API is in planning
-
-[b](#cmnt_ref2) then you can create custom data types
+Footnotes
+=========
+<a name="a_ref">a</a>: implementation of Domain class for Python API is in planning  
+<a name="b_ref">b</a>: then you can create custom data types
