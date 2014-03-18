@@ -27,25 +27,25 @@ Download & Installation
 -----------------------
 1. **Python 3.3.3 (win32)**
     1. Download http://www.python.org/ftp/python/3.3.3/python-3.3.3.msi and start the installer wizzard.   
-    1. You might want to enable the option to add the Python installation directory to the PATH environment during installation.  
-    1. IDLE (Python GUI) might also be useful if you have no other Python IDE installed.
+    1. You might want to enable the option to add the Python installation directory to the **PATH environment** during installation.  
+    1. IDLE (Python GUI) might also be useful if you have no other **Python IDE** installed.
 
 1.  **ILWIS Objects Python extension**
-    1. Download the ILWISObjects-alpha1-forPython3.3.3-32bit.exe from https://github.com/52North/IlwisCore/releases/tag/v1.0-alpha1
-    2. Follow the ILWIS Objects install wizard, you will be asked to select Python 3.3.3 installation directory, to configure the extension.
+    1. Download the **ILWISObjects-alpha1-forPython3.3.3-32bit.exe** from https://github.com/52North/IlwisCore/releases/tag/v1.0-alpha3
+    2. Follow the **ILWIS Objects install wizard**, you will be asked to select Python 3.3.3 installation directory, to configure the extension.
 
 1. **ILWISObjects-HelloWorld.zip**   
 Download from https://github.com/52North/IlwisCore/releases/tag/v1.0-alpha3
 
 Hello World
 ===========
-The ILWISObjects-HelloWorld.zip archive contains the Python script (helloworld.py), which we go through here, plus the ILWIS3 feature dataset of the world countries. Please unzip everything before going on.
+The `ILWISObjects-HelloWorld.zip` archive contains the Python script (`helloworld.py`), which we go through here, plus the ILWIS3 feature dataset of the world countries. Please unzip everything before going on.
 
 Explaining the feature data set
 -------------------------------
 The ILWIS3 data format includes multiple files containing either meta or binary data, just like the famous Shapefile format. The multi-polygon geometries representing the world's countries are stored in `countries.mpa` (meta data) and  in `countries.mpz#` (binary data), whereas the feature attributes like name and population (`pop_est`) are stored in (attribute-)table files called countries.tbt (meta data) and `countries.tb#` (binary). In ILWIS each dataset is called by the meta data file name.
 
-A first ILWIS-Objects-Hello-World-Python-script (helloworld.py):
+A first ILWIS-Objects-Hello-World-Python-script (`helloworld.py`):
 ----------------------------------------------------------------
 ```python
 import ilwisobjects as ilwis
@@ -57,7 +57,7 @@ for country in world:
 print(sorted(population_ranking.items(), key=lambda x: x[1]))
 ```
 
-To run this script, please open it in IDLE (Python GUI), insert the path to the unzipped data folder into line 2 and hit F5 or \<Run\>\<Run module\>.
+To run this script, please open it in IDLE (Python GUI), insert the path to the unzipped data folder into line 2 and hit F5 or `<Run><Run module>`.
 
 This script should print the sorted list of tuples representing each country in a rank ordered by its population like:
 
