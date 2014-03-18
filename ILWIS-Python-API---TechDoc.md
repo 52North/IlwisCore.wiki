@@ -172,46 +172,25 @@ This is mainly used to create typecasting possibilities within the python interf
 
 In this example we will explain how to add FeatureCoverage to the Python API. Obviously this class already has a wrapper class and is working correctly, but the example may be relevant.
 
-The first that has to be done is creating the header and the source file, following the correct naming method these files should be `pythonape_featurecoverage.h` and `pythonape_featurecoverage.c`. The first thing that should be done in the header file is creating a `typdef` of the actual featurecoverage class, you should however not import it. In our case:
-
-```
+The first that has to be done is creating the header and the source file, following the correct naming method these files should be `pythonape_featurecoverage.h` and `pythonape_featurecoverage.c`. The first thing that should be done in the header file is creating a `typdef` of the actual featurecoverage class, you should however not import it. In our case:  
+```python
 namespace Ilwis {
-
     class FeatureCoverage;
-```
-
-``` {style="margin-left:
-35.4pt"}
     typedef IlwisData<FeatureCoverage> IFeatureCoverage;
-```
-
 }
-
+```  
 Once this is done we start to work in the pythonapi namespace, in this namespace we have to define the feature coverage class, in certain cases it is possible we also need to define a return class if this is needed for some of the access methods we will add next. Our header now looks like this:
 
-``` {style="margin-left:35.4pt"}
+```python
 namespace Ilwis {
-```
-
-``` {style="margin-left:
-35.4pt"}
     class FeatureCoverage;
-```
-
-``` {style="margin-left:
-35.4pt"}
     typedef IlwisData<FeatureCoverage> IFeatureCoverage;
-```
-
 }
-
-``` {style="margin-left:35.4pt"}
 namespace pythonapi {
+    class FeatureCoverage : public Coverage;
+}
 ```
-
-class FeatureCoverage : public Coverage;}
-
-Next up is the adding of our access methods, because we want the python side of the code to able to actually use this class. Also important is a pointer to an instance of the actual Ilwis Featurecoverage, we need this to get the actual functionality inside our wrapper. Which access methods you add depends on the functionality you want the python API to have. In this example we implement 2 different constructors, a method to get a feature iterator of the coverage, a query for the feature count and a new feature function. Additionally we need to implement a toFeatureCoverage method in this example, this helps casting the Object\* in the do function to the correct type. Our header now looks like this:
+Next up is the adding of our access methods, because we want the python side of the code to able to actually use this class. Also important is a pointer to an instance of the actual Ilwis Featurecoverage, we need this to get the actual functionality inside our wrapper. Which access methods you add depends on the functionality you want the python API to have. In this example we implement 2 different constructors, a method to get a feature iterator of the coverage, a query for the feature count and a new feature function. Additionally we need to implement a toFeatureCoverage method in this example, this helps casting the `Object*` in the do function to the correct type. Our header now looks like this:
 
 ```python
 namespace Ilwis {
@@ -220,7 +199,6 @@ namespace Ilwis {
 }
 
 namespace pythonapi {
-
 	class FeatureIterator;
 
 	class FeatureCoverage : public Coverage{
@@ -236,9 +214,7 @@ namespace pythonapi {
 			Feature newFeature(Geometry& geometry);
 			static FeatureCoverage* toFeatureCoverage(Object *obj);
 	};
-
 }
-
 ```
 
 The only thing left to do is the actual implementation of these access methods, and adding the relevant code to the swig interface file. A great example of this is in the source file the above example, `pythonapi_featurecoverage.c`.
