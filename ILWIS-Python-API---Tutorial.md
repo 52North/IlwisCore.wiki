@@ -174,10 +174,8 @@ table.addColumn("newCol", "value")
 
 where the first argument defines the name and the second the DataType/Domain of the new column. The codes of the following internal standard Domains can already <sup>[[a]](#cmnt1)</sup><sup>[[b]](#cmnt2)</sup>be used for column definitions:
 
-[](#)[](#)
-
-|CODE	|DESCRIPTION	|
-|-------|---------------|
+CODE|DESCRIPTION
+----|-----------
 |text|strings|
 |value|numeric values with variable step size fitting into a double (floating point)|
 |count|positive integer values from zero to 999999999</td>
@@ -209,8 +207,6 @@ CoordinateSystem
 ----------------
 
 CoordinateSystem objects are either created from a Proj4 definition:
-
-[](#)[](#)
 
 ```python
 <col width="50%" />
