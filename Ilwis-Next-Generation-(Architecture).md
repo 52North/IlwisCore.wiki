@@ -23,3 +23,14 @@ The impact of mobile devices will continue to grow in the coming years.  With th
 The diagram illustrates some of the roles Ilwis NG might take when deployed. It is clear that not all these roles will be realized (at first, if at all).
 
 [[roles.png]]
+
+possible scenarios
+
+1. Ilwis runs in the container of an application server and its functionality is requested as service by outside clients. The protocol(s) supported by Ilwis are dependent on which set of connectors(see later, the sets may vary as they follow a plug-in model) this Ilwis Core supports. A reasonable choice as first implementation is a WPS connector to access processing facilities. Note that there are many heavy duty processing libraries that can only be accessed locally ( e.g. ossim, orfeo). Ilwis can, in this scenario, be the enabler to lift this functionality to the internet.
+1. Ilwis runs as component/client on a mobile device and is able to connect to the internet for additional services/data. In this case one could think of tailored applications for field work which might need some background data from a remote source or for data collection.
+1. E.g. (real case), we once wrote an application(non Ilwis) for a pda to estimate in the field (a.o.) bio-masses of trees. One of the error preventing methods involved comparing current data with previous data which had to be stored per lot. It would have been much easier if there was some remote source of historical data that could be accessed.
+1. Ilwis exposes its (ilwis)interface (probably c-interface, though python (written in c++) also accepts pure c++, and can be used as additional language module in other languages.
+1. Ilwis accesses local data-sets as native. The current version(3.8) of Ilwis is able to this in a way but its implementation is due to the complex doc/view structure of MFC clunky and difficult to extend.
+1. The traditional Ilwis desktop client
+1. Ilwis as a desktop client accesses remote data sources
+
