@@ -1,5 +1,7 @@
 About
 =====
+[[Feature.png]]
+
 The core/backend of the new ILWIS Objects is a general purpose GIS library written in C++. Its modular architecture (supported by Qt) allows programmers to write native plugins (C++) to extend the libraries interoperability or processing functionality. Next to native plugins, ILWIS Objects also supports the well documented ILWIS-script, which allows ILWIS users to write processing scripts, instead of hardcoded plugin functionality. Finally the user can import the whole ILWIS functionality into Python, which allows him to write high level scripts for multi source geo processing in a standard scripting environment, possibly running on different platforms. This tutorial provides a brief introduction into the API ILWIS provides as a plugin in Python.
 
 Table of contents
@@ -176,95 +178,35 @@ where the first argument defines the name and the second the DataType/Domain of 
 
 CODE|DESCRIPTION
 ----|-----------
-|text|strings|
-|value|numeric values with variable step size fitting into a double (floating point)|
-|count|positive integer values from zero to 999999999</td>
-</tr>
-<tr class="odd">
-<td align="left">integer</td>
-<td align="left">integer values</td>
-</tr>
-<tr class="even">
-<td align="left">boolean</td>
-<td align="left">True or False</td>
-</tr>
-<tr class="odd">
-<td align="left">percentage</td>
-<td align="left">0.00% to 100.00% (step size 0.01)</td>
-</tr>
-<tr class="even">
-<td align="left">distance</td>
-<td align="left">0.00 to 1000000000.00 (step size 0.01)</td>
-</tr>
-<tr class="odd">
-<td align="left">NDVI</td>
-<td align="left">-1.00 to 1.00 (step size 0.01)</td>
-</tr>
-</tbody>
-
+text|strings
+value|numeric values with variable step size fitting into a double (floating point)
+count|positive integer values from zero to 999999999
+integer|integer values
+boolean|True or False
+percentage|0.00% to 100.00% (step size 0.01)
+distance|0.00 to 1000000000.00 (step size 0.01)
+NDVI|-1.00 to 1.00 (step size 0.01)
 
 CoordinateSystem
 ----------------
 
-CoordinateSystem objects are either created from a Proj4 definition:
-
+CoordinateSystem objects are either created from a Proj4 definition:   
 ```python
-<col width="50%" />
-<col width="50%" />
-<tbody>
-<tr class="odd">
-<td align="left">1</td>
-<td align="left">cs1 = CoordinateSystem("code=proj4:+proj=utm .... +no_defs")</td>
-</tr>
-</tbody>
-```
-
-or from their EPSG code:
-
-[](#)[](#)
-
+cs1 = CoordinateSystem("code=proj4:+proj=utm .... +no_defs")
+```   
+or from their EPSG code:   
 ```python
-<col width="50%" />
-<col width="50%" />
-<tbody>
-<tr class="odd">
-<td align="left">2</td>
-<td align="left">cs2 = CoordinateSystem("code=epsg:23035")</td>
-</tr>
-</tbody>
-```
-
-or from a file:
-
-[](#)[](#)
-
+cs2 = CoordinateSystem("code=epsg:23035")
+```   
+or from a file:   
 ```python
-<col width="50%" />
-<col width="50%" />
-<tbody>
-<tr class="odd">
-<td align="left">3</td>
-<td align="left">cs3 = ilwis.CoordinateSystem("countries.csy")</td>
-</tr>
-</tbody>
-```
-
-Until now CoordinateSystem objects themselves can only do simple comparisons like:
-
-[](#)[](#)
-
+cs3 = ilwis.CoordinateSystem("countries.csy")
+```   
+Until now CoordinateSystem objects themselves can only do simple comparisons like:   
 ```python
-<col width="50%" />
-<col width="50%" />
-<tbody>
-<tr class="odd">
-<td align="left">45</td>
-<td align="left">cs1 == cs2
-cs2 != cs3</td>
-</tr>
-</tbody>
+cs1 == cs2
+cs2 != cs3
 ```
-
 But CoordinateSystems are used in Coverages, Geometries and Georeferences.
 
 Vector data processing
