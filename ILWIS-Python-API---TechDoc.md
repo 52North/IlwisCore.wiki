@@ -1,1 +1,1 @@
-[[SWIG-Toolchain(C++_-_Python).svg]]
+[[SWIG-Toolchain_CPP_Python.svg]]
