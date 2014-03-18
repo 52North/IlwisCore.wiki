@@ -143,12 +143,12 @@ If you want to extend the pyvariant file you need to add a method of the followi
 ```python
 <corresponding QType> PyVariant::__<Python type>__(){
 if(!this->_data->canConvert(QVariant::<corresponding QType>))
-	throw std::domain\_error(QString("PyVariant cannot convert '%1' to int").arg(this->_data->toString()).toStdString());
+	throw std::domain_error(QString("PyVariant cannot convert '%1' to int").arg(this->_data->toString()).toStdString());
 else{
 	bool ok = false;
-	<corresponding QType\> ret = this->_data->to<corresponding QType>(&ok);
+	<corresponding QType> ret = this->_data->to<corresponding QType>(&ok);
 	if (!ok)
-		throw std::domain\_error(QString("PyVariant cannot convert '%1' to <type> ").arg(this->_data->toString()).toStdString());
+		throw std::domain_error(QString("PyVariant cannot convert '%1' to <type> ").arg(this->_data->toString()).toStdString());
 		return ret;
 	}
 }
