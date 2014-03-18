@@ -1,9 +1,8 @@
-About
-=====
+## About
+***
 The core/backend of the new ILWIS Objects is a general purpose GIS library written in C++. Its modular architecture (supported by Qt) allows programmers to write native plugins (C++) to extend the libraries interoperability or processing functionality. Next to native plugins, ILWIS Objects also supports the well documented ILWIS-script, which allows ILWIS users to write processing scripts, instead of hardcoded plugin functionality. Finally the user can import the whole ILWIS functionality into Python, which allows him to write high level scripts for multi source geo processing in a standard scripting environment, possibly running on different platforms. This tutorial provides a brief introduction into the API ILWIS provides as a plugin in Python.
 
-Table of contents
-=================
+## Table of contents
 [Download & Installation](#download--installation)  
 [Hello World](#hello-world)  
 [IlwisObject](#ilwisobject)  
@@ -21,8 +20,7 @@ Table of contents
 [Raster operations](#raster-operations)  
 [Gridding (example)](#gridding-example)
 
-Getting Started
-===============
+## Getting Started
 Download & Installation
 -----------------------
 1. **Python 3.3.3 (win32)**
@@ -37,16 +35,13 @@ Download & Installation
 1. **ILWISObjects-HelloWorld.zip**   
 Download from https://github.com/52North/IlwisCore/releases/tag/v1.0-alpha3
 
-Hello World
-===========
+## Hello World
 The `ILWISObjects-HelloWorld.zip` archive contains the Python script (`helloworld.py`), which we go through here, plus the ILWIS3 feature dataset of the world countries. Please unzip everything before going on.
 
-Explaining the feature data set
--------------------------------
+### Explaining the feature data set
 The ILWIS3 data format includes multiple files containing either meta or binary data, just like the famous Shapefile format. The multi-polygon geometries representing the world's countries are stored in `countries.mpa` (meta data) and  in `countries.mpz#` (binary data), whereas the feature attributes like name and population (`pop_est`) are stored in (attribute-)table files called countries.tbt (meta data) and `countries.tb#` (binary). In ILWIS each dataset is called by the meta data file name.
 
-A first ILWIS-Objects-Hello-World-Python-script (`helloworld.py`):
-----------------------------------------------------------------
+### A first ILWIS-Objects-Hello-World-Python-script (`helloworld.py`):
 ```python
 import ilwisobjects as ilwis
 ilwis.Engine.setWorkingCatalog("file:///D:/<working>/<directory>/")
