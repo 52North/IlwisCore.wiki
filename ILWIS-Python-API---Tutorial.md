@@ -44,22 +44,15 @@ A first ILWIS-Objects-Hello-World-Python-script (helloworld.py):
 
 [](#)[](#)
 
-<table>
-<col width="5%" />
-<col width="95%" />
-<tbody>
-<tr class="odd">
-<td align="left"><p>1234567</p></td>
-<td align="left"><p>import ilwisobjects as ilwis</p>
-<p>ilwis.Engine.setWorkingCatalog(&quot;file:///D:/&lt;working&gt;/&lt;directory&gt;/&quot;)</p>
-<p>world = ilwis.FeatureCoverage(&quot;countries.mpa&quot;)</p>
-<p>population_ranking = {}</p>
-<p>for country in world:</p>
-<p> population_ranking[str(country[&quot;iso_a2&quot;])]=int(country[&quot;pop_est&quot;])</p>
-<p>print(sorted(population_ranking.items(), key=lambda x: x[1]))</p></td>
-</tr>
-</tbody>
-</table>
+```python
+import ilwisobjects as ilwis
+ilwis.Engine.setWorkingCatalog("file:///D:/<working>/<directory>/")
+world = ilwis.FeatureCoverage("countries.mpa")
+population_ranking = {}
+for country in world:
+  population_ranking[str(country["iso_a2"])]=int(country["pop_est"])
+print(sorted(population_ranking.items(), key=lambda x: x[1]))
+```
 
 To run this script, please open it in IDLE (Python GUI), insert the path to the unzipped data folder into line 2 and hit F5 or \<Run\>\<Run module\>.
 
