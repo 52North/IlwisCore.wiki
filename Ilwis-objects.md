@@ -109,7 +109,10 @@ Item domains have a property called “theme”. In a way this is a poor man’s
 All child domains have by definition have the same theme.
 
 ### Color Domain
+A color domain attaches a color to an internal value. The color can be pallete based or 3/4 component based color scheme ( e.g RGB or HSL). Some raster coverages dont have 'real' data values but only colors as value (e.g. PNG files). In these cases a color domain is used.
+
 ### Text domain
+The text domain is meant for free text. The text is not realy tied to specific elements like for example the labels of an item domain. The text domain has no functional range definition so basically any text is allowed. So why create such a 'pointless' domain? Well. Take for example a table. A table has columns and each column has a data type (domain). The domain of the column limits what is allowed in the column. NumericDomains allows numbers (possibly only within a certain range), thematic domain only allow the labels as values. So what about a column that should contain a textual description? It has no fixed set of values apart from that it has to be text, any text. In cases lake this the text domain is used.
 
 ## Ellipsoid
 ## FeatureCoverage
