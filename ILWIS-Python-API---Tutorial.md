@@ -1,8 +1,7 @@
-## About
-***
+### About
 The core/backend of the new ILWIS Objects is a general purpose GIS library written in C++. Its modular architecture (supported by Qt) allows programmers to write native plugins (C++) to extend the libraries interoperability or processing functionality. Next to native plugins, ILWIS Objects also supports the well documented ILWIS-script, which allows ILWIS users to write processing scripts, instead of hardcoded plugin functionality. Finally the user can import the whole ILWIS functionality into Python, which allows him to write high level scripts for multi source geo processing in a standard scripting environment, possibly running on different platforms. This tutorial provides a brief introduction into the API ILWIS provides as a plugin in Python.
 
-## Table of contents
+### Table of contents
 [Download & Installation](#download--installation)  
 [Hello World](#hello-world)  
 [IlwisObject](#ilwisobject)  
@@ -20,9 +19,8 @@ The core/backend of the new ILWIS Objects is a general purpose GIS library writt
 [Raster operations](#raster-operations)  
 [Gridding (example)](#gridding-example)
 
-## Getting Started
-Download & Installation
------------------------
+### Getting Started
+#### Download & Installation
 1. **Python 3.3.3 (win32)**
     1. Download http://www.python.org/ftp/python/3.3.3/python-3.3.3.msi and start the installer wizzard.   
     1. You might want to enable the option to add the Python installation directory to the **PATH environment** during installation.  
@@ -35,13 +33,13 @@ Download & Installation
 1. **ILWISObjects-HelloWorld.zip**   
 Download from https://github.com/52North/IlwisCore/releases/tag/v1.0-alpha3
 
-## Hello World
+### Hello World
 The `ILWISObjects-HelloWorld.zip` archive contains the Python script (`helloworld.py`), which we go through here, plus the ILWIS3 feature dataset of the world countries. Please unzip everything before going on.
 
-### Explaining the feature data set
+#### Explaining the feature data set
 The ILWIS3 data format includes multiple files containing either meta or binary data, just like the famous Shapefile format. The multi-polygon geometries representing the world's countries are stored in `countries.mpa` (meta data) and  in `countries.mpz#` (binary data), whereas the feature attributes like name and population (`pop_est`) are stored in (attribute-)table files called countries.tbt (meta data) and `countries.tb#` (binary). In ILWIS each dataset is called by the meta data file name.
 
-### A first ILWIS-Objects-Hello-World-Python-script (`helloworld.py`):
+#### A first ILWIS-Objects-Hello-World-Python-script (`helloworld.py`):
 ```python
 import ilwisobjects as ilwis
 ilwis.Engine.setWorkingCatalog("file:///D:/<working>/<directory>/")
@@ -60,8 +58,7 @@ This script should print the sorted list of tuples representing each country in 
 [('CN', 1338612970), ('IN', 1166079220), ('US', 313973000), ...
 ```
 
-Explaining the Code
--------------------
+#### Explaining the Code
 In line 1 we import the ILWIS library (called ilwisobjects) and assign the alias ilwis to it.
 
 In line 2 we set the current working catalog to a directory in a local file system, indicated by a URL containing of the protocol prefix `file://` followed by a directory path `/D:/<working>/<directory>/` to the place, where the `countries.*` files are.
@@ -74,41 +71,32 @@ In line 5 our simple analysis uses the standard Python iterator interface (`__it
 Line 7 is a very pythonic way of sorting the dictionary `population_ranking` by converting it to a sorted list of tuples (`.items()`) using the second part of each tuple as the sort key (`key=lambda x: x[1]`) to finally print it to output.
 
 
-IlwisObject
-===========
-
-Most IlwisObjects allow to load data from files or other external sources but by default, ILWIS will also create a set of internal objects to be used on the fly. Also you can create a new IlwisObject like a FeatureCoverage just by calling its constructor and giving a new name:
-
+### IlwisObject
+Most IlwisObjects allow to load data from files or other external sources but by default, ILWIS will also create a set of internal objects to be used on the fly. Also you can create a new IlwisObject like a FeatureCoverage just by calling its constructor and giving a new name:  
 ```python
 fc = ilwis.FeatureCoverage("newFC")
-```
-You can later ask each IlwisObject of it’s name or change it even:
+```  
+You can later ask each IlwisObject of it’s name or change it even:  
 ```pyhton
 "newFC" == fc.name()
 fc.name("newName")
 "newName" == fc.name()
-```
-
-This new FeatureCoverage will stay an internal object until the input connector is set to an external resource by calling `python .setConnection` (line 6) specifying the type of data (`"vectormap"`), the connector to use (`"ilwis3"`) and the connector mode (`cmINPUT`):
-
+```  
+This new FeatureCoverage will stay an internal object until the input connector is set to an external resource by calling `python .setConnection` (line 6) specifying the type of data (`"vectormap"`), the connector to use (`"ilwis3"`) and the connector mode (`cmINPUT`):  
 ```python
 fc.isInternal()
 fc.setConnection("file:///D:/<dir>/countries.mpa", "vectormap", "ilwis3", IlwisObject.cmINPUT)
 not fc.isInternal()
-```
-
-If you intend to store an IlwisObject to an external resource you can setup the output connector in a similar way to prepare the .store() call:
+```  
+If you intend to store an IlwisObject to an external resource you can setup the output connector in a similar way to prepare the .store() call:  
 ```python
 fc.setConnection("file:///D:/<dir>/countries.shp", "ESRI Shapefile", "gdal", IlwisObject.cmOUTPUT)
 fc.store()
-```
-
+```  
 Depending on the connectors implementation the given URL can either point to a directory, a file or whatever writable resource. Line 8&9 will cause the GDALConnector to store the typical set of ESRI Shapefile format files (countries.shp, `*.dbf`, `*.prj` and `*.shx`) into `D:/<dir>/`.
 
-Coverage
-========
-AttributTable
--------------
+### Coverage
+#### AttributTable
 Already loaded FeatureCoverages and RasterCoverages allow to access its AttributeTables as separate IlwisObjects like this:
 ```python
 table = world.attributeTable()
