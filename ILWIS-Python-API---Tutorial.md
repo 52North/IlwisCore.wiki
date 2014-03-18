@@ -1,14 +1,25 @@
 About
 =====
-[[Feature.png]]
-
 The core/backend of the new ILWIS Objects is a general purpose GIS library written in C++. Its modular architecture (supported by Qt) allows programmers to write native plugins (C++) to extend the libraries interoperability or processing functionality. Next to native plugins, ILWIS Objects also supports the well documented ILWIS-script, which allows ILWIS users to write processing scripts, instead of hardcoded plugin functionality. Finally the user can import the whole ILWIS functionality into Python, which allows him to write high level scripts for multi source geo processing in a standard scripting environment, possibly running on different platforms. This tutorial provides a brief introduction into the API ILWIS provides as a plugin in Python.
 
 Table of contents
 =================
-[Download & Installation](#download--installation)   
-[Hello World](#hello-world)   
-[IlwisObject](#ilwisobject)   
+[Download & Installation](#download--installation)  
+[Hello World](#hello-world)  
+[IlwisObject](#ilwisobject)  
+[Coverage](#coverage)  
+[AttributTable](#attributtable)  
+[CoordinateSystem](#coordinatesystem)  
+[Vector data processing](#vector-data-processing)  
+[FeatureIterator](#featureiterator)  
+[Geometry](#geometry)  
+[Raster data processing](#raster-data-processing)  
+[Georeference](#georeference)  
+[RasterIterator](#rasteriterator)  
+[Numpy](#numpy)  
+[Operation](#operation)  
+[Raster operations](#raster-operations)  
+[Gridding (example)](#gridding-example)
 
 Getting Started
 ===============
@@ -32,7 +43,7 @@ The ILWISObjects-HelloWorld.zip archive contains the Python script (helloworld.p
 
 Explaining the feature data set
 -------------------------------
-The ILWIS3 data format includes multiple files containing either meta or binary data, just like the famous Shapefile format. The multi-polygon geometries representing the world's countries are stored in countries.mpa (meta data) and  in countries.mpz\# (binary data), whereas the feature attributes like name and population (pop\_est) are stored in (attribute-)table files called countries.tbt (meta data) and countries.tb\# (binary). In ILWIS each dataset is called by the meta data file name.
+The ILWIS3 data format includes multiple files containing either meta or binary data, just like the famous Shapefile format. The multi-polygon geometries representing the world's countries are stored in `countries.mpa` (meta data) and  in `countries.mpz#` (binary data), whereas the feature attributes like name and population (`pop_est`) are stored in (attribute-)table files called countries.tbt (meta data) and `countries.tb#` (binary). In ILWIS each dataset is called by the meta data file name.
 
 A first ILWIS-Objects-Hello-World-Python-script (helloworld.py):
 ----------------------------------------------------------------
@@ -63,7 +74,7 @@ In URLs absolute paths always start with `/`, pointing to the file system root. 
 
 Now we can start analysing the vector map countries.mpa as in line 3 we create a FeatureCoverage from this file, which now manages all the geo-information about the features (countries).
 
-In line 5 our simple analysis uses the standard Python iterator interface (`__iter__()`) of FeatureCoverage to loop over each country in the world and stores (in line 6) the population attribute (`country["pop_est"]`)  as a native Python int object into the dictionary population\_ranking using the str typed ISO abbreviation attribute (`country["iso_a2"])`) as key.
+In line 5 our simple analysis uses the standard Python iterator interface (`__iter__()`) of FeatureCoverage to loop over each country in the world and stores (in line 6) the population attribute (`country["pop_est"]`)  as a native Python int object into the dictionary `population_ranking` using the str typed ISO abbreviation attribute (`country["iso_a2"])`) as key.
 
 Line 7 is a very pythonic way of sorting the dictionary `population_ranking` by converting it to a sorted list of tuples (`.items()`) using the second part of each tuple as the sort key (`key=lambda x: x[1]`) to finally print it to output.
 
@@ -83,7 +94,7 @@ fc.name("newName")
 "newName" == fc.name()
 ```
 
-This new FeatureCoverage will stay an internal object until the input connector is set to an external resource by calling .setConnection (line 6) specifying the type of data ("vectormap"), the connector to use ("ilwis3") and the connector mode (cmINPUT):
+This new FeatureCoverage will stay an internal object until the input connector is set to an external resource by calling `python .setConnection` (line 6) specifying the type of data (`python "vectormap"`), the connector to use (`"ilwis3"`) and the connector mode (`cmINPUT`):
 
 ```python
 fc.isInternal()
@@ -120,7 +131,7 @@ value = table.cell("iso_a2", 4)
 table.setCell("iso_a2", 4, value.upper())
 ```
 
-Here we transform the value of record number 4 in column "iso\_a2" to an upper case string.
+Here we transform the value of record number 4 in column "iso_a2" to an upper case string.
 
 Furthermore its possible to request the structure of the Table similar to this:
 ```python
@@ -129,7 +140,7 @@ colCount = table.columnCount()
 columns = table.columns()  # ('column1','column2',...
 ```
 
-Where .recordCount() returns the number of records (rows) and .columnCount() the number of columns in the Table. In line 10 .columns() will return a tuple of column names (str). Instead of column names you can always also use its column index (unsigned integer).
+Where `.recordCount()` returns the number of records (rows) and .columnCount() the number of columns in the Table. In line 10 `.columns()` will return a tuple of column names (`str`). Instead of column names you can always also use its column index (unsigned integer).
 
 ```python
 <tbody>
@@ -147,7 +158,7 @@ column = table.column(42)
 columnIndex = table.columnIndex("iso_a2")
 ```
 
-So both of the statements (line 11&12) return the same data of the whole column as a Python Tuple. If you don’t know the index, you can call .columnIndex("iso\_a2")to retrieve the desired index. Similarly you can access the data of a record by index like this:
+So both of the statements (line 11&12) return the same data of the whole column as a Python Tuple. If you don’t know the index, you can call .columnIndex(`"iso_a2"`)to retrieve the desired index. Similarly you can access the data of a record by index like this:
 
 ```python
 record = table.record(4)
@@ -174,7 +185,7 @@ Adding a new column to the Table looks like this:
 table.addColumn("newCol", "value")
 ```
 
-where the first argument defines the name and the second the DataType/Domain of the new column. The codes of the following internal standard Domains can already <sup>[[a]](#cmnt1)</sup><sup>[[b]](#cmnt2)</sup>be used for column definitions:
+where the first argument defines the name and the second the DataType/Domain of the new column. The codes of the following internal standard Domains can already <sup>[a](#cmnt_ref1)</sup><sup>[[b]](#cmnt_ref2)</sup>be used for column definitions:
 
 CODE|DESCRIPTION
 ----|-----------
@@ -241,6 +252,6 @@ Raster operations
 Gridding (example)
 ------------------
 
-[[a]](#cmnt_ref1)implementation of Domain class for Python API is in planning
+[a](#cmnt_ref1) implementation of Domain class for Python API is in planning
 
-[[b]](#cmnt_ref2)then you can create custom data types
+[b](#cmnt_ref2) then you can create custom data types
