@@ -94,7 +94,7 @@ fc.name("newName")
 "newName" == fc.name()
 ```
 
-This new FeatureCoverage will stay an internal object until the input connector is set to an external resource by calling `python .setConnection` (line 6) specifying the type of data (`python "vectormap"`), the connector to use (`"ilwis3"`) and the connector mode (`cmINPUT`):
+This new FeatureCoverage will stay an internal object until the input connector is set to an external resource by calling `python .setConnection` (line 6) specifying the type of data (`"vectormap"`), the connector to use (`"ilwis3"`) and the connector mode (`cmINPUT`):
 
 ```python
 fc.isInternal()
@@ -142,14 +142,12 @@ columns = table.columns()  # ('column1','column2',...
 
 Where `.recordCount()` returns the number of records (rows) and .columnCount() the number of columns in the Table. In line 10 `.columns()` will return a tuple of column names (`str`). Instead of column names you can always also use its column index (unsigned integer).
 
-```python
 <tbody>
 <tr>
 <td align="left">!</td>
 <td align="left">Meta data that is not stored in the data header (depends on format), might not be correct if the actual binary data was not yet (fully) loaded, so methods like recordCount(),  featureCount() or envelope() may contain wrong data, before you forced ILWIS to load the binary data, by accessing the first record, feature or pixel.</td>
 </tr>
 </tbody>
-```
 
 
 ```python
@@ -166,20 +164,16 @@ record = table.record(4)
 
 This way you will get a Tuple of the whole data of a record.
 
-[](#)[](#)
-
 <table>
 <tbody>
 <tr class="odd">
 <td align="left">!</td>
-<td align="left">The record will contain the extra column "feature_id" when part of a FeatureCoverage!</td>
+<td align="left">The record will contain the extra column `"feature_id"` when part of a `FeatureCoverage`!</td>
 </tr>
 </tbody>
 </table>
 
 Adding a new column to the Table looks like this:
-
-[](#)[](#)
 
 ```python
 table.addColumn("newCol", "value")
