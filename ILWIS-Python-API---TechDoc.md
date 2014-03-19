@@ -60,9 +60,12 @@ Description from the SWIG website:
  
 1. In the `Run` view of your pythonapi project configuration (`<Ctrl>+5`) add a make step (`<Deployment><Add Deploy Step><Make>`) with the following argument: `install`.  
 
-For the run-configuration of the final Python and SWIG parts I refer to the user [README](https://github.com/52North/IlwisConnectors/blob/master/pythonapi/README) of the Python API.
-
-[[https://github.com/52North/IlwisConnectors/blob/master/pythonapi/README]]
+For the run-configuration of the final Python and SWIG parts I refer to the  [README](https://github.com/52North/IlwisConnectors/blob/master/pythonapi/README) file of the Python API, this file explains, how to tell python, where our extension `ilwisobjects.pyd` can find the `ilwiscore.dll` and all the derived dependencies. One approach is to adjust the system PATH environment.  
+1. After proceeding through the README file, your run-configuration can be set up like this:  
+	
+	Executable: python  
+> Arguments: test.py  
+> Working directory: %{sourceDir}\pythonapi  
 
 ### Implementation
 In this chapter the actual design behind the Python API is explained, as well as the important details within the implementation. This is important as there have been made some, at first, not completely obvious or even logical choices. The usual cause of those choices is some bugs with Qt-headers and SWIG. This had to be solved by creating more different types of headers, which made some things a little bit complex.
