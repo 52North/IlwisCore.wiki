@@ -1,1 +1,1 @@
-Footer
+Python API by Heinrich Kießling
