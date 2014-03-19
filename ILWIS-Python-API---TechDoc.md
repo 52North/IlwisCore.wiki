@@ -54,18 +54,16 @@ Description from the SWIG website:
 1. The project configuration of the `pythonapi.pro` assumes Python 3.3.X to be installed in the standard path `C:\Python33\`, if you chose another install directory or version of Python, please correct the line `PYTHONDIR = C:/Python33` in the project file to refer to the correct directory.
 
 1. In the `Build` view of your pythonapi project configuration (`<Ctrl>+5`) add the following custom build step (`<Build Steps><Add Build Step><Custom Process Step>`) and move it up to be the first build step before `qmake` and `make`:
-	> Command : `swig.exe`  
-	> Arguments: `-python -c++ ilwisobjects.i` (pay attention to spaces)  
-	> Working directory: `%{sourceDir}\pythonapi`  
+  * Command : `swig.exe`  
+  * Arguments: `-python -c++ ilwisobjects.i` (pay attention to spaces)  
+  * Working directory: `%{sourceDir}\pythonapi`  
  
 1. In the `Run` view of your pythonapi project configuration (`<Ctrl>+5`) add a make step (`<Deployment><Add Deploy Step><Make>`) with the following argument: `install`.  
 
-For the run-configuration of the final Python and SWIG parts I refer to the  [README](https://github.com/52North/IlwisConnectors/blob/master/pythonapi/README) file of the Python API, this file explains, how to tell python, where our extension `ilwisobjects.pyd` can find the `ilwiscore.dll` and all the derived dependencies. One approach is to adjust the system PATH environment.  
-1. After proceeding through the README file, your run-configuration can be set up like this:  
-	
-	Executable: python  
-> Arguments: test.py  
-> Working directory: %{sourceDir}\pythonapi  
+1. For the run-configuration of the final Python and SWIG parts I refer to the [README](https://github.com/52North/IlwisConnectors/blob/master/pythonapi/README) file of the Python API, this file explains, how to tell python, where our extension `ilwisobjects.pyd` can find the `ilwiscore.dll` and all the derived dependencies. One approach is to adjust the system PATH environment. After proceeding through the README file, your run-configuration can be set up like this:   
+  * Executable: `python`  
+  * Arguments: `test.py`  
+  * Working directory: `%{sourceDir}\pythonapi`  
 
 ### Implementation
 In this chapter the actual design behind the Python API is explained, as well as the important details within the implementation. This is important as there have been made some, at first, not completely obvious or even logical choices. The usual cause of those choices is some bugs with Qt-headers and SWIG. This had to be solved by creating more different types of headers, which made some things a little bit complex.
