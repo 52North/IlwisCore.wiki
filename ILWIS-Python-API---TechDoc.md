@@ -1,70 +1,71 @@
 ### Introduction
 This document is meant for developers, who want to extend the ILWIS Objects Python API. This Python API is based on SWIG and created in C++ using QtCreator, it is heavily recommended, that you have at least a general knowledge about these subjects. General documentation about ILWIS Objects can be found in [[ILWIS-Next-Generation-(Architecture)]] and [[ILWIS-Objects-overview]].
 
-In this document we will go over the setup and idea behind the Python API's development, and we will also talk about how to set up the developement environment. The last part of this document will be about how you can actually expand or edit the Python API.
+In this document we will go over the set-up and idea behind the Python API's development, and we will also talk about how to set up the development environment. The last part of this document will be about how you can actually expand or edit the Python API.
 
-*Please note, that this document was created for Windows environment. Nevertheless it should as well be applicable for other developement environments. **Be aware of the difference in `\` and `/` when dealing with paths** to files and directories. A small error in those can create strange and hard to track down bugs.*
+> Please note, that this document was created for Windows environment. Nevertheless it should as well be applicable for other development environments. **Be aware of the difference in `\` and `/` when dealing with paths** to files and directories. A small error in those can create strange and hard to track down bugs.
+
+> Note that the whole set-up is tested only for 32-bit binaries. Make sure all mentioned packages are installed as 32-bit version!
 
 ### Installation
-The developement environment for the ILWIS Objects Python API is based on the **QtCreator IDE** and a **Python 3** installation combined with the toolbox that actually made the creation of this API possible: **SWIG**.
+The development environment for the ILWIS Objects Python API is based on the **QtCreator IDE** and a **Python 3** installation combined with the toolbox that actually made the creation of this API possible: **SWIG**.
 
-In the following paragraphs we will go over the setup and configuration of the developement environment. It is however assumed that you have a copy of the ILWIS source code and the project folder (with the libraries and resources etc.) in your working directory. If not the current version of the source code can be found in our repositories on GitHub ([IlwisCore](https://github.com/52North/IlwisCore), [IlwisConnectors](https://github.com/52North/IlwisConnectors)), external libraries and resources are until now only available on our project folder on Google Drive<sup>[\[TODO\]](#libshare)</sup>.
+In the following paragraphs we will go over the set-up and configuration of the development environment. It is however assumed that you have a copy of the ILWIS source code and the project folder (with the libraries and resources etc.) in your working directory. If not the current version of the source code can be found in our repositories on GitHub ([IlwisCore](https://github.com/52North/IlwisCore), [IlwisConnectors](https://github.com/52North/IlwisConnectors)), external libraries and resources are until now only available on our project folder on Google Drive<sup>[\[TODO\]](#libshare)</sup>.
 
-#### QT
+#### Qt
 
-ILWIS Objects is created in QTCreator because of its multiplatform advantage over visual studio, this however means that in order to run and compile ILWIS Objects you need a QT installation. And of course the ILWIS Objects project has to be configured correctly within QT this however will be done in another chapter.
+ILWIS Objects is created in QtCreator because of its multi-platform advantage over visual studio, this however means that in order to run and compile ILWIS Objects you need a Qt installation. And of course the ILWIS Objects project has to be configured correctly within Qt this however will be done in another chapter.
 
-We have to install [QTCreator](http://qt-project.org/downloads#qt-creator). It is recommended to install all packages, this avoids the risk of missing a vital package later on.
+We have to install [QtCreator](http://qt-project.org/downloads#qt-creator). It is recommended to install all packages, this avoids the risk of missing a vital package later on.
 
-Once installed we have to setup the ILWIS Objects Projects within QT:
+Once installed we have to set up the ILWIS Objects projects within QtCreator:
 
-1. Select projects from the `<quick menu><build and run><build>`
-1. `<File><OpenProject>` and do this for:
-	1. `<your Ilwis folder>\projects\IlwisConnectors\gdalconnector.pro`
-	1. `<your Ilwis folder>\projects\IlwisConnectors\Ilwis3connector.pro`
-	1. `<your Ilwis folder>\projects\IlwisConnectors\pythonapi.pro`
-	1. `<your Ilwis folder>\projects\IlwisConnectors\baseoperations.pro`
+1. ~~Select projects from the `<quick menu><build and run><build>`~~
+1. Open all current Project files (`<File><OpenProject>`), the most important are:
 	1. `<your Ilwis folder>\projects\IlwisCore\core.pro`
 	1. `<your Ilwis folder>\projects\IlwisCore\Ilwisscript.pro`
 	1. `<your Ilwis folder>\projects\IlwisCore\projectionimplproj4.pro`
 	1. `<your Ilwis folder>\projects\IlwisCore\rasteroperations.pro`
 	1. `<your Ilwis folder>\projects\IlwisCore\internalconnector.pro`
+	1. `<your Ilwis folder>\projects\IlwisConnectors\gdalconnector.pro`
+	1. `<your Ilwis folder>\projects\IlwisConnectors\Ilwis3connector.pro`
+	1. `<your Ilwis folder>\projects\IlwisConnectors\baseoperations.pro`
 
-Make sure the build directory is: `<your Ilwis>\projects\temp\core\Debug`
+	1. `<your Ilwis folder>\projects\IlwisConnectors\pythonapi.pro`
 
-1. You can use the standard settings for now. You should see the configuration chapter for the actual configurations.
-1. Done, wheeeeeeee!
+1. Common practice is to change the build directory to the **temp** sub-folder of projects directory via `<Projects (configureation)><General><Build directory:>` like this: `<your ILWIS working directory>\projects\temp\<Qt-project name>`
 
 #### Python
-The Python API is compiled for python 3.0 and higher<sup>[\[1\]](#ref1)</sup>, which means we recommend you install the most recent [version](https://www.python.org/downloads/). Again it is recommended to do a full installation. It might also be useful to install a python editor for the creation and eventual running of test scripts.
+The Python API is compiled for python 3.0 and higher<sup>[\[1\]](#ref1)</sup>, which means we recommend you install the most recent [version](https://www.python.org/downloads/). Again it is recommended to do a full installation.  
 
 #### SWIG
 
-From the description on the swig site:
+Description from the SWIG website:
 
 *"SWIG is an interface compiler that connects programs written in C and C++ with scripting languages such as Perl, Python, Ruby, and Tcl. It works by taking the declarations found in C/C++ header files and using them to generate the wrapper code that scripting languages need to access the underlying C/C++ code. In addition, SWIG provides a variety of customization features that let you tailor the wrapping process to suit your application."*
 
-[SWIG](http://www.swig.org/download.html) does not require an actual installation, it only needs to be downloaded and unzipped in the correct folder. Make sure you download the correct version for your operating system. Right now we use SWIG 2.12 as at the moment of writing this is the most recent version.
+[SWIG](http://www.swig.org/download.html) does not require an actual installation, it only needs to be downloaded and unzipped in a folder of your choice. For later command line usage of SWIG it might be handy to add the path to the `swig.exe` to your system path environment. Whenever we refer to use the `swig.exe`, you can as well simply refer to that executable using a full path, so no need to change your system environment.
 
 ### Configuration
-If you want to be able to actually compile your Python API you will have to configure all the projects correctly within QT. Also there have to be made a couple of additions to your path environment, since you want to run SWIG during the compilation.
+*Make sure all other ILWIS project are properly configured (including additional deployment make-steps like `make install` and already compiled.*
 
-#### QT
-In order to edit the configurations inside QT you have to select project from the quick menu. Inside this menu you can select your projects up top and below that you can select which settings to adjust. The majority of our configurations are done in the Build&Run menu, it is however important to note that this menu exists of 2 sub menus: “Build” and “run”. The required configurations can all be done within those 2 sub menus unless stated otherwise.
+1. Set the `pythonapi.pro` as Active Project (`<in Projects-sidebar><context menu on pythonapi.pro><Set as Active Project>`)  
 
-* In the pythonapi project add a custom build step(it has to be the first build step):  
- Command : `swig.exe`  
- Arguments: `-python -c++ ilwisobjects.i` (pay attention to spaces)  
- Working directory: `<your Ilwis folder>\projects\IlwisConnectors\pythonapi`  
- You can find this under `<build><build steps><add build step>`. Make sure this is the first step that is taken, by moving it all the way up.
+1. The project configuration of the `pythonapi.pro` assumes Python 3.3.X to be installed in the standard path `C:\Python33\`, if you chose another install directory or version of Python, please correct the line `PYTHONDIR = C:/Python33` in the project file to refer to the correct directory.
 
-* In the pythonapi projects add a make step with the following argument: `install`.  
-You can find this under `<run><deployment><add deploy step>` make step.
+1. In the `Build` view of your pythonapi project configuration (`<Ctrl>+5`) add the following custom build step (`<Build Steps><Add Build Step><Custom Process Step>`) and move it up to be the first build step before `qmake` and `make`:
+	> Command : `swig.exe`  
+	> Arguments: `-python -c++ ilwisobjects.i` (pay attention to spaces)  
+	> Working directory: `%{sourceDir}\pythonapi`  
+ 
+1. In the `Run` view of your pythonapi project configuration (`<Ctrl>+5`) add a make step (`<Deployment><Add Deploy Step><Make>`) with the following argument: `install`.  
 
-For the configuration of the Python and SWIG parts I refer to the user [README](https://github.com/52North/IlwisConnectors/blob/master/pythonapi/README) of the Python API.
+For the run-configuration of the final Python and SWIG parts I refer to the user [README](https://github.com/52North/IlwisConnectors/blob/master/pythonapi/README) of the Python API.
+
+[[https://github.com/52North/IlwisConnectors/blob/master/pythonapi/README]]
 
 ### Implementation
-In this chapter the actual design behind the Python API is explained, as well as the important details within the implementation. This is important as there have been made some, at first, not completely obvious or even logical choices. The usual cause of those choices is some bugs with QT-headers and SWIG. This had to be solved by creating more different types of headers, which made some things a little bit complex.
+In this chapter the actual design behind the Python API is explained, as well as the important details within the implementation. This is important as there have been made some, at first, not completely obvious or even logical choices. The usual cause of those choices is some bugs with Qt-headers and SWIG. This had to be solved by creating more different types of headers, which made some things a little bit complex.
 
 #### The general idea
 
@@ -72,7 +73,7 @@ The Python API is made using SWIG to wrap C++ headers, and this way generating a
 
 [[SWIG-Toolchain(C++_-_Python).png]]
 
-*The layout of the Python API. Blue is python, green is QT gray is homemade*
+*The layout of the Python API. Blue is python, green is Qt gray is homemade*
 
 These new headers are generally copied from the original, with full path imports. Most of these classes are renamed by adding `pythonapi_` in front of it they can be found in the pythonapi project.
 
@@ -129,7 +130,7 @@ The function you should use to get the pyobject are generally retrieved from PyL
 
 Adding a new error type the Python API is relatively simple. You simply add a new else if statement to the excisting if else loop in the `translate_exception_type` method of `pyerror` which should look like this:
 ```cpp
-else if(typeid(e) == typeid(<your QT/Ilwis exception>)){
+else if(typeid(e) == typeid(<your Qt/Ilwis exception>)){
 	return <the corresponding python exception type>;
 }
 ```
@@ -220,5 +221,5 @@ namespace pythonapi {
 The only thing left to do is the actual implementation of these access methods, and adding the relevant code to the swig interface file. A great example of this is in the source file the above example, `pythonapi_featurecoverage.c`.
 
 ### Footnotes
-<a name="ref1">[1]</a>: Not yet compiled with `define Py_LIMITED_API` (stable ABI). See [Issue #25](https://github.com/52North/IlwisConnectors/issues/25).
+<a name="ref1">[1]</a>: Not yet compiled with `define Py_LIMITED_API` (stable ABI). See [Issue #25](https://github.com/52North/IlwisConnectors/issues/25).  
 <a name="libshare">[TODO]</a>: DLLs and other resources files are not yet available for everyone. A file sharing solution needs to be found.
