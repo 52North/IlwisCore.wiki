@@ -14,7 +14,7 @@ In the following paragraphs we will go over the set-up and configuration of the 
 
 #### Qt
 
-ILWIS Objects is created in QtCreator because of its multi-platform advantage over visual studio, this however means that in order to run and compile ILWIS Objects you need a Qt installation. And of course the ILWIS Objects project has to be configured correctly within Qt this however will be done in another chapter.
+ILWIS Objects is created in QtCreator because of its multi-platform advantage over MS Visual Studio, this however means that in order to run and compile ILWIS Objects you need a Qt installation. And of course the ILWIS Objects project has to be configured correctly within Qt this however will be done in another chapter.
 
 We have to install [QtCreator](http://qt-project.org/downloads#qt-creator). It is recommended to install all packages, this avoids the risk of missing a vital package later on.
 
@@ -70,11 +70,11 @@ In this chapter the actual design behind the Python API is explained, as well as
 
 #### The general idea
 
-The Python API is made using SWIG to wrap C++ headers, and this way generating a library usable by python code. It is however not as easy as it looks to wrap the ILWIS header files with SWIG. Because Python on windows is compiled using MSVC++ (Microsoft visual studio) and ILWIS is compiled using gcc for multiplatform purposes. This creates an interesting problem with headers during the SWIG compilation: MSVC imports the standard libraries because it gets called first, which causes gcc to not find its required libraries. This required us to create our own C++ header which tells SWIG exactly what to import from where.
+The Python API is made using SWIG to wrap C++ headers, and this way generating a library usable by Python code. It is however not as easy as it looks to wrap the ILWIS header files with SWIG. Because Python on Windows is compiled using MSVC++ (Microsoft Visual Studio) and ILWIS is compiled using gcc of MinGW for multi-platform purposes. This creates an interesting problem with headers during the SWIG compilation: MSVC imports the standard libraries because it gets called first, which causes gcc to not find its required libraries. This causes us to create our own C++ headers, which consist of only standard C++ supported by both sides, SWIG-Python and ILWIS-Qt.
 
 [[SWIG-Toolchain(C++_-_Python).png]]
 
-*The layout of the Python API. Blue is python, green is Qt gray is homemade*
+*The essence of the source tree of the Python API. Blue is python, green is Qt gray is standard C++ only*
 
 These new headers are generally copied from the original, with full path imports. Most of these classes are renamed by adding `pythonapi_` in front of it they can be found in the pythonapi project.
 
