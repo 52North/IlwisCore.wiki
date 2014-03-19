@@ -78,17 +78,26 @@ The Python API is made using SWIG to wrap C++ headers, and this way generating a
 
 These new headers are generally copied from the original, with full path imports. Most of these classes are renamed by adding `pythonapi_` in front of it they can be found in the pythonapi project.
 
-### The python classes
+#### Python classes
 
 In order to actually convert certain things only found in C++ to python we needed to create some help classes in the pythonapi project, these classes are: pycontainer, pyerror and pyvariant.
 
-#### Pycontainer
+##### PyContainer
 
 The translation between list and or vectors in c to python native lists by SWIG is not working as it should, so a work around was needed, this work around is the pycontainer class. It does this by creating a tuple of those lists and passing this on to the python part of the code. The currently implemented tuples are string, int (64 and 32), double and long .
 
-#### Pyerror
+##### PyError
 
 There was need to translate the errors thrown by the Ilwis system, the pyerror class is meant to solve this. It translates the exceptions thrown by the c code to exceptions useable by the python code.
+
+##### PyVariant
+
+This file take care about ILWIS basic type conversion into Python basic type conversion. 
+ILWIS type	| Python type
+------------|------------
+double 		| float
+(unsigned)(long)int | int
+Time 		| datetime,time,date
 
 ### Extending
 
@@ -110,7 +119,7 @@ From here you have a wrapper class for the class you wanted to add to the Python
 
 For some cases it might not be enough to just create a wrapper class, this can be because it there are unique errors that are thrown, but it might also be because there is a list of a different type. It is also possible that the SWIG interface file is incomplete with just the import. The big majority of those problems will be solved by one of the following.
 
-### PyContainer
+##### PyContainer
 
 In order to add a new tuple you need to add a new method to pycontainer. This method should look like this:
 ```cpp
@@ -127,7 +136,7 @@ bool setTupleItem(PyObject *tuple, int i, const <your type> value)
 ```
 The function you should use to get the pyobject are generally retrieved from PyLong, PyFloat and the likes. An example for Strings is: `PyUnicode_FromString(value)`;
 
-### Pyerror
+##### PyError
 
 Adding a new error type the Python API is relatively simple. You simply add a new else if statement to the excisting if else loop in the `translate_exception_type` method of `pyerror` which should look like this:
 ```cpp
@@ -137,9 +146,8 @@ else if(typeid(e) == typeid(<your Qt/Ilwis exception>)){
 ```
 You can find the possible python errors in the `errors.h` file inside your python install directory.
 
- 
 
-### Pyvariant
+##### PyVariant
 
 If you want to extend the pyvariant file you need to add a method of the following make-up
 ```cpp
@@ -170,7 +178,9 @@ Python code that is going to be added has to be inserted in the relevant class, 
 ```
 This is mainly used to create typecasting possibilities within the python interface, think about the do method that returns an object\*, which within python is not cast-able. The templating done within this interface is generally used for simple base classes like Box2D etc. More details about the possibilities of this interface file can be found [here](http://www.swig.org/Doc2.0/index.html).
 
-#### Example: FeatureCoverage
+#### Example
+
+##### FeatureCoverage
 
 In this example we will explain how to add FeatureCoverage to the Python API. Obviously this class already has a wrapper class and is working correctly, but the example may be relevant.
 

@@ -1,4 +1,3 @@
-### Table of contents
 1. [About](#about)
 1. [Download & Installation](#download--installation)  
 1. [Hello World](#hello-world)  
