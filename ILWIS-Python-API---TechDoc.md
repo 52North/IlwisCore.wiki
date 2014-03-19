@@ -1,20 +1,20 @@
 ### Introduction
 This document is meant for developers, who want to extend the ILWIS Objects Python API. This Python API is based on SWIG and created in C++ using QtCreator, it is heavily recommended, that you have at least a general knowledge about these subjects. General documentation about ILWIS Objects can be found in [[ILWIS-Next-Generation-(Architecture)]] and [[ILWIS-Objects-overview]].
 
-The goal of this document is to educate the reader about the Python API of ILWIS Objects. We will go over the setup and idea behind its development, and we will also talk about how to set up the environment for yourself. The last part of this document will be about how you can actually expand or edit the Python API yourself as a developer.
+In this document we will go over the setup and idea behind the Python API's development, and we will also talk about how to set up the developement environment. The last part of this document will be about how you can actually expand or edit the Python API.
 
-*Please note the difference in `\\` and `/` when dealing with paths to files and directories. A small error in those can create strange and hard to track down bugs.*
+*Please note, that this document was created for Windows environment. Nevertheless it should as well be applicable for other developement environments. **Be aware of the difference in `\` and `/` when dealing with paths** to files and directories. A small error in those can create strange and hard to track down bugs.*
 
-### H1 Installation
-In order to actually produce thing for the ILWIS Objects Python API it is required you install a couple of programs. These programs form you working environment and are necessary to actually perform certain operations. This working environment exists of an editor(QT) and a Python 3 installation combined with the toolbox that actually made the creation of this API possible: SWIG.
+### Installation
+The developement environment for the ILWIS Objects Python API is based on the **QtCreator IDE** and a **Python 3** installation combined with the toolbox that actually made the creation of this API possible: **SWIG**.
 
-In the following paragraphs we will go over the setup and configuration of the working environment it is however assumed you have the Ilwis source code and the project folder (with the libraries etc.), if not the most recent version of the code can be found on the 52 North GitHub and the project folder on Google Drive.
+In the following paragraphs we will go over the setup and configuration of the developement environment. It is however assumed that you have a copy of the ILWIS source code and the project folder (with the libraries and resources etc.) in your working directory. If not the current version of the source code can be found in our repositories on GitHub ([IlwisCore](https://github.com/52North/IlwisCore), [IlwisConnectors](https://github.com/52North/IlwisConnectors)), external libraries and resources are until now only available on our project folder on Google Drive<sup>[\[TODO\]](#libshare)</sup>.
 
 #### QT
 
-ILWIS Objects is created in QTCreator because of its multiplatform advantage over visual studio, this however means that in order to run and compile ILWIS Objects you need a QT installation. And of course The ILWIS Objects project has to be configured correctly within QT this however will be done in another chapter.
+ILWIS Objects is created in QTCreator because of its multiplatform advantage over visual studio, this however means that in order to run and compile ILWIS Objects you need a QT installation. And of course the ILWIS Objects project has to be configured correctly within QT this however will be done in another chapter.
 
-First thing first: we have to install [QTCreator](http://qt-project.org/downloads#qt-creator). It is recommended to install all packages, this avoids the risk of missing a vital package later on.
+We have to install [QTCreator](http://qt-project.org/downloads#qt-creator). It is recommended to install all packages, this avoids the risk of missing a vital package later on.
 
 Once installed we have to setup the ILWIS Objects Projects within QT:
 
@@ -46,7 +46,7 @@ From the description on the swig site:
 
 [SWIG](http://www.swig.org/download.html) does not require an actual installation, it only needs to be downloaded and unzipped in the correct folder. Make sure you download the correct version for your operating system. Right now we use SWIG 2.12 as at the moment of writing this is the most recent version.
 
-### H2 Configuration
+### Configuration
 If you want to be able to actually compile your Python API you will have to configure all the projects correctly within QT. Also there have to be made a couple of additions to your path environment, since you want to run SWIG during the compilation.
 
 #### QT
@@ -63,7 +63,7 @@ You can find this under `<run><deployment><add deploy step>` make step.
 
 For the configuration of the Python and SWIG parts I refer to the user [README](https://github.com/52North/IlwisConnectors/blob/master/pythonapi/README) of the Python API.
 
-### H3 Implementation
+### Implementation
 In this chapter the actual design behind the Python API is explained, as well as the important details within the implementation. This is important as there have been made some, at first, not completely obvious or even logical choices. The usual cause of those choices is some bugs with QT-headers and SWIG. This had to be solved by creating more different types of headers, which made some things a little bit complex.
 
 #### The general idea
@@ -221,3 +221,4 @@ The only thing left to do is the actual implementation of these access methods, 
 
 ### Footnotes
 <a name="ref1">[1]</a>: Not yet compiled with `define Py_LIMITED_API` (stable ABI). See [Issue #25](https://github.com/52North/IlwisConnectors/issues/25).
+<a name="libshare">[TODO]</a>: DLLs and other resources files are not yet available for everyone. A file sharing solution needs to be found.
