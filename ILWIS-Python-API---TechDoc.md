@@ -1,5 +1,5 @@
 ### Introduction
-This document is meant for developers, who want to extend the ILWIS Objects Python API. This Python API is based on SWIG and created in C++ using QTCreator, it is heavily recommended you have at least a general knowledge about these subjects. It is also recommended you have a general idea about the general functionality of Ilwis itself. This information can be found in the actual ILWIS Objects documentation.
+This document is meant for developers, who want to extend the ILWIS Objects Python API. This Python API is based on SWIG and created in C++ using QtCreator, it is heavily recommended, that you have at least a general knowledge about these subjects. General documentation about ILWIS Objects can be found in [[ILWIS-Next-Generation-(Architecture)]] and [[ILWIS-Objects-overview]].
 
 The goal of this document is to educate the reader about the Python API of ILWIS Objects. We will go over the setup and idea behind its development, and we will also talk about how to set up the environment for yourself. The last part of this document will be about how you can actually expand or edit the Python API yourself as a developer.
 
