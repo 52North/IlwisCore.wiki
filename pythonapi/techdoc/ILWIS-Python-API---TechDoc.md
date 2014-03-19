@@ -76,11 +76,11 @@ The Python API is made using SWIG to wrap C++ headers, and this way generating a
 
 *The essence of the source tree of the Python API. Blue is python, green is Qt gray is standard C++ only*
 
-These new headers are generally copied from the original, with full path imports. Most of these classes are renamed by adding `pythonapi_` in front of it they can be found in the pythonapi project.
+These new headers are generally copied from the original, with full path imports. The source files are renamed by adding `pythonapi_` in front of it to circumvent possible debugger confusion.
 
 #### Python classes
 
-In order to actually convert certain things only found in C++ to python we needed to create some help classes in the pythonapi project, these classes are: pycontainer, pyerror and pyvariant.
+There are some special source files, that take care about the translation of standard C++ functionality into the Python pendant. Those files are  `pythonapi_pycontainer` for lists or tuples, `pythonapi_pyerror` for ERROR/exception handling and `pythonapi_pyvariant` for non-SWIG basic type conversion.
 
 ##### PyContainer
 
