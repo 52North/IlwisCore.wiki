@@ -169,12 +169,12 @@ Details about the construction of these kinds of methods and essentially all inf
 
 For certain classes it is required you edit the SWIG interface file within the Python API project (it is called objects.i). Generally this edit of the interface file is with static python code, which is required to solve the problem in the typeless object from the do method. This is usually done by inserting a static python method in the interface file, it is also possible that adding certain templates or definitions is needed.
 
-Currently we have a `to<Class>` function in a couple of the Python API classes, these are needed to cast the `object*` pointer from the do method as mentioned before, which means extending the interface file is only needed when the particular class can be a return type of the do function.
+Currently we have a `to<Class>` function in a couple of the Python API classes, these are needed to cast the `Object*` pointer from the do method as mentioned before, which means extending the interface file is only needed when the particular class can be a return type of the do function.
 
 Python code that is going to be added has to be inserted in the relevant class, this can be done using the following code block:
 ```cpp
 %extend pythonapi::<class to be inserted in> {
-%insert("python") %{<python code>%}}
+	%insert("python") %{<python code>%}}
 ```
 This is mainly used to create typecasting possibilities within the python interface, think about the do method that returns an object\*, which within python is not cast-able. The templating done within this interface is generally used for simple base classes like Box2D etc. More details about the possibilities of this interface file can be found [here](http://www.swig.org/Doc2.0/index.html).
 
