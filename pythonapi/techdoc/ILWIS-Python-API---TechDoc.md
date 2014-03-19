@@ -93,11 +93,12 @@ There was need to translate the errors thrown by the Ilwis system, the pyerror c
 ##### PyVariant
 
 This file take care about ILWIS basic type conversion into Python basic type conversion. 
-ILWIS type	| Python type
-------------|------------
-double 		| float
-(unsigned)(long)int | int
-Time 		| datetime,time,date
+
+ILWIS type	    | Python type  
+--------------------|------------  
+double 		    | float  
+(unsigned)(long)int | int  
+Time 		    | datetime,time,date  
 
 ### Extending
 
