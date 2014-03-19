@@ -1,22 +1,22 @@
 ### Introduction
-This document is meant for developers who want to extend or expand the Ilwis 4 python API. This python API is based on SWIG and created in C++ using QTCreator, it is heavily recommended you have at least a general knowledge about these subjects. It is also recommended you have a general idea about the general functionality of Ilwis itself. This information can be found in the actual Ilwis 4 documentation.
+This document is meant for developers, who want to extend the ILWIS Objects Python API. This Python API is based on SWIG and created in C++ using QTCreator, it is heavily recommended you have at least a general knowledge about these subjects. It is also recommended you have a general idea about the general functionality of Ilwis itself. This information can be found in the actual ILWIS Objects documentation.
 
-The goal of this document is to educate the reader about the Python API of Ilwis 4. We will go over the setup and idea behind its development, and we will also talk about how to set up the environment for yourself. The last part of this document will be about how you can actually expand or edit the python API yourself as a developer.
+The goal of this document is to educate the reader about the Python API of ILWIS Objects. We will go over the setup and idea behind its development, and we will also talk about how to set up the environment for yourself. The last part of this document will be about how you can actually expand or edit the Python API yourself as a developer.
 
 *Please note the difference in `\\` and `/` when dealing with paths to files and directories. A small error in those can create strange and hard to track down bugs.*
 
 ### H1 Installation
-In order to actually produce thing for the Ilwis 4 Python API it is required you install a couple of programs. These programs form you working environment and are necessary to actually perform certain operations. This working environment exists of an editor(QT) and a Python 3 installation combined with the toolbox that actually made the creation of this API possible: SWIG.
+In order to actually produce thing for the ILWIS Objects Python API it is required you install a couple of programs. These programs form you working environment and are necessary to actually perform certain operations. This working environment exists of an editor(QT) and a Python 3 installation combined with the toolbox that actually made the creation of this API possible: SWIG.
 
 In the following paragraphs we will go over the setup and configuration of the working environment it is however assumed you have the Ilwis source code and the project folder (with the libraries etc.), if not the most recent version of the code can be found on the 52 North GitHub and the project folder on Google Drive.
 
 #### QT
 
-Ilwis 4 is created in QTCreator because of its multiplatform advantage over visual studio, this however means that in order to run and compile Ilwis 4 you need a QT installation. And of course The Ilwis 4 project has to be configured correctly within QT this however will be done in another chapter.
+ILWIS Objects is created in QTCreator because of its multiplatform advantage over visual studio, this however means that in order to run and compile ILWIS Objects you need a QT installation. And of course The ILWIS Objects project has to be configured correctly within QT this however will be done in another chapter.
 
 First thing first: we have to install [QTCreator](http://qt-project.org/downloads#qt-creator). It is recommended to install all packages, this avoids the risk of missing a vital package later on.
 
-Once installed we have to setup the Ilwis 4 Projects within QT:
+Once installed we have to setup the ILWIS Objects Projects within QT:
 
 1. Select projects from the `<quick menu><build and run><build>`
 1. `<File><OpenProject>` and do this for:
@@ -33,10 +33,10 @@ Once installed we have to setup the Ilwis 4 Projects within QT:
 Make sure the build directory is: `<your Ilwis>\projects\temp\core\Debug`
 
 1. You can use the standard settings for now. You should see the configuration chapter for the actual configurations.
-1. Done, wheeeeeeee!
+1. Done, wheeeeeeee!
 
 #### Python
-The python API is compiled for python 3.0 and higher<sup>[\[1\]](#ref1)</sup>, which means we recommend you install the most recent [version](https://www.python.org/downloads/). Again it is recommended to do a full installation. It might also be useful to install a python editor for the creation and eventual running of test scripts.
+The Python API is compiled for python 3.0 and higher<sup>[\[1\]](#ref1)</sup>, which means we recommend you install the most recent [version](https://www.python.org/downloads/). Again it is recommended to do a full installation. It might also be useful to install a python editor for the creation and eventual running of test scripts.
 
 #### SWIG
 
@@ -68,7 +68,7 @@ In this chapter the actual design behind the Python API is explained, as well as
 
 #### The general idea
 
-The python API is made using SWIG to wrap C++ headers, and this way generating a library usable by python code. It is however not as easy as it looks to wrap the ILWIS header files with SWIG. Because Python on windows is compiled using MSVC++ (Microsoft visual studio) and ILWIS is compiled using gcc for multiplatform purposes. This creates an interesting problem with headers during the SWIG compilation: MSVC imports the standard libraries because it gets called first, which causes gcc to not find its required libraries. This required us to create our own C++ header which tells SWIG exactly what to import from where.
+The Python API is made using SWIG to wrap C++ headers, and this way generating a library usable by python code. It is however not as easy as it looks to wrap the ILWIS header files with SWIG. Because Python on windows is compiled using MSVC++ (Microsoft visual studio) and ILWIS is compiled using gcc for multiplatform purposes. This creates an interesting problem with headers during the SWIG compilation: MSVC imports the standard libraries because it gets called first, which causes gcc to not find its required libraries. This required us to create our own C++ header which tells SWIG exactly what to import from where.
 
 [[SWIG-Toolchain(C++_-_Python).png]]
 
@@ -90,11 +90,11 @@ There was need to translate the errors thrown by the Ilwis system, the pyerror c
 
 ### Extending
 
-Extending the python API will mainly be done by adding more Ilwis classes to its functionality. Adding a class to the Python API has to be done by creating a wrapper class for it so SWIG can actually compile it.
+Extending the Python API will mainly be done by adding more Ilwis classes to its functionality. Adding a class to the Python API has to be done by creating a wrapper class for it so SWIG can actually compile it.
 
 #### Creating a wrapper class
 
-In order to add a class to the python API you need to create a wrapper class for it, this is needed to avoid the problem with the swig headers. A wrapper class consists of a header and a cpp file. The Header file should have a member with a pointer to an object of the actual Ilwis class, the following step by step breakdown will go over all the details. For examples we refer to the actual source code, make sure to actually compare the original and the wrappers classes next to each other, you should also take a look at the example.
+In order to add a class to the Python API you need to create a wrapper class for it, this is needed to avoid the problem with the swig headers. A wrapper class consists of a header and a cpp file. The Header file should have a member with a pointer to an object of the actual Ilwis class, the following step by step breakdown will go over all the details. For examples we refer to the actual source code, make sure to actually compare the original and the wrappers classes next to each other, you should also take a look at the example.
 
 * The first thing to do is the creation of the actual wrapper class, we adapted the following naming scheme: `pythonapi_<class>`. The wrapper class requires both a header and a source file.
 * The next thing to do would be copying the header file from the original to the wrapper version. Important is to remove all the imports from this file, also important is the declaration of a namespace in which you declare the class you are wrapping.
@@ -102,7 +102,7 @@ In order to add a class to the python API you need to create a wrapper class for
 * Afterwards you have to redirect the function calls to the correct Ilwis class, you can actually refer to those Ilwis classes, but it requires relative path imports. (recommended you study the code for examples)
 * Last thing to do Is register the class in the SWIG interface file (`ilwisobjects.i`)
 
-From here you have a wrapper class for the class you wanted to add to the python API, It is however recommended you test it by adding an additional test to the python test (in python).
+From here you have a wrapper class for the class you wanted to add to the Python API, It is however recommended you test it by adding an additional test to the python test (in python).
 
 #### Extra extending
 
@@ -127,7 +127,7 @@ The function you should use to get the pyobject are generally retrieved from PyL
 
 ### Pyerror
 
-Adding a new error type the python API is relatively simple. You simply add a new else if statement to the excisting if else loop in the `translate_exception_type` method of `pyerror` which should look like this:
+Adding a new error type the Python API is relatively simple. You simply add a new else if statement to the excisting if else loop in the `translate_exception_type` method of `pyerror` which should look like this:
 ```cpp
 else if(typeid(e) == typeid(<your QT/Ilwis exception>)){
 	return <the corresponding python exception type>;
@@ -135,7 +135,7 @@ else if(typeid(e) == typeid(<your QT/Ilwis exception>)){
 ```
 You can find the possible python errors in the `errors.h` file inside your python install directory.
 
- 
+ 
 
 ### Pyvariant
 
@@ -159,7 +159,7 @@ Details about the construction of these kinds of methods and essentially all inf
 
 For certain classes it is required you edit the SWIG interface file within the Python API project (it is called objects.i). Generally this edit of the interface file is with static python code, which is required to solve the problem in the typeless object from the do method. This is usually done by inserting a static python method in the interface file, it is also possible that adding certain templates or definitions is needed.
 
-Currently we have a `to<Class>` function in a couple of the python API classes, these are needed to cast the `object*` pointer from the do method as mentioned before, which means extending the interface file is only needed when the particular class can be a return type of the do function.
+Currently we have a `to<Class>` function in a couple of the Python API classes, these are needed to cast the `object*` pointer from the do method as mentioned before, which means extending the interface file is only needed when the particular class can be a return type of the do function.
 
 Python code that is going to be added has to be inserted in the relevant class, this can be done using the following code block:
 ```cpp
@@ -190,7 +190,7 @@ namespace pythonapi {
     class FeatureCoverage : public Coverage;
 }
 ```
-Next up is the adding of our access methods, because we want the python side of the code to able to actually use this class. Also important is a pointer to an instance of the actual Ilwis Featurecoverage, we need this to get the actual functionality inside our wrapper. Which access methods you add depends on the functionality you want the python API to have. In this example we implement 2 different constructors, a method to get a feature iterator of the coverage, a query for the feature count and a new feature function. Additionally we need to implement a toFeatureCoverage method in this example, this helps casting the `Object*` in the do function to the correct type. Our header now looks like this:
+Next up is the adding of our access methods, because we want the python side of the code to able to actually use this class. Also important is a pointer to an instance of the actual Ilwis Featurecoverage, we need this to get the actual functionality inside our wrapper. Which access methods you add depends on the functionality you want the Python API to have. In this example we implement 2 different constructors, a method to get a feature iterator of the coverage, a query for the feature count and a new feature function. Additionally we need to implement a toFeatureCoverage method in this example, this helps casting the `Object*` in the do function to the correct type. Our header now looks like this:
 
 ```cpp
 namespace Ilwis {
