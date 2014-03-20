@@ -70,17 +70,49 @@ In this chapter the actual design behind the Python API is explained, as well as
 
 #### The general idea
 
-The Python API is made using SWIG to wrap C++ headers, and this way generating a library usable by Python code. It is however not as easy as it looks to wrap the ILWIS header files with SWIG. Because Python on Windows is compiled using MSVC++ (Microsoft Visual Studio) and ILWIS is compiled using gcc of MinGW for multi-platform purposes. This creates an interesting problem with headers during the SWIG compilation: MSVC imports the standard libraries because it gets called first, which causes gcc to not find its required libraries. This causes us to create our own C++ headers, which consist of only standard C++ supported by both sides, SWIG-Python and ILWIS-Qt.
+The Python API is made using SWIG to wrap C++ headers, and this way generating a library usable by Python code. It is however not as easy as it looks to wrap the ILWIS header files with SWIG. Because Python on Windows is compiled using MSVC++ (Microsoft Visual Studio) and ILWIS is compiled using gcc of MinGW for multi-platform purposes. This creates an interesting problem with headers during the SWIG compilation: The generated wrapper code tries to include Python (MSVC-)headers first, which causes gcc to not find some of the required declaration for Qt implementations.  
+The solution was to create separate C++ headers that brake down the ILWIS C++ API and the Python API to standard C++, which is supported by both sides: Python and ILWIS(Qt).
 
 [[SWIG-Toolchain(C++_-_Python).png]]
-
 *The essence of the source tree of the Python API. Blue is python, green is Qt gray is standard C++ only*
 
-These new headers are generally copied from the original, with full path imports. The source files are renamed by adding `pythonapi_` in front of it to circumvent possible debugger confusion.
+#### ILWIS side wrappers
 
-#### Python classes
+The ILWIS side wrappers are generally copied from the original headers, with full path imports. The source files are renamed by adding `pythonapi_` in front of it to circumvent possible debugger confusion.
 
-There are some special source files, that take care about the translation of standard C++ functionality into the Python pendant. Those files are  `pythonapi_pycontainer` for lists or tuples, `pythonapi_pyerror` for ERROR/exception handling and `pythonapi_pyvariant` for non-SWIG basic type conversion.
+[[ILWIS_Python_API_classdiagram.png]]
+*This is an overview over the wrapped ILWIS functionality as a class diagram.*
+
+##### QVariant
+
+Within the ILWIS framework the QVariant class is generally used to return user data. In the files `pythonapi_qvariant.*` we provide three methods to translate between the ILWIS basic types and Python basic types stored in a QVariant. Those basic types are: 
+
+ILWIS type	    	 | Python type  
+---------------------|------------  
+QString				 | str
+bool				 | bool
+double 		         | float  
+(unsigned)(long)*int | int  
+Time 		    	 | datetime,time,date  
+
+Later the a conversion from `std::vector<QVariant>` to Python tuple was added here, which uses functionality of PyContainer.
+
+##### Error (QIssueLogger)
+The files `pythonapi_error.*` provide the following ILWIS Python API specific Exceptions:
+
+Exception	| Meaning
+------------|-----------------------
+InvalidObject| The used IlwisObject eithe doesn't exist (any more) or is not valid 
+ImportError	| to emphasize, that the extension ilwisobjects had problems during initialization
+OSError		| 	
+NotImplementedError	| 
+StopIteration | 
+
+These C++ exceptions are caught be the generated wrapper code and translated into the appropriate Python pendant. 
+
+#### Python side wrappers
+
+There are some special source files, that take care about the translation of standard C++ functionality into the Python pendant. Those files are  `pythonapi_pycontainer` for lists or tuples and `pythonapi_pyerror` for ERROR/exception handling.
 
 ##### PyContainer
 
@@ -89,16 +121,6 @@ The translation between list and or vectors in c to python native lists by SWIG 
 ##### PyError
 
 There was need to translate the errors thrown by the Ilwis system, the pyerror class is meant to solve this. It translates the exceptions thrown by the c code to exceptions useable by the python code.
-
-##### PyVariant
-
-This file take care about ILWIS basic type conversion into Python basic type conversion. 
-
-ILWIS type	    | Python type  
---------------------|------------  
-double 		    | float  
-(unsigned)(long)int | int  
-Time 		    | datetime,time,date  
 
 ### Extending
 
