@@ -45,7 +45,10 @@ There is no fundamental difference between local and remote data/services. The e
 ## A view on the system
 The envisaged structure and placement of component(types) 
 
+<p align="center">
+  <img />
 [[ComponentStack.png]]
+</p>
 
 * Data-sources. This block represents sets of components that link to specific types of data sources. They are independent of each other and are loosely coupled to the system. Functional they must do a translation of external data representation to internal data representation to ensure a common view on the data internally.
 * Toolboxes. Connectivity to services/processing. Similar to the previous block this represents the mapping of external representation of processing into an internal (usable) one. The processing remains of course in the original source but by creating a general representation of it, other components may have access to it in a transparent way.
