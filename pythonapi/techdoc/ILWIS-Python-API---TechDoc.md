@@ -105,8 +105,8 @@ Exception	| Meaning
 InvalidObject| The used IlwisObject eithe doesn't exist (any more) or is not valid 
 ImportError	| to emphasize, that the extension ilwisobjects had problems during initialization
 OSError		| 	
-NotImplementedError	| 
-StopIteration | 
+NotImplementedError	| This feature is not yet available in the Python API
+StopIteration | Used to indicate end of container object during for(each) loops
 
 These C++ exceptions are caught be the generated wrapper code and translated into the appropriate Python pendant. 
 
