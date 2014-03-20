@@ -74,6 +74,7 @@ The gateway for data and operations into (and out of) the system are the connect
 * Operation connectors. They translate the call into an external processing source into an internal one.
 
 The diagram below shows hows this should play together
-
+<p align="center">
+  <img />
 [[ComponentsTogether.png]]
-
+</p>
