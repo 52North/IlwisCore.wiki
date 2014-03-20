@@ -1,5 +1,5 @@
 1. [Overview](#Overview)
-1. [Catalog](#Catalog)
+1. [Catalog](# Catalog)
 1. [CoordinateSystem](#CoordinateSystem)
 1. [Domain](#Domain)
 	1. [Parent domains and strictness](#Parent-domains-and-strictness)
@@ -13,6 +13,6 @@
 1. [Georeference](#Georeference)
 	1.[Georeference types](#Georeference types)
 1. [OperationMetadata](#OperationMetadata)
-1. [Projection][#Projection]
-1. [RasterCoverage][#RasterCoverage]
-1. [Table][#Table]
+1. [Projection](#Projection)
+1. [RasterCoverage](#RasterCoverage)
+1. [Table](#Table)
