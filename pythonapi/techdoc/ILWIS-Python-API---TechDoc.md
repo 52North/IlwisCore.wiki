@@ -66,26 +66,39 @@ Description from the SWIG website:
   * Working directory: `%{sourceDir}\pythonapi`  
 
 ### Implementation
-In this chapter the actual design behind the Python API is explained, as well as the important details within the implementation. This is important as there have been made some, at first, not completely obvious or even logical choices. The usual cause of those choices is some bugs with Qt-headers and SWIG. This had to be solved by creating more different types of headers, which made some things a little bit complex.
+In this chapter we discuss the actual design of the Python API, as well as some important details within the implementation. This is important as we made some, at first glance, not completely obvious or even logical choices. Most of those choices where made because of SWIG being not perfect and generally incompatibility of Qt and Python sources due to dedication to different C++ compilers (MSVC vs. GCC).  
 
-#### The general idea
+#### The general idea 
 
-The Python API is made using SWIG to wrap C++ headers, and this way generating a library usable by Python code. It is however not as easy as it looks to wrap the ILWIS header files with SWIG. Because Python on Windows is compiled using MSVC++ (Microsoft Visual Studio) and ILWIS is compiled using gcc of MinGW for multi-platform purposes. This creates an interesting problem with headers during the SWIG compilation: The generated wrapper code tries to include Python (MSVC-)headers first, which causes gcc to not find some of the required declaration for Qt implementations.  
-The solution was to create separate C++ headers that brake down the ILWIS C++ API and the Python API to standard C++, which is supported by both sides: Python and ILWIS(Qt).
+The Python API is made using SWIG to wrap the ILWIS C++ headers, and this way generating a library usable by Python code as an extension (module). It is however not as easy as it looks to wrap the ILWIS header files with SWIG. Because Python on Windows is compiled using MSVC++ (Microsoft Visual Studio) and ILWIS is compiled using gcc of MinGW for multi-platform purposes. This creates an interesting problem with headers during the SWIG compilation: The generated wrapper code tries to include Python (MSVC-)headers first, which causes gcc to fail on finding some of the required declaration for Qt implementations. The solution was to create separate C++ headers that brake down the ILWIS C++ API and the Python API C API to standard C++, which is supported by both sides: Python and ILWIS(Qt).
 
 [[SWIG-Toolchain(C++_-_Python).png]]
-*The essence of the source tree of the Python API. Blue is python, green is Qt gray is standard C++ only*
+*The essence of the source tree of the Python API. Blue is python, green is Qt gray is standard C++ only. Source: SWIG-Toolchain(C++_-_Python).vsd on Google Drive.*
+
+### SWIG interface file (ilwisobjects.i)
+
+The SWIG interface file forms the basis of our Python ILWIS extension. Here both sides (ILWIS(Qt) and Python) are glued together. Technically speaking SWIG uses this interface file both as an entry point, to find out which C++ declarations should be wrapped, and as general configuration file for the extension module. The first thing, which is done in the interface file .... 
+For certain classes you need to edit the SWIG interface file `ilwisobjects.i`. Generally this edit of the interface file is with static python code, which is required to solve the problem in the typeless object from the do method. This is usually done by inserting a static python method in the interface file, it is also possible that adding certain templates or definitions is needed.
+
+Currently we have a `to<Class>` function in a couple of the Python API classes, these are needed to cast the `Object*` pointer from the do method as mentioned before, which means extending the interface file is only needed when the particular class can be a return type of the do function.
+
+Python code that is going to be added has to be inserted in the relevant class, this can be done using the following code block:
+```cpp
+%extend pythonapi::<class to be inserted in> {
+	%insert("python") %{<python code>%}}
+```
+This is mainly used to create typecasting possibilities within the python interface, think about the do method that returns an object\*, which within python is not cast-able. The templating done within this interface is generally used for simple base classes like Box2D etc. More details about the possibilities of this interface file can be found [here](http://www.swig.org/Doc2.0/index.html).
 
 #### ILWIS side wrappers
 
 The ILWIS side wrappers are generally copied from the original headers, with full path imports. The source files are renamed by adding `pythonapi_` in front of it to circumvent possible debugger confusion.
 
 [[ILWIS_Python_API_classdiagram.png]]
-*This is an overview over the wrapped ILWIS functionality as a class diagram.*
+*This is an overview over the wrapped ILWIS functionality as a class diagram. Source: ILWIS_Python_API_classdiagram.vsd on Google Drive.*
 
 ##### QVariant
 
-Within the ILWIS framework the QVariant class is generally used to return user data. In the files `pythonapi_qvariant.*` we provide three methods to translate between the ILWIS basic types and Python basic types stored in a QVariant. Those basic types are: 
+Within the ILWIS framework the QVariant class is generally used to return user data. In the files `pythonapi_qvariant.*` we provide three methods to translate between the ILWIS basic types and Python basic types stored in a QVariant. Those basic type translations are: 
 
 ILWIS type	    	 | Python type  
 ---------------------|------------  
@@ -93,32 +106,32 @@ QString				 | str
 bool				 | bool
 double 		         | float  
 (unsigned)(long)*int | int  
-Time 		    	 | datetime,time,date  
+Ilwis::Time	    	 | datetime,time,date  
 
-Later the a conversion from `std::vector<QVariant>` to Python tuple was added here, which uses functionality of PyContainer.
+Later for convenience the a conversion from `std::vector<QVariant>` to Python tuple was added here, which uses functionality of PyContainer.
 
 ##### Error (QIssueLogger)
-The files `pythonapi_error.*` provide the following ILWIS Python API specific Exceptions:
+The files `pythonapi_error.*` provide the following ILWIS Python API specific exceptions and wrapper functions to translate them to Python exceptions:
 
 Exception	| Meaning
 ------------|-----------------------
-InvalidObject| The used IlwisObject eithe doesn't exist (any more) or is not valid 
-ImportError	| to emphasize, that the extension ilwisobjects had problems during initialization
-OSError		| 	
-NotImplementedError	| This feature is not yet available in the Python API
-StopIteration | Used to indicate end of container object during for(each) loops
+InvalidObject| to indicate an error caused by the attempt to use an invalid (ilwis) object
+ImportError	| to indicate an error during module initialization
+OSError		| to indicate an error during operating system interaction (like IO error)
+NotImplementedError	| to indicate that this ilwis functionality is not yet implemented
+StopIteration | to indicate next() == it.end() the Python way during for(each) loops
 
-These C++ exceptions are caught be the generated wrapper code and translated into the appropriate Python pendant. 
+These C++ exceptions are caught be the generated wrapper code and translated into the appropriate Python pendant. See [SWIG interface file (ilwisobjects.i)](#swig-interface-file-(ilwisobjects.i)) for more information about how exceptions are caught.
 
 #### Python side wrappers
 
 There are some special source files, that take care about the translation of standard C++ functionality into the Python pendant. Those files are  `pythonapi_pycontainer` for lists or tuples and `pythonapi_pyerror` for ERROR/exception handling.
 
-##### PyContainer
+##### Containers
 
 The translation between list and or vectors in c to python native lists by SWIG is not working as it should, so a work around was needed, this work around is the pycontainer class. It does this by creating a tuple of those lists and passing this on to the python part of the code. The currently implemented tuples are string, int (64 and 32), double and long .
 
-##### PyError
+##### Errors
 
 There was need to translate the errors thrown by the Ilwis system, the pyerror class is meant to solve this. It translates the exceptions thrown by the c code to exceptions useable by the python code.
 
@@ -187,19 +200,6 @@ else{
 }
 ```
 Details about the construction of these kinds of methods and essentially all information about the c interface of python can be found [here](http://docs.python.org/3.3/c-api/).
-
-### SWIG interface file
-
-For certain classes it is required you edit the SWIG interface file within the Python API project (it is called objects.i). Generally this edit of the interface file is with static python code, which is required to solve the problem in the typeless object from the do method. This is usually done by inserting a static python method in the interface file, it is also possible that adding certain templates or definitions is needed.
-
-Currently we have a `to<Class>` function in a couple of the Python API classes, these are needed to cast the `Object*` pointer from the do method as mentioned before, which means extending the interface file is only needed when the particular class can be a return type of the do function.
-
-Python code that is going to be added has to be inserted in the relevant class, this can be done using the following code block:
-```cpp
-%extend pythonapi::<class to be inserted in> {
-	%insert("python") %{<python code>%}}
-```
-This is mainly used to create typecasting possibilities within the python interface, think about the do method that returns an object\*, which within python is not cast-able. The templating done within this interface is generally used for simple base classes like Box2D etc. More details about the possibilities of this interface file can be found [here](http://www.swig.org/Doc2.0/index.html).
 
 #### Example
 
