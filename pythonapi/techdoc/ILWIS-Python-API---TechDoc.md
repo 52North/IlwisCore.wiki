@@ -70,24 +70,10 @@ In this chapter we discuss the actual design of the Python API, as well as some 
 
 #### The general idea 
 
-The Python API is made using SWIG to wrap the ILWIS C++ headers, and this way generating a library usable by Python code as an extension (module). It is however not as easy as it looks to wrap the ILWIS header files with SWIG. Because Python on Windows is compiled using MSVC++ (Microsoft Visual Studio) and ILWIS is compiled using gcc of MinGW for multi-platform purposes. This creates an interesting problem with headers during the SWIG compilation: The generated wrapper code tries to include Python (MSVC-)headers first, which causes gcc to fail on finding some of the required declaration for Qt implementations. The solution was to create separate C++ headers that brake down the ILWIS C++ API and the Python API C API to standard C++, which is supported by both sides: Python and ILWIS(Qt).
+The Python API is made using SWIG to wrap the ILWIS C++ headers, and this way generating a library usable by Python code as an extension (module). It is however not as easy as it looks to wrap the ILWIS header files with SWIG. Because Python on Windows is compiled using MSVC++ (Microsoft Visual Studio) and ILWIS is compiled using gcc of MinGW for multi-platform purposes. This creates an interesting problem with headers during the SWIG compilation: The generated wrapper code tries to include Python (MSVC-)headers first, which causes gcc to fail on finding some of the required declaration for Qt implementations. The solution was to create separate C++ headers that brake down the ILWIS C++ API and the Python API C API to standard C++, which is supported by both sides: Python and ILWIS(Qt). More detailed information about these decisions can be found in [[IWLIS-Python-API---Requirements]].
 
 [[SWIG-Toolchain(C++_-_Python).png]]
 *The essence of the source tree of the Python API. Blue is python, green is Qt gray is standard C++ only. Source: SWIG-Toolchain(C++_-_Python).vsd on Google Drive.*
-
-### SWIG interface file (ilwisobjects.i)
-
-The SWIG interface file forms the basis of our Python ILWIS extension. Here both sides (ILWIS(Qt) and Python) are glued together. Technically speaking SWIG uses this interface file both as an entry point, to find out which C++ declarations should be wrapped, and as general configuration file for the extension module. The first thing, which is done in the interface file .... 
-For certain classes you need to edit the SWIG interface file `ilwisobjects.i`. Generally this edit of the interface file is with static python code, which is required to solve the problem in the typeless object from the do method. This is usually done by inserting a static python method in the interface file, it is also possible that adding certain templates or definitions is needed.
-
-Currently we have a `to<Class>` function in a couple of the Python API classes, these are needed to cast the `Object*` pointer from the do method as mentioned before, which means extending the interface file is only needed when the particular class can be a return type of the do function.
-
-Python code that is going to be added has to be inserted in the relevant class, this can be done using the following code block:
-```cpp
-%extend pythonapi::<class to be inserted in> {
-	%insert("python") %{<python code>%}}
-```
-This is mainly used to create typecasting possibilities within the python interface, think about the do method that returns an object\*, which within python is not cast-able. The templating done within this interface is generally used for simple base classes like Box2D etc. More details about the possibilities of this interface file can be found [here](http://www.swig.org/Doc2.0/index.html).
 
 #### ILWIS side wrappers
 
@@ -135,19 +121,48 @@ The translation between list and or vectors in c to python native lists by SWIG 
 
 There was need to translate the errors thrown by the Ilwis system, the pyerror class is meant to solve this. It translates the exceptions thrown by the c code to exceptions useable by the python code.
 
+#### SWIG interface file (ilwisobjects.i)
+
+The SWIG interface file forms the basis of our Python ILWIS extension. Here both sides (ILWIS(Qt) and Python) are glued together. Technically speaking SWIG uses this interface file both as an entry point to find C++ declarations to be wrapped and as general configuration file for the extension module. 
+
+For the general configuration part please read through [the SWIG documentation](http://www.swig.org/Doc2.0/index.html).
+
+The SWIG directive **`%init %{ ... %}`** is used to run ILWIS specific initialization code, when loading (importing) the ilwisobjects extension. In our case we declare some API specific exception classes and initialize the ILWIS kernel.
+
+The SWIG directive **`%exception{ ..}`** tells SWIG to wrap every single API call into a `try{..}catch(..){..}` clause, which helps to ensure native python exception handling instead of application crash. This way we could also implement a translation (`translate_Exception_type(..)`) of custom ILWIS exceptions into either native or extension specific Python exceptions. 
+
+By stating **`%include "pythonapi_*.h"`** SWIG sees only the standard C++  headers wrapping ILWIS(Qt) and the Python header. From these headers it automatically creates wrapper code both in C/C++ and Python. The SWIG directive `%include ...` in contrast to `#include ...` only tells SWIG to create the wrapper code for this (and no further referenced headers), so additionally we have to make sure that gcc can find the ILWIS wrapper declarations (the headers) by passing **`#include "pythonapi_*.h"`** directly to the SWIG wrapper source `ilwisobjects_wrap.cxx` via the `%{ ...%}` directive.
+
+For certain classes you need to make use of the SWIG interface file `ilwisobjects.i` to write more specialized wrapper code.   
+* One use-case, which requires Python side wrapper code, solves the problem that Python is **dynamically typed** but SWIG does only static typing like C++. In our case the method **`Engine.do(...)`** simply returns the general super class type `pythonapi::Object`. So we have a function of this shape `public static <classType>* to<classTypeName>(Object*)` in a all of the Python API classes which can be returned by `do(...)`, these are needed to cast the returned `Object` instance to their specialized Python class type. Finally the Python wrapper code uses the `.ilwisType()` method to determine the specialized class type and the SWIG wrapped `to<classTypeName>(..)` methods to finally type-cast the returned object.
+
+To inserted Python code in the relevant class, you can use the `%extend ..` and `%insert(..) %{...%}` directive like this:
+```cpp
+%extend pythonapi::<class to be inserted in> {
+	%insert("python") %{
+		<python code>
+	%}
+}
+```
+This is used to turn private attributes into properties by calling getter and setter methods.
+
+The `%template(...) ...` directive is used to instantiate specialized C++ template classes. This is necessary since templates are compile-time constructs, so no other SWIG-way make C++ templating visible for Python.
+
 ### Extending
 
-Extending the Python API will mainly be done by adding more Ilwis classes to its functionality. Adding a class to the Python API has to be done by creating a wrapper class for it so SWIG can actually compile it.
+Extending the Python API will mainly be done by adding more ILWIS classes to its functionality. Adding a class to the Python API has to be done by creating a wrapper class which SWIG can actually compile.
 
 #### Creating a wrapper class
 
-In order to add a class to the Python API you need to create a wrapper class for it, this is needed to avoid the problem with the swig headers. A wrapper class consists of a header and a cpp file. The Header file should have a member with a pointer to an object of the actual Ilwis class, the following step by step breakdown will go over all the details. For examples we refer to the actual source code, make sure to actually compare the original and the wrappers classes next to each other, you should also take a look at the example.
+A wrapper class consists of a header and a cpp file. The following step by step breakdown will go over all the details. For examples we refer to the actual source code, make sure to actually compare the original and the wrappers classes next to each other, you should also take a look at the [example](#example).
 
-* The first thing to do is the creation of the actual wrapper class, we adapted the following naming scheme: `pythonapi_<class>`. The wrapper class requires both a header and a source file.
-* The next thing to do would be copying the header file from the original to the wrapper version. Important is to remove all the imports from this file, also important is the declaration of a namespace in which you declare the class you are wrapping.
-* The next thing to do is adding a pointer to the original class (If possible try to use an unique pointer, else use an shared pointer). This should be an internal member, either protected or private depending on the class.
-* Afterwards you have to redirect the function calls to the correct Ilwis class, you can actually refer to those Ilwis classes, but it requires relative path imports. (recommended you study the code for examples)
-* Last thing to do Is register the class in the SWIG interface file (`ilwisobjects.i`)
+1. Copy the source and header file from the original to the pythonapi version. 
+1. Rename the source and header file. We adapted the following naming scheme to prevent debugger confusion: `pythonapi_<class>`. 
+1. If the new class is not derived from `pythonapi::IlwisObject`, the next thing to do is adding a private or protected member (preferably of type `std::unique_ptr<>` or `std::shared_ptr<>`) that points to the instance of the actual ILWIS class.
+1. Remove all the imports to non-standard C++ headers from the wrapper header and replace Qt and ILWIS types by their closest SWIG-able equivalent und by `PyObject*` and take care about the conversion in the source file.
+1. Move the wrapper class into the `namespace pythonapi` in which you declare the class you are wrapping. 
+1. Afterwards you have to redirect the function calls to the correct ILWIS class, you can actually refer to those ILWIS classes, but it requires relative path imports. (recommended you study the code for examples)
+1. Last thing to do Is register the class in the SWIG interface file (`ilwisobjects.i`), see [SWIG interface file](#swig-interface-file).
 
 From here you have a wrapper class for the class you wanted to add to the Python API, It is however recommended you test it by adding an additional test to the python test (in python).
 
