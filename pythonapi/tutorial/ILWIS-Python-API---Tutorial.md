@@ -155,6 +155,7 @@ boolean|True or False
 percentage|0.00% to 100.00% (step size 0.01)
 distance|0.00 to 1000000000.00 (step size 0.01)
 NDVI|-1.00 to 1.00 (step size 0.01)
+time| ISO 8601 compatible times
 
 CoordinateSystem
 ----------------
