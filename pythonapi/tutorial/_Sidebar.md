@@ -10,7 +10,7 @@
 	1. [Geometry](#geometry)  
 1. [RasterCoverage](#rastercoverage)  
 	1. [Georeference](#georeference)  
-	1. [PixelIterator](#rasteriterator)
+	1. [PixelIterator](#pixeliterator)
 	1. [Numpy](#numpy)
 1. [Operation](#operation)  
 	1. [Raster operations](#raster-operations)  
