@@ -56,12 +56,21 @@ Most IlwisObjects allow to load data from files or other external sources but by
 ```python
 fc = ilwis.FeatureCoverage("newFC")
 ```  
-You can later ask each IlwisObject of it’s name or change it even:  
+You can later ask each IlwisObject about it’s name:  
 ```pyhton
-"newFC" == fc.name()
+fc.name()
+```
+	```python
+	'newFC'
+	```
+or change it even:
+```python
 fc.name("newName")
-"newName" == fc.name()
+fc.name()
 ```  
+	```python
+	'newName'
+	```
 This new FeatureCoverage will stay an internal object until the input connector is set to an external resource by calling `python .setConnection` (line 6) specifying the type of data (`"vectormap"`), the connector to use (`"ilwis3"`) and the connector mode (`cmINPUT`):  
 ```python
 fc.isInternal()
