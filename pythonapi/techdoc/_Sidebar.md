@@ -11,6 +11,5 @@
 	1. [SWIG interface file](#swig-interface-file)
 1. [Extending](#extending) 
 	1. [Creating a wrapper class](#creating-a-wrapper-class)  
-	1. [Extra extending](#extra-extending)
-	1. [Example](#example)	
+	1. [Writing tests](#writing-tests) 
 1. [Footnotes](#footnotes)

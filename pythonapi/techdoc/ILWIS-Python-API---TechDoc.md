@@ -107,7 +107,7 @@ OSError		| to indicate an error during operating system interaction (like IO err
 NotImplementedError	| to indicate that this ilwis functionality is not yet implemented
 StopIteration | to indicate next() == it.end() the Python way during for(each) loops
 
-These C++ exceptions are caught by the generated wrapper code and translated into the appropriate Python pendant. See [SWIG interface file (ilwisobjects.i)](#swig-interface-file-(ilwisobjects.i)) for more information about how exceptions are caught and translated.
+These C++ exceptions are caught by the generated wrapper code and translated into the appropriate Python pendant. See [SWIG interface file (ilwisobjects.i)](#swig-interface-file-ilwisobjects.i) for more information about how exceptions are caught and translated.
 
 Further more wrapper functions like `ilwisFeatureCreationError_type_info()` help to [translate ILWIS internal ErrorObjects to custom Python exceptions](#errors).
 
@@ -121,7 +121,7 @@ The proposed SWIG-way to translate std::vector<> via `std_vector.i` caused inclu
 
 ##### Errors
 
-The method `PyObject* translate_Exception_type(std::exception&)` translates the exceptions thrown in C++ code to Errors(PyObjects) catchable by the Python code by comparing their `const std::type_info& .. = typeid(...)`. The translation table: 
+The method `PyObject* translate_Exception_type(std::exception&)` translates the exceptions thrown in C++ code to Errors(PyObjects) catchable by the Python code by comparing their `const std::type_info& .. = typeid(...)`. See [SWIG interface file (ilwisobjects.i)](#swig-interface-file-ilwisobjects.i) for more information about how exceptions are caught and translated.The translation table: 
 
 C++ Exception			| Python Exception						| Meaning
 ------------------------|---------------------------------------|-------------------------------------------------------------------------
@@ -137,9 +137,8 @@ geos::io::ParseException| SyntaxError							| indocate wrong syntax detected dur
 std::bad_alloc			| MemoryError							| general system error during memory allocation
 std::out_of_range		| IndexError							| indication wrong index on attempt to access container item
 std::domain_error		| ValueError							| error during object conversion
-<else>					| Exception								| all other unhandled exceptions
+\<else\>				| Exception								| all other unhandled exceptions
  
-See [SWIG interface file (ilwisobjects.i)](#swig-interface-file-(ilwisobjects.i)) for more information about how exceptions are caught and translated.
 
 #### SWIG interface file (ilwisobjects.i)
 
@@ -147,7 +146,7 @@ The SWIG interface file forms the basis of our Python ILWIS extension. Here both
 
 For the general configuration part please read through [the SWIG documentation](http://www.swig.org/Doc2.0/index.html).
 
-The SWIG directive **`%init %{ ... %}`** is used to run ILWIS specific initialization code, when loading (importing) the ilwisobjects extension. In our case we declare our new ILWIS specific Python exception classes and initialize the ILWIS kernel.
+The SWIG directive **`%init %{ ... %}`** is used to run ILWIS specific initialization code, when loading (importing) the ilwisobjects extension. In our case we declare our **new ILWIS specific Python exception** classes and initialize the **ILWIS kernel**.
 
 The SWIG directive **`%exception{ ..}`** tells SWIG to wrap every single API call into a `try{..}catch(..){..}` clause, which helps to ensure native python exception handling instead of application crash. This way we could also implement a translation (`translate_Exception_type(..)`) of custom ILWIS exceptions into either native or extension specific Python exceptions. 
 
@@ -174,120 +173,18 @@ Extending the Python API will mainly be done by adding more ILWIS classes to its
 
 #### Creating a wrapper class
 
-A wrapper class consists of a header and a cpp file. The following step by step breakdown will go over all the details. For examples we refer to the actual source code, make sure to actually compare the original and the wrappers classes next to each other, you should also take a look at the [example](#example).
+A wrapper class consists of a header and a cpp file. The following step by step breakdown will go over all the details. For examples we refer to the actual source code, make sure to actually compare the original and the wrappers classes next to each other.
 
 1. Copy the source and header file from the original to the pythonapi version. 
 1. Rename the source and header file. We adapted the following naming scheme to prevent debugger confusion: `pythonapi_<class>`. 
 1. If the new class is not derived from `pythonapi::IlwisObject`, the next thing to do is adding a private or protected member (preferably of type `std::unique_ptr<>` or `std::shared_ptr<>`) that points to the instance of the actual ILWIS class.
 1. Remove all the imports to non-standard C++ headers from the wrapper header and replace Qt and ILWIS types by their closest SWIG-able equivalent und by `PyObject*` and take care about the conversion in the source file.
 1. Move the wrapper class into the `namespace pythonapi` in which you declare the class you are wrapping. 
-1. Afterwards you have to redirect the function calls to the correct ILWIS class, you can actually refer to those ILWIS classes, but it requires relative path imports. (recommended you study the code for examples)
-1. Last thing to do Is register the class in the SWIG interface file (`ilwisobjects.i`), see [SWIG interface file](#swig-interface-file).
+1. Afterwards you have to redirect the function calls to the correct ILWIS class, you can actually refer to those ILWIS classes, but it requires relative path imports. (it is recommended to study the code for examples)
+1. Last thing to do Is register the class in the SWIG interface file (`ilwisobjects.i`). Registering means sometimes only to add the two include statements, but can also mean more specific SWIG declarations (e.g. for Exceptions or template classes), see [SWIG interface file](#swig-interface-file-ilwisobjects.i) for more information.
 
-From here you have a wrapper class for the class you wanted to add to the Python API, It is however recommended you test it by adding an additional test to the python test (in python).
-
-#### Extra extending
-
-For some cases it might not be enough to just create a wrapper class, this can be because it there are unique errors that are thrown, but it might also be because there is a list of a different type. It is also possible that the SWIG interface file is incomplete with just the import. The big majority of those problems will be solved by one of the following.
-
-##### PyContainer
-
-In order to add a new tuple you need to add a new method to pycontainer. This method should look like this:
-```cpp
-bool setTupleItem(PyObject *tuple, int i, const <your type> value)
-	PyObject *v = <Python function for reading a value of this type>(value);
-	if (!v) {
-		Py_DECREF(tuple);
-		tuple = NULL;
-		return false;
-	}
-	PyTuple_SET_ITEM(tuple, i, v);
-	return true;
-}
-```
-The function you should use to get the pyobject are generally retrieved from PyLong, PyFloat and the likes. An example for Strings is: `PyUnicode_FromString(value)`;
-
-##### PyError
-
-Adding a new error type the Python API is relatively simple. You simply add a new else if statement to the excisting if else loop in the `translate_exception_type` method of `pyerror` which should look like this:
-```cpp
-else if(typeid(e) == typeid(<your Qt/Ilwis exception>)){
-	return <the corresponding python exception type>;
-}
-```
-You can find the possible python errors in the `errors.h` file inside your python install directory.
-
-
-##### PyVariant
-
-If you want to extend the pyvariant file you need to add a method of the following make-up
-```cpp
-<corresponding QType> PyVariant::__<Python type>__(){
-if(!this->_data->canConvert(QVariant::<corresponding QType>))
-	throw std::domain_error(QString("PyVariant cannot convert '%1' to int").arg(this->_data->toString()).toStdString());
-else{
-	bool ok = false;
-	<corresponding QType> ret = this->_data->to<corresponding QType>(&ok);
-	if (!ok)
-		throw std::domain_error(QString("PyVariant cannot convert '%1' to <type> ").arg(this->_data->toString()).toStdString());
-		return ret;
-	}
-}
-```
-Details about the construction of these kinds of methods and essentially all information about the c interface of python can be found [here](http://docs.python.org/3.3/c-api/).
-
-#### Example
-
-##### FeatureCoverage
-
-In this example we will explain how to add FeatureCoverage to the Python API. Obviously this class already has a wrapper class and is working correctly, but the example may be relevant.
-
-The first that has to be done is creating the header and the source file, following the correct naming method these files should be `pythonape_featurecoverage.h` and `pythonape_featurecoverage.c`. The first thing that should be done in the header file is creating a `typdef` of the actual featurecoverage class, you should however not import it. In our case:  
-```cpp
-namespace Ilwis {
-    class FeatureCoverage;
-    typedef IlwisData<FeatureCoverage> IFeatureCoverage;
-}
-```  
-Once this is done we start to work in the pythonapi namespace, in this namespace we have to define the feature coverage class, in certain cases it is possible we also need to define a return class if this is needed for some of the access methods we will add next. Our header now looks like this:
-
-```cpp
-namespace Ilwis {
-    class FeatureCoverage;
-    typedef IlwisData<FeatureCoverage> IFeatureCoverage;
-}
-namespace pythonapi {
-    class FeatureCoverage : public Coverage;
-}
-```
-Next up is the adding of our access methods, because we want the python side of the code to able to actually use this class. Also important is a pointer to an instance of the actual Ilwis Featurecoverage, we need this to get the actual functionality inside our wrapper. Which access methods you add depends on the functionality you want the Python API to have. In this example we implement 2 different constructors, a method to get a feature iterator of the coverage, a query for the feature count and a new feature function. Additionally we need to implement a toFeatureCoverage method in this example, this helps casting the `Object*` in the do function to the correct type. Our header now looks like this:
-
-```cpp
-namespace Ilwis {
-	class FeatureCoverage;
-	typedef IlwisData<FeatureCoverage> IFeatureCoverage;
-}
-
-namespace pythonapi {
-	class FeatureIterator;
-
-	class FeatureCoverage : public Coverage{
-		friend class FeatureIterator;
-		friend class Engine;
-		private:
-			FeatureCoverage(Ilwis::IFeatureCoverage* coverage);
-		public:
-			FeatureCoverage();
-			FeatureCoverage(std::string resource);
-			FeatureIterator __iter__();
-			unsigned int featureCount() const;
-			Feature newFeature(Geometry& geometry);
-			static FeatureCoverage* toFeatureCoverage(Object *obj);
-	};
-}
-```
-
-The only thing left to do is the actual implementation of these access methods, and adding the relevant code to the swig interface file. A great example of this is in the source file the above example, `pythonapi_featurecoverage.c`.
+#### Writing tests
+It is recommended that you ensure correct functionality for all (new) features of the Python API by adding an new test-case (`def test_<selfExplaningName>(self):`) or even a new test-class (`class Test<IlwisClassName>(ut.TestCase):` to the `test.py`. The test framework automatically detects new tests and executes them, see [Python documentation](http://docs.python.org/3.4/library/unittest.html) for more explanation.
 
 ### Footnotes
 <a name="ref1">[1]</a>: Not yet compiled with `define Py_LIMITED_API` (stable ABI). See [Issue #25](https://github.com/52North/IlwisConnectors/issues/25).  
