@@ -1,6 +1,7 @@
 # Overview
 Ilwis objects form the core of the framework. They describe the main spatial datastructures and their supporting properties. The picture below gives a quick overview of the available Ilwis-objects.
-![Overview of the ilwis objects](https://raw.github.com/52North/IlwisCore/master/images/ilwisobjects.png)
+
+[[ilwisobjects.png]]
 
 Roughly speaking, functionality wise
 
@@ -120,7 +121,7 @@ In geodesy, a reference ellipsoid is a mathematically-defined surface that appro
 ## FeatureCoverage
 A feature in Ilwis-Objects is anything that can have one or more geometries and has one distinct identity. In the Ilwis-Objects terminology an ice berg tracked over time (assuming it doesn’t split) can be represented as one feature. It may change shape and/or location in time but it is still the same ice berg.  The track of geometries is referred to as the ‘index ‘, similar to the same notion in the raster data model.
  
-![A feature (track)](https://raw.github.com/52North/IlwisCore/master/images/Feature.png)
+[[feature-model.png]]
 
 A feature at a certain index is referred to as feature-element and is similar to a traditional elements of vector maps.
 Apart from geometries, features also have extensible set of other properties (the attributes)  that depend on the nature of the feature and context in which it is used.
