@@ -96,8 +96,8 @@ Ilwis::Time	    	 | datetime,time,date
 
 Later for convenience the a conversion from `std::vector<QVariant>` to Python tuple was added here, which uses functionality of PyContainer.
 
-##### Error (QIssueLogger)
-The files `pythonapi_error.*` provide the following ILWIS Python API specific exceptions and wrapper functions to translate them to Python exceptions:
+##### Exceptions (QIssueLogger)
+The files `pythonapi_error.*` provide the following ILWIS Python API specific C++ exceptions:
 
 Exception	| Meaning
 ------------|-----------------------
@@ -107,19 +107,39 @@ OSError		| to indicate an error during operating system interaction (like IO err
 NotImplementedError	| to indicate that this ilwis functionality is not yet implemented
 StopIteration | to indicate next() == it.end() the Python way during for(each) loops
 
-These C++ exceptions are caught be the generated wrapper code and translated into the appropriate Python pendant. See [SWIG interface file (ilwisobjects.i)](#swig-interface-file-(ilwisobjects.i)) for more information about how exceptions are caught.
+These C++ exceptions are caught by the generated wrapper code and translated into the appropriate Python pendant. See [SWIG interface file (ilwisobjects.i)](#swig-interface-file-(ilwisobjects.i)) for more information about how exceptions are caught and translated.
+
+Further more wrapper functions like `ilwisFeatureCreationError_type_info()` help to [translate ILWIS internal ErrorObjects to custom Python exceptions](#errors).
 
 #### Python side wrappers
 
-There are some special source files, that take care about the translation of standard C++ functionality into the Python pendant. Those files are  `pythonapi_pycontainer` for lists or tuples and `pythonapi_pyerror` for ERROR/exception handling.
+There is one special source file `pythonapi_pyobject`, that wraps Python C API functionality for the translation of standard C++ functionality into the Python pendant and back. Until now it contains mainly special container translation, datetime translation and Exception handling.
 
 ##### Containers
 
-The translation between list and or vectors in c to python native lists by SWIG is not working as it should, so a work around was needed, this work around is the pycontainer class. It does this by creating a tuple of those lists and passing this on to the python part of the code. The currently implemented tuples are string, int (64 and 32), double and long .
+The proposed SWIG-way to translate std::vector<> via `std_vector.i` caused include error, so a work around was needed, this work around is basically a custom implementation using the Python C API directly. It does this by creating a tuple of those lists and passing this on to the python part of the code. The currently implemented tuples are string, int (64 and 32), double and long .
 
 ##### Errors
 
-There was need to translate the errors thrown by the Ilwis system, the pyerror class is meant to solve this. It translates the exceptions thrown by the c code to exceptions useable by the python code.
+The method `PyObject* translate_Exception_type(std::exception&)` translates the exceptions thrown in C++ code to Errors(PyObjects) catchable by the Python code by comparing their `const std::type_info& .. = typeid(...)`. The translation table: 
+
+C++ Exception			| Python Exception						| Meaning
+------------------------|---------------------------------------|-------------------------------------------------------------------------
+pythonapi::InvalidObject| ilwisobjects.InvalidObjectException	| to indicate an error caused by the attempt to use an invalid (ilwis) object
+std::bad_cast 			| ilwisobjects.InvalidObjectException	| to indicate an error caused by the attempt to use an invalid (ilwis) object
+pythonapi::ImportError	| ImportError 							| to indicate an error during module initialization
+pythonapi::OSError		| OSError								| to indicate an error during operating system interaction (like IO error)
+pythonapi::NotImplementedError	| NotImplementedError 			| to indicate that this ilwis functionality is not yet implemented
+pythonapi::StopIteration | StopIteration 						| to indicate next() == it.end() the Python way during for(each) loops
+Ilwis::FeatureCreationError	| ilwisobjects.FeatureCreationError | indicate error during attempt of creating a new feature within 
+Ilwis::ErrorObject		| IlwisException						| unspecified ilwis internal exception 
+geos::io::ParseException| SyntaxError							| indocate wrong syntax detected during WKT(WKB) pasing
+std::bad_alloc			| MemoryError							| general system error during memory allocation
+std::out_of_range		| IndexError							| indication wrong index on attempt to access container item
+std::domain_error		| ValueError							| error during object conversion
+<else>					| Exception								| all other unhandled exceptions
+ 
+See [SWIG interface file (ilwisobjects.i)](#swig-interface-file-(ilwisobjects.i)) for more information about how exceptions are caught and translated.
 
 #### SWIG interface file (ilwisobjects.i)
 
@@ -127,7 +147,7 @@ The SWIG interface file forms the basis of our Python ILWIS extension. Here both
 
 For the general configuration part please read through [the SWIG documentation](http://www.swig.org/Doc2.0/index.html).
 
-The SWIG directive **`%init %{ ... %}`** is used to run ILWIS specific initialization code, when loading (importing) the ilwisobjects extension. In our case we declare some API specific exception classes and initialize the ILWIS kernel.
+The SWIG directive **`%init %{ ... %}`** is used to run ILWIS specific initialization code, when loading (importing) the ilwisobjects extension. In our case we declare our new ILWIS specific Python exception classes and initialize the ILWIS kernel.
 
 The SWIG directive **`%exception{ ..}`** tells SWIG to wrap every single API call into a `try{..}catch(..){..}` clause, which helps to ensure native python exception handling instead of application crash. This way we could also implement a translation (`translate_Exception_type(..)`) of custom ILWIS exceptions into either native or extension specific Python exceptions. 
 
