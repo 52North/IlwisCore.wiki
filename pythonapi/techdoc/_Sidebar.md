@@ -11,7 +11,7 @@
 	1. [The general idea](#the-general-idea)
 	1. [ILWIS side wrappers](#ilwis-side-wrappers)
 	1. [Python side wrappers](#python-side-wrappers)
-	1. [SWIG interface file](#swig-interface-file)
+	1. [SWIG interface file](#swig-interface-file-ilwisbojectsi)
 
 1. [Extending](#extending)
 	1. [Creating a wrapper class](#creating-a-wrapper-class)

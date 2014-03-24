@@ -36,7 +36,7 @@ Once installed we have to set up the ILWIS Objects projects within QtCreator:
 1. Common practice is to change the build directory to the **temp** sub-folder of projects directory via `<Projects (configureation)><General><Build directory:>` like this: `<your ILWIS working directory>\projects\temp\<Qt-project name>`
 
 #### Python
-The Python API is compiled for python 3.0 and higher<sup>[\[1\]](#ref1)</sup>, which means we recommend you install the most recent [version](https://www.python.org/downloads/). Again it is recommended to do a full installation.  
+The ILWIS Python API is compiled for Python 3.0 and higher<sup>[\[1\]](#ref1)</sup>, which means we recommend you install the most recent [version](https://www.python.org/downloads/). Again it is recommended to do a full installation.  
 
 #### SWIG
 
@@ -107,7 +107,7 @@ OSError		| to indicate an error during operating system interaction (like IO err
 NotImplementedError	| to indicate that this ilwis functionality is not yet implemented
 StopIteration | to indicate next() == it.end() the Python way during for(each) loops
 
-These C++ exceptions are caught by the generated wrapper code and translated into the appropriate Python pendant. See [SWIG interface file (ilwisobjects.i)](#swig-interface-file-ilwisobjects.i) for more information about how exceptions are caught and translated.
+These C++ exceptions are caught by the generated wrapper code and translated into the appropriate Python pendant. See [SWIG interface file (ilwisobjects.i)](#swig-interface-file-ilwisobjectsi) for more information about how exceptions are caught and translated.
 
 Further more wrapper functions like `ilwisFeatureCreationError_type_info()` help to [translate ILWIS internal ErrorObjects to custom Python exceptions](#errors).
 
@@ -121,7 +121,7 @@ The proposed SWIG-way to translate std::vector<> via `std_vector.i` caused inclu
 
 ##### Errors
 
-The method `PyObject* translate_Exception_type(std::exception&)` translates the exceptions thrown in C++ code to Errors(PyObjects) catchable by the Python code by comparing their `const std::type_info& .. = typeid(...)`. See [SWIG interface file (ilwisobjects.i)](#swig-interface-file-ilwisobjects.i) for more information about how exceptions are caught and translated.The translation table: 
+The method `PyObject* translate_Exception_type(std::exception&)` translates the exceptions thrown in C++ code to Errors(PyObjects) catchable by the Python code by comparing their `const std::type_info& .. = typeid(...)`. See [SWIG interface file (ilwisobjects.i)](#swig-interface-file-ilwisobjectsi) for more information about how exceptions are caught and translated.The translation table: 
 
 C++ Exception			| Python Exception						| Meaning
 ------------------------|---------------------------------------|-------------------------------------------------------------------------
@@ -181,7 +181,7 @@ A wrapper class consists of a header and a cpp file. The following step by step 
 1. Remove all the imports to non-standard C++ headers from the wrapper header and replace Qt and ILWIS types by their closest SWIG-able equivalent und by `PyObject*` and take care about the conversion in the source file.
 1. Move the wrapper class into the `namespace pythonapi` in which you declare the class you are wrapping. 
 1. Afterwards you have to redirect the function calls to the correct ILWIS class, you can actually refer to those ILWIS classes, but it requires relative path imports. (it is recommended to study the code for examples)
-1. Last thing to do Is register the class in the SWIG interface file (`ilwisobjects.i`). Registering means sometimes only to add the two include statements, but can also mean more specific SWIG declarations (e.g. for Exceptions or template classes), see [SWIG interface file](#swig-interface-file-ilwisobjects.i) for more information.
+1. Last thing to do Is register the class in the SWIG interface file (`ilwisobjects.i`). Registering means sometimes only to add the two include statements, but can also mean more specific SWIG declarations (e.g. for Exceptions or template classes), see [SWIG interface file](#swig-interface-file-ilwisobjectsi) for more information.
 
 #### Writing tests
 It is recommended that you ensure correct functionality for all (new) features of the Python API by adding an new test-case (`def test_<selfExplaningName>(self):`) or even a new test-class (`class Test<IlwisClassName>(ut.TestCase):` to the `test.py`. The test framework automatically detects new tests and executes them, see [Python documentation](http://docs.python.org/3.4/library/unittest.html) for more explanation.
