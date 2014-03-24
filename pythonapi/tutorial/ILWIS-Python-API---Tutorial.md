@@ -21,7 +21,18 @@ The `ILWISObjects-HelloWorld.zip` archive contains the Python script (`helloworl
 The ILWIS3 data format includes multiple files containing either meta or binary data, just like the famous Shapefile format. The multi-polygon geometries representing the world's countries are stored in `countries.mpa` (meta data) and  in `countries.mpz#` (binary data), whereas the feature attributes like name and population (`pop_est`) are stored in (attribute-)table files called countries.tbt (meta data) and `countries.tb#` (binary). In ILWIS each dataset is called by the meta data file name.
 
 #### A first ILWIS-Objects-Hello-World-Python-script (`helloworld.py`):
-```python
+<table cellspacing="0" cellpadding="0">
+<tbody>
+<tr><td  border=""><pre>
+<tt>1</tt>
+2
+3
+4
+5
+6
+7
+</td><td border="">
+<pre lang="python"><code>
 import ilwisobjects as ilwis
 ilwis.Engine.setWorkingCatalog("file:///D:/<working>/<directory>/")
 world = ilwis.FeatureCoverage("countries.mpa")
@@ -29,8 +40,9 @@ population_ranking = {}
 for country in world:
   population_ranking[str(country["iso_a2"])]=int(country["pop_est"])
 print(sorted(population_ranking.items(), key=lambda x: x[1]))
-```
-
+</code></pre>
+</td></tr>
+</tbody></table>
 To run this script, please open it in IDLE (Python GUI), insert the path to the unzipped data folder into line 2 and hit F5 or `<Run><Run module>`.
 
 This script should print the sorted list of tuples representing each country in a rank ordered by its population like:
