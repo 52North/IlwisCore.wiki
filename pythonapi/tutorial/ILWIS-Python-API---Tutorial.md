@@ -60,22 +60,30 @@ You can later ask each IlwisObject about it’s name:
 ```pyhton
 fc.name()
 ```
-	```python
-	'newFC'
-	```
+```python
+'newFC'
+```
 or change it even:
 ```python
 fc.name("newName")
 fc.name()
 ```  
-	```python
-	'newName'
-	```
+```python
+'newName'
+```
 This new FeatureCoverage will stay an internal object until the input connector is set to an external resource by calling `python .setConnection` (line 6) specifying the type of data (`"vectormap"`), the connector to use (`"ilwis3"`) and the connector mode (`cmINPUT`):  
 ```python
 fc.isInternal()
+```
+```python
+True
+```
+```python
 fc.setConnection("file:///D:/<dir>/countries.mpa", "vectormap", "ilwis3", IlwisObject.cmINPUT)
-not fc.isInternal()
+fc.isInternal()
+```
+```python
+False
 ```  
 If you intend to store an IlwisObject to an external resource you can setup the output connector in a similar way to prepare the .store() call:  
 ```python
@@ -165,8 +173,7 @@ distance|0.00 to 1000000000.00 (step size 0.01)
 NDVI|-1.00 to 1.00 (step size 0.01)
 time| ISO 8601 compatible times
 
-CoordinateSystem
-----------------
+#### CoordinateSystem
 
 CoordinateSystem objects are either created from a Proj4 definition:   
 ```python
@@ -187,39 +194,28 @@ cs2 != cs3
 ```
 But CoordinateSystems are used in Coverages, Geometries and Georeferences.
 
-Vector data processing
-======================
+### FeatureCoverage
 
-FeatureIterator
----------------
+#### FeatureIterator
 
-Geometry
---------
+#### Geometry
 
-Raster data processing
-======================
+### RasterCoverage
 
-Georeference
-------------
+#### Georeference
 
-RasterIterator
---------------
+#### PixelIterator
 
-### Box, Envelope, Coordinate, Pixel (PixelD), Size
+##### Box, Envelope, Coordinate, Pixel (PixelD), Size
 
-Numpy
------
+#### Numpy
 
-Operation
-=========
+### Operation
 
-Raster operations
------------------
+#### Raster operations
 
-Gridding (example)
-------------------
+#### Gridding (example)
 
-Footnotes
-=========
+### Footnotes
 <a name="a_ref">a</a>: implementation of Domain class for Python API is in planning  
 <a name="b_ref">b</a>: then you can create custom data types
