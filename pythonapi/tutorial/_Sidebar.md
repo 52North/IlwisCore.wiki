@@ -5,7 +5,7 @@
 1. [Coverage](#coverage)  
 1. [AttributTable](#attributtable)  
 1. [CoordinateSystem](#coordinatesystem)  
-1. [FeatureCoverage](#ceaturecoverage)  
+1. [FeatureCoverage](#featurecoverage)  
 	1. [FeatureIterator](#featureiterator)  
 	1. [Geometry](#geometry)  
 1. [RasterCoverage](#rastercoverage)  
