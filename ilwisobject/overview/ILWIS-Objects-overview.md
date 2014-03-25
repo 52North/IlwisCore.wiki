@@ -47,7 +47,7 @@ Roughly speaking, functionality wise
   <td>Description of an operation: input and output,functionality and keywords</td> 
 </tr>
 <tr>
-  <td>[Catalog]</td>
+  <td>[[Catalog]]</td>
   <td>Description of ilwis-objects in a container (e.g. folder, service)</td> 
 </tr>
 </table>
