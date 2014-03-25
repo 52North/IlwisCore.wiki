@@ -56,8 +56,6 @@ Each IlwisObject has a location and a type uniquely identifying it. A location c
 
 
 
-## Ellipsoid
-In geodesy, a reference ellipsoid is a mathematically-defined surface that approximates the geoid, the truer figure of the Earth and this is exactly the role it has in Ilwis. There are many historical definitions for ellipsoids, each with its own fixed set of parameters. The bulk of the projections uses one of those historical ones for the calculations in the projection mathematics. It also possible to define your own ellipsoid.
 
 ## FeatureCoverage
 A feature in Ilwis-Objects is anything that can have one or more geometries and has one distinct identity. In the Ilwis-Objects terminology an ice berg tracked over time (assuming it doesn’t split) can be represented as one feature. It may change shape and/or location in time but it is still the same ice berg.  The track of geometries is referred to as the ‘index ‘, similar to the same notion in the raster data model.
