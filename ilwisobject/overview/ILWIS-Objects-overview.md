@@ -1,9 +1,7 @@
 # Overview
-Ilwis objects form the core of the framework. They describe the main spatial datastructures and their supporting properties. The picture below gives a quick overview of the available Ilwis-objects.
+Ilwis objects form the core of the framework. They describe the main spatial datastructures and their supporting properties.
 
-[[ilwisobjects.png]]
 
-Roughly speaking, functionality wise
 
 <table style="width:300px">
 <tr>
@@ -52,5 +50,11 @@ Roughly speaking, functionality wise
 </tr>
 </table>
 
+
+The picture below gives a quick overview of the available Ilwis-objects.
+
+[[ilwisobjects.png]]
+
+Roughly speaking, functionality wise
 Each IlwisObject has a location and a type uniquely identifying it. A location can be folder on disk, a URL in a service catalog (e.g. wfs), a link to ftp data, etcetera. Each combination can exist only once in one instance of the framework. This means that all 'copies' of an objects single instance are in reality the same object. This ensures automatic consistency of data across the system with the down side of needing some extra administration for this. This administration is controlled by [[the master-catalog|Catalog]].
 
