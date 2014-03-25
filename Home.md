@@ -3,7 +3,7 @@ The ILWIS Core module is the main part of ILWIS NG. It defines the central conce
 ## User information
 * ILWIS [Architecture](ILWIS-Next-Generation-(Architecture)) draws the big picture of the system.
 * Learn about how [ILWIS Objects](ILWIS-Objects-overview) spans the ILWIS data model
-* ILWIS Objects can be used natively from [Python API](Python-API)
+* ILWIS Objects can be used natively from [Python API](ILWIS-Python-API---Tutorial)
 
 ## Developer information
 * How to [connect to a data source](https://github.com/52North/IlwisConnectors/wiki)
