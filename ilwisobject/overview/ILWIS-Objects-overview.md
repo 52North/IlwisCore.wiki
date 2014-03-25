@@ -47,21 +47,12 @@ Roughly speaking, functionality wise
   <td>Description of an operation: input and output,functionality and keywords</td> 
 </tr>
 <tr>
-  <td>Catalog</td>
+  <td>[Catalog]</td>
   <td>Description of ilwis-objects in a container (e.g. folder, service)</td> 
 </tr>
 </table>
 
-Each IlwisObject has a location and a type uniquely identifying it. A location can be folder on disk, a URL in a service catalog (e.g. wfs), a link to ftp data, etcetera. Each combination can exist only once in one instance of the framework. This means that all 'copies' of an objects single instance are in reality the same object. This ensures automatic consistency of data across the system with the down side of needing some extra administration for this. This administration is controlled by the master-catalog ( see “Catalogs”).
-
-### Catalog
-A catalog is a representation of something that acts as a container for other Ilwis-objects. The most obvious example is a folder on disk, but also diverse things like hdf files ( raster file), WFS services or zip files may act as catalog. It is important to realize that a Catalog always gives access to the whole set of contained objects and not to a filtered subset. 
-Objects in a Catalog can be accessed through the URL system that Ilwis uses to locate datasources. The url of the container is than appended with the name of the source to be accessed.
-
-It is important to realize that a datasource can appear in multiple roles (types) in a catalog. For example, take a Geotiff file. The obvious type of this is a raster. Which is correct of course. But the geotiff also contains all information about its spatial-reference system. So a geotif can also be (used as) a CoordinateSystem. So a catalog will contain an reference to a raster, coordinatesystem (and domain, and georeference) for the same datasource. That is why the combination location/type is unique and not location only.
- 
-All ilwis-objects that Ilwis 'sees' are administered in the mastercatalog. Ilwis scans folders, queries remote sources through its catalog connectors to discover which data sources can be found at the location. The sources it can recognize are stored as ‘Resource’ in the MasterCatalog. Each connector has its own way of doing this ( a file is different from a WMS layer but they end up as Resource in the MasterCatalog).
-The MasterCatalog is stored as a database and thus can be queried as such. 
+Each IlwisObject has a location and a type uniquely identifying it. A location can be folder on disk, a URL in a service catalog (e.g. wfs), a link to ftp data, etcetera. Each combination can exist only once in one instance of the framework. This means that all 'copies' of an objects single instance are in reality the same object. This ensures automatic consistency of data across the system with the down side of needing some extra administration for this. This administration is controlled by the master-catalog (see [Catalogs]).
 
 ## CoordinateSystem
 A coordinate system gives meaning to coordinates. As such a coordinate is just a tuple of numbers, in combination with a coordinate system it describes a location on the globe. In Ilwis, a CoordinateSystem is responsible for transforming between spatial reference systems. There are various types of coordinate systems that differ mainly in how they transform coordinate system. There are of course the well-known geographic and projected systems ( in Ilwis 'ConventionalCoordinateSystems'), but also more exotic types like FormulaCoordinateSystems, TiepointCoordinateSystems and others are possible.
