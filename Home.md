@@ -1,11 +1,8 @@
-The ILWIS Core module is the main part of ILWIS NG. It defines the central concepts and the workflows how to work with ILWIS Objects. Working with [ILWIS Objects](ILWIS-Objects-overview) requires a good understanding of how to use those concepts, while undestanding the inner parts of the system kernel is not neccessary.
+<table><tr><td width="90%">Ilwis-Objects is the next generation of the software that drives the <a href="http://52north.org/communities/ilwis">Ilwis GIS </a>. No longer (only) a desktop GIS, but now morphing into  a framework that can be deployed in multiple scenarios. From being a server-side processing engine to driving a python extension, from desktop client to basis for mobile (GIS) apps. The roles are being extended. This wiki documents that process and its progress.</td><td width="30%">[[ilwisobjectsgeneral.PNG]]</td></tr></table>
 
-## User information
-* ILWIS [Architecture](ILWIS-Next-Generation-(Architecture)) draws the big picture of the system.
-* Learn about how [ILWIS Objects](ILWIS-Objects-overview) spans the ILWIS data model
-* ILWIS Objects can be used natively from [Python API](ILWIS-Python-API---Tutorial)
-
-## Developer information
-* How to [connect to a data source](https://github.com/52North/IlwisConnectors/wiki)
-* How to extend the [Python API](ILWIS-Python-API---TechDoc)
-* How to create the [ILWIS installer](NSIS-Intaller) from code
+|      ||
+|--------|------|
+| [[about.png]] | <ul><li>The next generation of Ilwis</li><li>History of Ilwis</li></ul> |
+| [[framework.png]] |<ul><li>ILWIS [Architecture](ILWIS-Next-Generation-(Architecture)) draws the big picture of the system</li><li>Learn about how [ILWIS Objects](ILWIS-Objects-overview) spans the ILWIS data model</li><li>How to [connect to a data source]((https://github.com/52North/IlwisConnectors/wiki))</li></ul> |
+| [[developecpp.png]] | |
+| [[developpython.png]]| <ul><li>ILWIS Python API [Tutorial](ILWIS-Python-API---Tutorial)</li><li></li>ILWIS Python API [Requirements](IWLIS-Python-API---Requirements)<li>How to extend the [Python API](ILWIS-Python-API---TechDoc)</li><li>Python Ilwis-Objects [Installer](NSIS-Intaller)</li></lu>|
