@@ -1,6 +1,6 @@
-The base system for all data-types in Ilwis is the domain. The domain links the internal representation of values to the external, human usable, form.  Much of the functionality of domains is handle by its ‘Range’. The range limits the set of valid values (not necessarily numerical values) for a particular domain. E.g -2 is not a valid value for a ndvi domain, while 0.4 is. “cake” is not a valid value for the Corine classification (domain), while “temperate mixed forest” is.
-
 [[_TOC_]]
+
+The base system for all data-types in Ilwis is the domain. The domain links the internal representation of values to the external, human usable, form.  Much of the functionality of domains is handle by its ‘Range’. The range limits the set of valid values (not necessarily numerical values) for a particular domain. E.g -2 is not a valid value for a ndvi domain, while 0.4 is. “cake” is not a valid value for the Corine classification (domain), while “temperate mixed forest” is.
 
 ## Parent domains and strictness
 Domains can form a hierarchical system (optional). This means that a domain may have a parent domain. Though the exact effects of parent domains is particular to the domain type in general it ensures that parent properties are also valid for child domains (unless strict is set, see later). 
