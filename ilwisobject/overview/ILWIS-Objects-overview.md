@@ -19,7 +19,7 @@ Roughly speaking, functionality wise
   <td>Mathematics of coordinate transformations</td> 
 </tr>
 <tr>
-  <td>Coordinate system</td>
+  <td>[[CoordinateSystem]]</td>
   <td>Reference system for uniquely defining spatial positions</td> 
 </tr>
 <tr>
@@ -52,12 +52,9 @@ Roughly speaking, functionality wise
 </tr>
 </table>
 
-Each IlwisObject has a location and a type uniquely identifying it. A location can be folder on disk, a URL in a service catalog (e.g. wfs), a link to ftp data, etcetera. Each combination can exist only once in one instance of the framework. This means that all 'copies' of an objects single instance are in reality the same object. This ensures automatic consistency of data across the system with the down side of needing some extra administration for this. This administration is controlled by the master-catalog (see [Catalogs]).
+Each IlwisObject has a location and a type uniquely identifying it. A location can be folder on disk, a URL in a service catalog (e.g. wfs), a link to ftp data, etcetera. Each combination can exist only once in one instance of the framework. This means that all 'copies' of an objects single instance are in reality the same object. This ensures automatic consistency of data across the system with the down side of needing some extra administration for this. This administration is controlled by the master-catalog (see [[Catalogs]]).
 
-## CoordinateSystem
-A coordinate system gives meaning to coordinates. As such a coordinate is just a tuple of numbers, in combination with a coordinate system it describes a location on the globe. In Ilwis, a CoordinateSystem is responsible for transforming between spatial reference systems. There are various types of coordinate systems that differ mainly in how they transform coordinate system. There are of course the well-known geographic and projected systems ( in Ilwis 'ConventionalCoordinateSystems'), but also more exotic types like FormulaCoordinateSystems, TiepointCoordinateSystems and others are possible.
 
-The bulk is the projected and geographic coordinate systems though. 
 
 ## Domain
 The base system for all data-types in Ilwis is the domain. The domain links the internal representation of values to the external, human usable, form.  Much of the functionality of domains is handle by its ‘Range’. The range limits the set of valid values (not necessarily numerical values) for a particular domain. E.g -2 is not a valid value for a ndvi domain, while 0.4 is. “cake” is not a valid value for the Corine classification (domain), while “temperate mixed forest” is.
