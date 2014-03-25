@@ -79,7 +79,7 @@ The Python API is made using SWIG to wrap the ILWIS C++ headers, and this way ge
 
 The ILWIS side wrappers are generally copied from the original headers, with full path imports. The source files are renamed by adding `pythonapi_` in front of it to circumvent possible debugger confusion.
 
-<a href="https://github.com/52North/IlwisCore/wiki/pythonapi/techdoc/ILWIS_Python_API_classdiagram.png">[[ILWIS_Python_API_classdiagram.png]]</a>
+<a href="/52North/IlwisCore/wiki/pythonapi/techdoc/ILWIS_Python_API_classdiagram.png">[[ILWIS_Python_API_classdiagram.png]]</a>
 *This is an overview over the wrapped ILWIS functionality as a class diagram. Source: ILWIS_Python_API_classdiagram.vsd on Google Drive.*
 
 ##### QVariant
