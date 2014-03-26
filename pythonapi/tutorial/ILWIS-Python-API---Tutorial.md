@@ -209,9 +209,15 @@ But CoordinateSystems are used in Coverages, Geometries and Georeferences.
 ##### Box, Envelope, Coordinate, Pixel (PixelD), Size
 
 #### Numpy
+The first brief implementation for numpy array support uses the [`fromiter()`](http://docs.scipy.org/doc/numpy/reference/generated/numpy.fromiter.html) factory method to create a numpy array using our PixelIterator via the standard Python __iter__ interface.
+Internally ILWIS uses double (8 byte) representation per pixel, which maps to the **`np.float`** type.
 ```python
 import numpy as np
 np_linear_array = np.fromiter(iter(<ilwis_raster>), np.float, <ilwis_raster>.size().linearSize())
+```
+The resulting numpy array is only a linear copy of your 2D (or even 3D) raster. You can restore the dimensions using the [`reshape`](http://docs.scipy.org/doc/numpy/reference/generated/numpy.reshape.html) method like this (2D):
+```python
+np_linear_array.reshape( ( <ilwis_raster>.size().ysize, <ilwis_raster>.size().xsize ) )
 ```
 ### Operation
 
