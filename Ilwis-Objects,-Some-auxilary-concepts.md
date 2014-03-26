@@ -20,7 +20,7 @@ e.g. Suppose the raw url is
 
 Inside we find feature types : Landuse, powerlines and wells.
 Accessing a layer(in side the framework) might use the normalized url
-`http://someserver.org_geoserver_wfs/powerlines`
+`http://someserver.org/geoserver/wfs/powerlines`
 
 Note that the exact construction of the normalized url is up to the responsible connector as long as it follows the scheme
 
