@@ -49,3 +49,7 @@ The first function of the MasterCatalog is stored as a database and thus can be 
 <td>PropertyValue</td><td>String</td><td>String representation of the value</td>
 </tr>
 </table>
+
+This function of the master-catalog is quite complex as it has many convenience methods that convert url/names/resources/codes to id's and vice versa. After all this is the main task.
+
+### MasterCatalog as Object Registry
