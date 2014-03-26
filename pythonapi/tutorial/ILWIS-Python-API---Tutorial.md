@@ -209,7 +209,10 @@ But CoordinateSystems are used in Coverages, Geometries and Georeferences.
 ##### Box, Envelope, Coordinate, Pixel (PixelD), Size
 
 #### Numpy
-
+```python
+import numpy as np
+np_linear_array = np.fromiter(iter(<ilwis_raster>), np.float, <ilwis_raster>.size().linearSize())
+```
 ### Operation
 
 #### Raster operations
