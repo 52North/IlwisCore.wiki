@@ -4,6 +4,6 @@
 |--------|------|
 | [[about.png]] | <ul><li>The next generation of Ilwis</li><li>History of Ilwis</li></ul> |
 | [[framework.png]] |<ul><li>ILWIS [Architecture](ILWIS-Next-Generation-(Architecture)) draws the big picture of the system</li><li>Learn about how [ILWIS Objects](ILWIS-Objects-overview) spans the ILWIS data model</li><li>How to [connect to a data source](https://github.com/52North/IlwisConnectors/wiki)</li></ul> |
-| [[developecpp.png]] | <ul><li>[Auxilary concepts](Ilwis-Objects,-Some-auxilary-concepts)</li><li>[Class Model](ilwisobject/IlwisObjects_Class_Model.png)</li></lu> |
+| [[developecpp.png]] | <ul><li>[Auxilary concepts](Ilwis-Objects,-Some-auxilary-concepts)</li><li>[Class Model](ilwisobject/IlwisObjects_Class_Model.png)</li><li>Programming Interface([API](http://52north.github.io/IlwisCore/CPPAPI/classes.html))</li></lu> |
 | [[developpython.png]]| <ul><li>ILWIS Python API [Tutorial](ILWIS-Python-API---Tutorial)</li><li></li>ILWIS Python API [Requirements](IWLIS-Python-API---Requirements)<li>How to extend the [Python API](ILWIS-Python-API---TechDoc)</li><li>Python Ilwis-Objects [Installer](NSIS-Intaller)</li><li>A class diagram as [pdf](http://52north.github.io/IlwisCore/ILWIS_Python_API_classdiagram.pdf)</li></lu>|
 | **Download** | via [GitHub releases](https://github.com/52North/IlwisCore/releases) |
