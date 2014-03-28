@@ -1,4 +1,4 @@
-The MasterCatalog is a repository were all data-sources ilwis has ‘seen’ are registered. A data source is anything that can be translated into an IlwisObject.  Ilwis scans folders, queries remote sources through its catalog connectors to discover which data sources can be found at the location. The sources it can recognize are stored as ‘Resource’ in the MasterCatalog. Each connector has its own way of doing this ( a file is different from a WMS layer but they end up as Resource in the MasterCatalog).
+The MasterCatalog is a repository were all data-sources ilwis has ‘seen’ are registered. A data source is anything that can be translated into an IlwisObject.  Ilwis scans folders, queries remote sources through its catalog connectors to discover which data sources can be found at the location. The sources it can recognize are stored as ‘Resource’ in the MasterCatalog. Each connector has its own way of doing this ( a file is different from a WMS layer but they end up as Resource in the MasterCatalog). In a way, this object act as a 'file' system for the rest of the framework. It ensures that the very different data-sources and operations have a common ground to know of each other.
 
 Apart from being a view on all 'seen' data this class has also a secondary function. Registering all instantions of resources in the mastercatalog. When a resource is instantiated to a true IlwisObject it registers itself in the master-catalog. This ensure that all objects can be retrieved through their id or resource (or url/type) and that there can never be a duplicate IlwisObject instantiation.
 
@@ -50,6 +50,8 @@ The first function of the MasterCatalog is stored as a database and thus can be 
 </tr>
 </table>
 
-This function of the master-catalog is quite complex as it has many convenience methods that convert url/names/resources/codes to id's and vice versa. After all this is the main task.
+This function of the master-catalog is quite complex as it has many convenience methods that convert url/names/resources/codes to id's and vice versa. After all this is the main task. ( see also [master-catalog](http://52north.github.io/IlwisCore/CPPAPI/class_ilwis_1_1_master_catalog.html) )
+
+
 
 ### MasterCatalog as Object Registry
