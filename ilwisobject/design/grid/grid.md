@@ -1,0 +1,5 @@
+The Grid is internal storage for raster based data
+
+##Design Rationale
+Raster imagery can be very big. This means that operations on a grid can take a lot of time and that optimizing access to this data can be worthwhile. The fastest way to access data is by having data directly in memory. But memory is limited; even more limited than purely the physical memory your computer seems to have. Contiguous memory is (much) smaller, your OS might not allow full access, other software might be running. So we need a way to have "as much as possible" in main memory and what is not possible should cached on local storage to be swapped into memory on demand. A backing store of a memory mapped file is not sufficient as it lacks the raw performance(it is fast, but not that fast). As far as the programmer knows he is working directly on a memory image of the data.
+The grid will taken care of all of these things
