@@ -1,8 +1,13 @@
-The MasterCatalog is a repository were all data-sources ilwis has ‘seen’ are registered. A data source is anything that can be translated into an IlwisObject.  Ilwis scans folders, queries remote sources through its catalog connectors to discover which data sources can be found at the location. The sources it can recognize are stored as ‘Resource’ in the MasterCatalog. Each connector has its own way of doing this ( a file is different from a WMS layer but they end up as Resource in the MasterCatalog). In a way, this object act as a 'file' system for the rest of the framework. It ensures that the very different data-sources and operations have a common ground to know of each other.
+The MasterCatalog is a repository were all data-sources ilwis has ‘seen’ are registered
 
+###Design Rational
+The user of the framework needs to have one consistent view of the data/operations he uses. As the goal is to have data of many sources the view how these are addressed can quickly become rather complicated. Locating a local file is different from a service which in again different from say a database connection. The master catalog is designed to abstract from all these different addressing methods and to offer one view on all the data it is connected to.
+
+###Description
+A data source(in our case) is anything that can be translated into an IlwisObject.  Ilwis scans folders, queries remote sources through its catalog connectors to discover which data sources can be found at the location. The sources it can recognize are stored as ‘Resource’ in the MasterCatalog. 
 Apart from being a view on all 'seen' data this class has also a secondary function. Registering all instantions of resources in the mastercatalog. When a resource is instantiated to a true IlwisObject it registers itself in the master-catalog. This ensure that all objects can be retrieved through their id or resource (or url/type) and that there can never be a duplicate IlwisObject instantiation.
 
-###Master Catalog as 'File System'
+####Master Catalog as 'File System'
 The first function of the MasterCatalog is stored as a database and thus can be queried as such. The data of the resources is stored in two tables : MasterCatalog and CatalogItemProperties.
 
 <table>
@@ -50,8 +55,39 @@ The first function of the MasterCatalog is stored as a database and thus can be 
 </tr>
 </table>
 
-This function of the master-catalog is quite complex as it has many convenience methods that convert url/names/resources/codes to id's and vice versa. After all this is the main task. ( see also [master-catalog](http://52north.github.io/IlwisCore/CPPAPI/class_ilwis_1_1_master_catalog.html) )
+This function of the master-catalog is quite complex as it has many convenience methods that convert url/names/resources/codes to id's and vice versa. After all this is the main task. ( see also [master-catalog](http://52north.github.io/IlwisCore/CPPAPI/class_ilwis_1_1_master_catalog.html) ). This function of the mastercatalog will **never** contain anonymous objects (see...).
 
+#####Usage 
+The mastercatalog is a singleton in every instance of the Kernel. It is available through the mastercatalog() method which is globally available (if you include mastercatalog.h). This gives you access to mastercatalog instance. For a description of the interface go to  [master-catalog](http://52north.github.io/IlwisCore/CPPAPI/class_ilwis_1_1_master_catalog.html). So for example
 
+    context()->setWorkingCatalog(ICatalog("file:///d:/data/gisdata"));
+    Resource myraster = mastercatalog()->name2resource("somemap.tif", itRASTER);
+
+will retrieve the resource for "somemap.tif" from the mastercatalog. The first line is a short-cut make the default lookup catalog "file:///d:/data/gisdata", no pathing needed. This can be convenient if you work from one location. Note that the working catalog can be anything that can be defined as a catalog.
+
+   mastercatalog()->addContainer("http://some.server/wfs?service=WFS&request=GetCapabilities&acceptversions=1.1.0");
+
+will add a new catalog ( the url) to the master-catalog together with it contents as this will be automatically scanned when adding.
 
 ### MasterCatalog as Object Registry
+The second, maybe even more important function, is the function as object-registry. Every ilwis-object is a unique combination of url and object type. It can only exist once in every instance of the kernel. This means that when one tries to open such a combination, the system must be able to retrieve a previous(still existing) instance of that combination. The master-catalog is the central repository for instances of objects. 
+
+#####Usage
+The master-catalog always holds one instance in a shared pointer and returns this ( and thus upping the reference count of the shared pointer) when a request is made for a "copy" of the object. For example
+
+    ICoordinateSystem csy = mastercatalog()->get(4897);
+    IGeoReference grf = mastercatalog()->get("file:///d:/data/n00032.img", itGEOREF);
+
+If the last instance ("copy") outside the mastercatalog goes out of scope, the master-catalog also cleans up its instance and the memory is finally freed. It still exists as resource though in the first function of the master-catalog.
+Anonymous (temporary objects) are the list of instances but not in the list of resources.
+
+It is (very) important to note that one should **not** do:
+
+    GeoReference *grf = new GeoReference(someresource)
+
+As this will bypass the master-catalog and thus messes up the registration. This only allowed in the connectors were at designated interface functions (IlwisObject *create() const) the actual object is created. This function is called by the framework and thus it operates in a expected way.
+The "I" objects (e.g. IRasterCoverage, IGeoReference, ...) are safe to use as they correctly update the master-catalog
+
+    IGeoReference grf(someResource);
+
+Is Fine
