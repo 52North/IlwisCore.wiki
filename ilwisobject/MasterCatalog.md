@@ -79,7 +79,7 @@ The master-catalog always holds one instance in a shared pointer and returns thi
     IGeoReference grf = mastercatalog()->get("file:///d:/data/n00032.img", itGEOREF);
 
 If the last instance ("copy") outside the mastercatalog goes out of scope, the master-catalog also cleans up its instance and the memory is finally freed. It still exists as resource though in the first function of the master-catalog.
-Anonymous (temporary objects) are the list of instances but not in the list of resources.
+Anonymous (temporary objects) are in the list of instances but not in the list of resources.
 
 It is (very) important to note that one should **not** do:
 
