@@ -14,6 +14,6 @@ The pixeliterator abstracts the movement through the rows, columns and layers by
 
 Because this mechanism hides the actual organization  of rows, columns and layers, it allows in a large number of cases for the very efficient formulating of algorithms. 
 
-[[developecpp.png]]
+![](./ilwisobject/design/pixeliterator/pixeliteratorpath.png)
 
 
