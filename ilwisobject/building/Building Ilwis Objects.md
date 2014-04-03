@@ -70,7 +70,7 @@ In a typical setup it might look like
         * win32debug
              * bin
                   * Extensions
-                      * <One folder for each connector>
+                      * <:One folder for each connector>
                   * core.dll + geos.dll
 
 In the IlwisCore folder there will be a project called core. This must be built before all others. The order in which the rest is made doesnt matter as they are independent of each other.
