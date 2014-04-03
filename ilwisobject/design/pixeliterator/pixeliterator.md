@@ -49,7 +49,7 @@ If one doesnt need a full computation of the whole map, but only a window one ca
 or,
 
     Geometry *geom = GeometryHelper::fromWKT("Polygon((23.5 4.67, ....))");
-    PixelIterator iter(myraster,geom);
+    PixelIterator iter(myraster,begin(geom), end(geom));
 
 In both cases it will only run over the content inside the 'container'. The bounding-box example can also be defined in 3D. If in the 'geometry' case the geometry is a line or a point it will only iterate over pixels covered by the line(s) or point(s).
 
