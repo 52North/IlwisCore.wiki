@@ -35,7 +35,7 @@ Folder were all the projects from the github IlwisCore reside
 </tr>
 <tr>
 <td>
-IlwisConeectors
+IlwisConectors
 </td>
 <td>
 Folder were all the projects from the github IlwisConnectors reside
@@ -44,3 +44,38 @@ Folder were all the projects from the github IlwisConnectors reside
 </table>
 
 There are more folders but these are either optional or will be generated.
+
+In a typical setup it might look like
+
+* base folder
+    * External
+        * Boost
+        * Eigen
+        * GdalHeaders
+        * geos
+        * Proj4
+    * IlwisConnectors
+        * GdalConnector
+        * ...
+        * WFS connector
+    * IlwisCore
+        * Baseoperations
+        * ...
+        * Rasteroperations
+    * Libraries
+        * win32debug (for windows)
+             * project folders <:generated folder for each module>
+             * import libraries
+    * Output < generated >
+        * win32debug
+             * bin
+                  * Extensions
+                      * <One folder for each connector>
+                  * core.dll + geos.dll
+
+In the IlwisCore folder there will be a project called core. This must be built before all others. The order in which the rest is made doesnt matter as they are independent of each other.
+
+There are no build instructions for the dependencies ( like e.g. the gdal dll) as this is basically openended. The number of connectors is potentially unlimmited and thus the dependencies. The (C++) dependencies must be built with the same compiler as the framework.
+
+
+ 
