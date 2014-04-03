@@ -25,6 +25,22 @@ libraries
 The import libraries reside here. Both those that are generated from Ilwis itself as thos that are needed by external libraries ( e.g. geos or gdal). For the moment the libraries must reside in a win32debug/win32release subfolder of libraries.
 </td>
 </tr>
+<tr>
+<td>
+IlwisCore
+</td>
+<td>
+Folder were all the projects from the github IlwisCore reside
+</td>
+</tr>
+<tr>
+<td>
+IlwisConeectors
+</td>
+<td>
+Folder were all the projects from the github IlwisConnectors reside
+</td>
+</tr>
 </table>
 
 There are more folders but these are either optional or will be generated.
