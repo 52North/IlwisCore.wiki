@@ -24,7 +24,7 @@ There are basically two flavors of the  pixeliterator : the pixel iterator itsel
 Suppose i want to know how many pixels have a value over 100. Below is a crude way of doing this
 
     int count = 0;
-    IRasterCiverage myraster("file:///d:/data/ethiopia-20110322-0845.img");
+    IRasterCoverage myraster("file:///d:/data/ethiopia-20110322-0845.img");
     PixelIterator iter(myraster);
     while(iter != end(myraster)){
         if ( *iterator > 100)
