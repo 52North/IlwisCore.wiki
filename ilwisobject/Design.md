@@ -1,7 +1,11 @@
 * Public
-    * The [MasterCatalog](https://github.com/52North/IlwisCore/wiki/MasterCatalog) is a repository were all data-sources ilwis has ‘seen’ are registered
+    * The [MasterCatalog](https://github.com/52North/IlwisCore/wiki/MasterCatalog) is a repository were all
+data-sources ilwis has ‘seen’ are registered
+    * A Catalog is a representation of the content of a data-source that holds other data that can be represented as Ilwis-Objects.
+    * Resources are references to data-sources that can be represented as Ilwis-objects
     * Accessing raster data through the [PixelIterator](https://github.com/52North/IlwisCore/wiki/pixeliterator)
     * A [feature](https://github.com/52North/IlwisCore/wiki/Feature(s)) represents a spatial 'thing'.
+
 
 * Internal
     * The [Grid](https://github.com/52North/IlwisCore/wiki/grid) is internal storage for raster based data					
