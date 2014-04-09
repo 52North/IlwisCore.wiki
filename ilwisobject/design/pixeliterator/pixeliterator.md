@@ -36,8 +36,8 @@ One could also do
     for(auto value : myraster)
        if ( value > 100) ++count;
 
-which is a bit more compact
-Value are returned by reference, so one can change them change them. E.g. all value below 100 to 0.
+which is a bit more compact.
+Values are returned by reference, so one can change them change them. E.g. all value below 100 to 0.
 
     for( auto& value : myraster)
       if ( value < 100) value = 0;
