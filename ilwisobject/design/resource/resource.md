@@ -35,4 +35,10 @@ The first version creates a resource were normalized url and raw url are identic
 
 Which code systems there are is explained elsewhere in the documentation.
 
+Apart from the url(s)/type combination, resources have a certain set of fixed properties and a set of variable properties. The fixed properties are mentioned earlier in this text. The variable properties can be anything. They are stored as ket/value (qvariant) pairs in the resource and usually give information about the extended type of the resource. e.g. Suppose we have a resource of a rastercoverage
+
+    quint64 georefid= myraster["georeference"].toULongLong();
+    IGeoReference grf = mastercatalog()->get(georefid);
+
+would be sufficient to create the full georeference.
 
