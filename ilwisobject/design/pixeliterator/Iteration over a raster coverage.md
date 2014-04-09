@@ -1,0 +1,32 @@
+This text describes the various ways how to use the [pixel-iterator](https://github.com/52North/IlwisCore/wiki/pixeliterator) both in an explicit way as in an implicit way.
+
+#### Contruction
+
+    IRasterCoverage raster("file:///d:/data/someraster.img");
+    PixelIterator iterator(raster); // iterator works over the whole coverage
+
+    PixelIterator iterator(raster, BoundingBox(Pixel(100,200), Pixel(750, 1200)); // over a window
+
+    UPGeometry geom(GeometryHelper::fromWkt("Polygon((12.34 34.22, 17.22 36.78,...))"));
+    PixelIterator iterator(raster, geom); // the internals of a polygon(will respect holes and islands)
+
+    UPGeometry geom(GeometryHelper::fromWkt("Multipoint((12.56 33.90),(34.13 45.99),...)"));
+    PixelIterator iterator(raster, geom); // only iterate over the points
+
+
+#### Usage
+As explained in the [referred text](https://github.com/52North/IlwisCore/wiki/pixeliterator), the iterator behaves like a normal STL container iterator. So normal STL algorithms like
+    
+    IRasterCoverage raster("file:///d:/data/someraster.img");
+    std::fill(begin(raster), end(raster), 0); // whole map with zeroes
+
+    //move to the first pixel with a value bigger than 200
+    PixelIterator iter = std::find_if(begin(raster), end(raster), [](double v){ return v > 200;});
+
+should work just fine. Note that the examples work over the whole raster. Of course one could define for example a 'windowd' iterator and use that
+
+    IRasterCoverage raster("file:///d:/data/someraster.img");
+    PixelIterator iterator(raster, BoundingBox(Pixel(100,200), Pixel(750, 1200));
+    std::fill(iter, iter.end(), 0); // only a window filled with zeroes
+
+
