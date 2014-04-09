@@ -10,7 +10,7 @@ Resources expose the following properties
 
 * URL describing the location of the data source. URL’s may contain fragments to pinpoint internal resources inside a compound source (the ‘#’ notation of urls). A resource contains two urls
     * raw urls. Basically true urls as they are complete and sufficient urls to locate data-source in the external enviroment.
-    * normalized urls. To present the user with a consistent and location scheme some urls are converted to normalized urls. The system sees its data as a forest of catalogs which might contain other catalogs. The leafs in this forest are the actual data sources. The naming scheme for normalized urls is very similar to naming scheme for files. A hierarchical path with the file at the end. The urls for (data) services are also converted to such a scheme defining catalogs inside the 'container' of the service as the service demands. Note that these normalized urls are purely for internal use. Connecting to the outside still (of course) use the raw url.
+    * normalized urls. To present the user with a consistent and location scheme some urls are converted to normalized urls. The system sees its data as a forest of catalogs which might contain other catalogs. The leafs in this forest are the actual data sources. The naming scheme for normalized urls is very similar to naming scheme for files. A hierarchical path with the file at the end. The urls for (data) services are also converted to such a scheme defining catalogs inside the 'container' of the service as the service demands. Note that these normalized urls are purely for internal use. Connecting to the outside still (of course) use the raw url. In many cases (e.g. file-based resources) raw-urls and normalized url's are identical.
 * The type of the data defined by this resource.
 * The container location of the resource. For files this is often simply a location in the hierarchical file system but for services or remote data this may well be the base url from which the service is called.
 * Its spatial location/ bounding box. Not relevant for all data types but invaluable for others.
@@ -22,3 +22,15 @@ Resources expose the following properties
 Resources represent Ilwis-objects and they share the unique-id that identifies them. Knowing the resource amounts to also knowing the instantiated object(if present).
 
 ### Usage
+The essence of a resource is that it is a unique combination of url and type so :
+
+    Resource mycountries("file:///d:/data/countries.shp", itFEATURE);
+    Resource boundaries("http://myserver/wfs/BoundaryLayer","http://myserver/wfs?REQUEST=GetFeature&VERSION=1.1.0&typename=BoundaryLayer", itFEATURE);
+ 
+The first version creates a resource were normalized url and raw url are identical; the second one whith different urls. There is  third variant. It creates a resource based on a code value. Code are defined in internal system of Ilwis and based on predefined information it can create a full Ilwis-Object. Examples are :
+
+    Resource numbers("code=value", itDOMAIN);
+    Resource csy("code=epsg:2805", itCOORDSYSTEM);
+    Resource csy("code=proj4:lcc +lat_1=42.68333333333333 +lat_2=41.71666666666667 +lat_0=41 +lon_0=-71.5 +x_0=200000 +y_0=750000 +ellps=GRS80 +units=m +no_defs");
+
+Which code systems there are is explained elsewhere in the documentation.
