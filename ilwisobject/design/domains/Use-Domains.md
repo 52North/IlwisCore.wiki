@@ -39,6 +39,10 @@ It has the usual containement functions
     if ( !numbers->contains(myrange))
       cout << "I am not";
 
+## ItemDomains
+## TextDomain
+## ColorDomain
+
 
 
 
