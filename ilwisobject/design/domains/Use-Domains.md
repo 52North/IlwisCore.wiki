@@ -54,6 +54,11 @@ The domain returned from the datadefinition is a generic domain(internally it is
 
 ## ItemDomains
 
+### Identifier Domain
+### Thematic Domain
+### Interval Domain
+### Color palette
+
 ## TextDomain
 ## ColorDomain
 
