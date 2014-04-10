@@ -6,7 +6,7 @@ data-sources ilwis has ‘seen’ are registered
 * Accessing data
     * The [PixelIterator](https://github.com/52North/IlwisCore/wiki/pixeliterator)
     * The FeatureIterator
-    * Accessing vertices of geometries through the VertextIterator
+    * Accessing vertices of geometries through the [VertextIterator](https://github.com/52North/IlwisCore/wiki/vertextiterator)
     * A [feature](https://github.com/52North/IlwisCore/wiki/Feature(s)) represents a spatial 'thing'.
 
 
