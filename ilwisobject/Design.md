@@ -1,3 +1,12 @@
+* The Ilwis-Objects
+    * IlwisObject
+    * RasterCoverage
+    * FeatureCoverage
+    * Domain
+    * CoordinateSystem
+    * Projection
+    * Ellipsoid
+    * Table
 * All things Catalog ...
     * The [MasterCatalog](https://github.com/52North/IlwisCore/wiki/MasterCatalog) is a repository were all
 data-sources ilwis has ‘seen’ are registered
