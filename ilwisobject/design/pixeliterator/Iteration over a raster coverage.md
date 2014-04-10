@@ -29,4 +29,20 @@ should work just fine. Note that the examples work over the whole raster. Of cou
     PixelIterator iterator(raster, BoundingBox(Pixel(100,200), Pixel(750, 1200));
     std::fill(iter, iter.end(), 0); // only a window filled with zeroes
 
+Apart from using the stl to dom some (simple) processing we can of course also implement or own algorithms. First of all, there is an implementation of  the free methods end() and begin() ( consistent with c++11) for rastercoverages. So the next will work
+ 
+    IRasterCoverage raster("file:///d:/data/someraster.img");
+    PixelIterator beginIter = begin(raster);
+    PixelIterator endIter = end(raster);
+
+This also implies that the implicit iterator like in the loop below, will work
+
+    unsigned int count = 0;
+    for(auto value : raster)
+       if ( value > 100) ++count;
+
+
+
+
+
 
