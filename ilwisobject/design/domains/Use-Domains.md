@@ -42,7 +42,7 @@ It has the usual containement functions
 Domains are the central in understanding what data actually means. For example, each RasterCoverage has a data-type some it must have a domain. Mostely domains are used in conjunction with the a concept (class) called the DataDefinition. A DataDefinition is basically a domain and a range. Though domain itself has a range, this range is the theoretical range of that data-type. The range of the data-definition is the actual range as encountered in that data-source.
 
     IRasterCoverage raster("file:///d:/data/someraster.img");
-    INumericDomain numbers = raster->datadefinition().domain<NumericDomain>();
+    IDomain numbers = raster->datadefinition().domain<>();
 
     cout << "min value in the domain" << numbers->range<NumericRange>()->min();
     cout << "max value in the domain" << numbers->range<NumericRange>()->max();
