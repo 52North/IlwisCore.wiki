@@ -39,6 +39,15 @@ It has the usual containement functions
     if ( !numbers->contains(myrange))
       cout << "I am not";
 
+Domains are the central in understanding what data actually means. For example, each RasterCoverage has a data-type some it must have a domain. Mostely domains are used in conjunction with the a concept (class) called the DataDefinition. A DataDefinition is basically a domain and a range. Though domain itself has a range, this range is the theoretical range of that data-type. The range of the data-definition is the actual range as encountered in that data-source.
+
+    IRasterCoverage raster("file:///d:/data/someraster.img");
+    INumericDomain numbers = raster->datadefinition().domain<NumericDomain>();
+    cout << "min value in the coverage" << raster->datadef().range<NumericRange>()->min();
+    cout << "maxvalue in the coverage" << raster->datadef().range<NumericRange>()->max();
+
+The domain returned from the datadefinition is a generic domain(internally it is numeric in this case). The method will cast it to the correct type. The range returned from the datadefintion is also a generic range, so we also need the cast it to a specialized case ( the range template does this). 
+
 ## ItemDomains
 ## TextDomain
 ## ColorDomain
