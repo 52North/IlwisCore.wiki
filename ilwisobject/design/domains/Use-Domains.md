@@ -43,12 +43,17 @@ Domains are the central in understanding what data actually means. For example, 
 
     IRasterCoverage raster("file:///d:/data/someraster.img");
     INumericDomain numbers = raster->datadefinition().domain<NumericDomain>();
+
+    cout << "min value in the domain" << numbers->range<NumericRange>()->min();
+    cout << "max value in the domain" << numbers->range<NumericRange>()->max();
+
     cout << "min value in the coverage" << raster->datadef().range<NumericRange>()->min();
-    cout << "maxvalue in the coverage" << raster->datadef().range<NumericRange>()->max();
+    cout << "maxv value in the coverage" << raster->datadef().range<NumericRange>()->max();
 
 The domain returned from the datadefinition is a generic domain(internally it is numeric in this case). The method will cast it to the correct type. The range returned from the datadefintion is also a generic range, so we also need the cast it to a specialized case ( the range template does this). 
 
 ## ItemDomains
+
 ## TextDomain
 ## ColorDomain
 
