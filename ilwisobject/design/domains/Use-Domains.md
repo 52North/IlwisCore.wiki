@@ -1,0 +1,45 @@
+[Domains] (https://github.com/52North/IlwisCore/wiki/Domain) are central in understanding how Ilwis deals with data and types.
+
+## Numeric domains
+Any numeric data that has a (semi) continous range of possible values. I say semi, because the resolution enforces that set of numbers that are actually available
+
+### Construction
+
+    INumericDomain numbers( new NumericRange(10, 50,1));
+
+Constructs an integer domain between 10 and 50 (inclusive). The resolution of 1 (or any other non fractional positive number) will make sure that numbers are only integers.
+
+    INumericDomain numbers( new NumericRange(10,50));
+
+Will create a similar domain but this time, because there is no resolution defined, it is a domain with floating point numbers with arbitrary precission.
+    
+    INumericDomain numbers ( new NumericRange(10, 50, 0.1));
+
+Again a similar domain. The resolution is 0.1. So 22.1 is part of the domain but 34.094 not. 
+Apart from user-defined numeric domains there is also a set of predfined numeric domains
+
+    INumericDomain values("value"); // grand parent of all numeric domains; infinite range (almost) and arbitray precision.
+    INumericDomain values("image"); // 8-bits unsigned integers
+    INumericDomain values("image16"); // 16-bits unsigned integers
+    INumericDomain values("NDVI"); // -1, to 1 floating point
+    ...
+
+And then there is the non existing time domain 
+
+    ITimeDomain times(new TimeInterval("20081104","20100130"));
+
+Note that ITimeDomain is just a typedef for INumericDomain. TimeInterval is a specialized range that works with time values.
+### Usage
+It has the usual containement functions
+
+    SPNumericRange myrange( new NumericRange(12,56));
+    INumericDomain numbers ( new NumericRange(10, 50, 0.1));
+    if ( numbers->contains(22.1))
+      cout << "I am in!"";
+    if ( !numbers->contains(myrange))
+      cout << "I am not";
+
+
+
+
+
