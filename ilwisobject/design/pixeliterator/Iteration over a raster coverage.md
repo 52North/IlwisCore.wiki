@@ -23,7 +23,7 @@ As explained in the [referred text](https://github.com/52North/IlwisCore/wiki/pi
     //move to the first pixel with a value bigger than 200
     PixelIterator iter = std::find_if(begin(raster), end(raster), [](double v){ return v > 200;});
 
-should work just fine. Note that the examples work over the whole raster. Of course one could define for example a 'windowd' iterator and use that
+should work just fine. Note that the examples work over the whole raster. Of course one could define for example a 'windowed' iterator and use that
 
     IRasterCoverage raster("file:///d:/data/someraster.img");
     PixelIterator iterator(raster, BoundingBox(Pixel(100,200), Pixel(750, 1200));
