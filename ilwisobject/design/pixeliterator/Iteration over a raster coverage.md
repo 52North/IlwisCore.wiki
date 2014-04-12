@@ -46,7 +46,7 @@ Suppose i want to know how many pixels have a value over 100. Below is a crude w
            ++count;
     }
 
-One could also do
+One could also do (using the implicit iterator)
 
     for(auto value : myraster)
        if ( value > 100) ++count;
