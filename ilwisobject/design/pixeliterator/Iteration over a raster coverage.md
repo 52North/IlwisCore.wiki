@@ -48,7 +48,8 @@ Suppose i want to know how many pixels have a value over 100. Below is a crude w
 
 One could also do (using the implicit iterator)
 
-    for(auto value : myraster)
+    unsigned int count = 0;
+    for(auto value : raster)
        if ( value > 100) ++count;
 
 which is a bit more compact.
@@ -58,9 +59,7 @@ Values are returned by reference, so one can change them change them. E.g. all v
       if ( value < 100) value = 0;
 
 
-    unsigned int count = 0;
-    for(auto value : raster)
-       if ( value > 100) ++count;
+
 
 
 
