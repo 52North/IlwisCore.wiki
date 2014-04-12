@@ -35,7 +35,28 @@ Apart from using the stl to do some (simple) processing we can of course also im
     PixelIterator beginIter = begin(raster);
     PixelIterator endIter = end(raster);
 
-This also implies that the implicit iterator like in the loop below, will work
+This also implies that the implicit iterator like in the loop below, will work.
+Suppose i want to know how many pixels have a value over 100. Below is a crude way of doing this
+
+    int count = 0;
+    IRasterCoverage myraster("file:///d:/data/ethiopia-20110322-0845.img");
+    PixelIterator iter(myraster);
+    while(iter != end(myraster)){
+        if ( *iterator > 100)
+           ++count;
+    }
+
+One could also do
+
+    for(auto value : myraster)
+       if ( value > 100) ++count;
+
+which is a bit more compact.
+Values are returned by reference, so one can change them change them. E.g. all value below 100 to 0.
+
+    for( auto& value : myraster)
+      if ( value < 100) value = 0;
+
 
     unsigned int count = 0;
     for(auto value : raster)
