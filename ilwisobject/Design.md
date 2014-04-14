@@ -2,7 +2,7 @@
     * IlwisObject
     * RasterCoverage
     * FeatureCoverage
-    * Domain
+    * [Domain](https://github.com/52North/IlwisCore/wiki/Domains)
     * CoordinateSystem
     * Projection
     * Ellipsoid
