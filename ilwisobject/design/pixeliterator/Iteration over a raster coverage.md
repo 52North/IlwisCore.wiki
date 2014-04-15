@@ -77,4 +77,5 @@ But what if you need a different flow. Say ZXY, basically band interleaved per p
            ++iterOut;
         }
         sum += v;
-     });   
+     });
+     *iterIn = sum;   
