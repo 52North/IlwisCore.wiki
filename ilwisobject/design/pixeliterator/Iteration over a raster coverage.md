@@ -58,11 +58,23 @@ Values are returned by reference, so one can change them change them. E.g. all v
     for( auto& value : myraster)
       if ( value < 100) value = 0;
 
+The default 'flow' of a iterator is XYZ (see [also] (https://github.com/52North/IlwisCore/wiki/pixeliterator#description)
+But what if you need a different flow. Say ZXY, basically band interleaved per pixel. It can usefull when aggregating over spatial temporal data or classifying. So lets do a simpel aggregation.
 
+     IRasterCoverage raster("file:///d:/data/spatialtemporal.img");
+     PixelIterator iterIn(myraster);
+     iterIn.flow(PixelIterator::fZXY);
+     
+     IRasterCoverage aggregate;
+     OperationHelperRaster::initialize(raster,aggregate, itDOMAIN | itGEOREF | itCOORDSYSTEM);
+     PixelIterator iterOut(aggregate);
+     double sum = 0; 
 
-
-
-
-
-
-
+     for_each(iterIn, iterIn.end(),[&](double v){
+        if (iterIn.zChanged()){
+           *iterOut = sum / raster->size().zsize();
+           sum = 0 ; 
+           ++iterOut;
+        }
+        sum += v;
+     });   
