@@ -53,9 +53,32 @@ Domains are the central in understanding what data actually means. For example, 
 The domain returned from the datadefinition is a generic domain(internally it is numeric in this case). The method will cast it to the correct type. The range returned from the datadefintion is also a generic range, so we also need the cast it to a specialized case ( the range template does this). 
 
 ## ItemDomains
-
+An item domains is basically a range definition. So definining the range is important 
 ### Identifier Domain
+#### Construction
+    NamedIdentifierRange idrange;
+    idrange << "Rome" << "London" << "Paris" << "Amsterdam" << "Berlin"; // fills the range
+    INamedIdentifierDomain iddomain; // uninitialized and still invalid domain
+    iddomain.prepare(); //initializes it, it is valid but no content yet
+    iddomain->range(idrange); // content added to it
+
+    INameIdentifierDomain otherids;
+    otherids.prepare();
+    otherids->range(iddomain->range()->clone()); // copies content of previous domain
+
 ### Thematic Domain
+Very similar to NamedIdentifier range. Range construction can be different though
+
+     ThematicRange classes;
+     classes << "broad-leaved forest|3.1.1|substantial component of trees in the Anthophyta" <<
+            "coniferous forest|3.1.2|evergreen conifers predominate" <<
+            "mixed forst|3.1.3" <<
+            "Natural grassland"
+     IThematicDomain landcover;
+     landcover.prepare();
+     landcover->range(classes);
+
+The items in range can have 1 (only name), 2 ( name and code) or 3( name, code, description) properties, seperated by a '|' symbol.
 ### Interval Domain
 ### Color palette
 
