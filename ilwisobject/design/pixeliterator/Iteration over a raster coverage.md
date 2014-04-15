@@ -71,7 +71,7 @@ But what if you need a different flow. Say ZXY, basically band interleaved per p
      double sum = 0; 
 
      for_each(iterIn, iterIn.end(),[&](double v){
-        if (iterIn.zChanged()){
+        if (iterIn.xChanged()){
            *iterOut = sum / raster->size().zsize();
            sum = 0 ; 
            ++iterOut;
