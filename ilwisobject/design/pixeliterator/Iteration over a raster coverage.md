@@ -71,11 +71,11 @@ But what if you need a different flow. Say ZXY, basically band interleaved per p
      double sum = 0; 
 
      for_each(iterIn, iterIn.end(),[&](double v){
-        if (iterIn.xChanged()){
+        if (iterIn.xChanged()){ // flow goes zxy, so when a z column is done, x will change
            *iterOut = sum / raster->size().zsize();
            sum = 0 ; 
            ++iterOut;
         }
         sum += v;
      });
-     *iterIn = sum;   
+     *iterIn = sum; // adding the last column  
