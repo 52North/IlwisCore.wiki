@@ -3,7 +3,7 @@
     * RasterCoverage
     * FeatureCoverage
     * [Domain](https://github.com/52North/IlwisCore/wiki/Domains)
-    * [CoordinateSystem](https://github.com/52North/IlwisCore/wiki/_preview)
+    * [CoordinateSystem](https://github.com/52North/IlwisCore/wiki/Coordinate-System)
     * Projection
     * Ellipsoid
     * Table
