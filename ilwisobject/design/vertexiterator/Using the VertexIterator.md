@@ -40,4 +40,5 @@ Suppose you want to split up multi-geometry into its parts
         }  
     } 
 
+There are of cource also other ways of doing this, but this illustrates the use of the vertexiterator.
 
