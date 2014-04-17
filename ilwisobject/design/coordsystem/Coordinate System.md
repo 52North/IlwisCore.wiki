@@ -5,7 +5,7 @@ A coordinate system is kind of similar to a domain ( and in the future maybe der
 
 ### Description
 Coordinate system are quite complex. The behaviour is split into a number of sub-types
-* ConventionalCoordinateSystem : By far the most used. Both projected and geographic coordinate system are found under this category. Projected Coordinate systems (and latlon) can usually be transformed into each other. The system uses the properties ellipsoid, projection and geographic-datum to accurately define the transformation.
+* ConventionalCoordinateSystem : By far the most used. Both projected and geographic coordinate system are found under this category. Projected Coordinate systems (and latlon) can usually be transformed into each other. The system uses the properties ellipsoid, projection and geodetic -datum to accurately define the transformation.
 * FormulaicCoordinateSystem :  when you obtained data which is using different XY-coordinates than the coordinate system of your project, and when you know the relation between the two coordinate systems. You can create a coordinate system formula for maps with artificial coordinates, i.e. starting at (0,0) or digitized in millimeters. The coordinate system formula uses a 'related' coordinate system; this is the coordinate system with correct coordinates. When you have defined the formula and when the map with artificial coordinates uses the newly created coordinate system formula, then you can transform the map to the correct coordinate system. 
 * TiepointsCoordinateSystem : The coordinate system tiepoints uses a 'related' coordinate system; this is the coordinate system with correct coordinates. When you have specified the tiepoints and transformation method, and when the map with artificial coordinates uses the newly created coordinate system tiepoints, then you can transform the map to the correct coordinate system
 
@@ -18,6 +18,13 @@ CoordinateSystem always will support the methods
 The first method translates a coordinate from one system to the other. The second translates a coordinate to the geographic system and the third the other way around.
 
 #### ConventionalCoordinateSystems
+All conventional coordinate systems are projected coordinate systems; even the geographic one(s) but they use a null projection for projection.
+They most important properties are
+* Projection. A projected coordinate system is defined on a flat, 2D sufrace. A projected coordinate system is based on a geographic coordinate system that is based on a ellipsoid. In a projected coordinate system, positions are identified by x,y coordinates on a grid, were the origin is at the center of the grid. Each position has two values that reference it to that central location. One specifies its horizontal position and the other its vertical position.
+* Ellipsoid. For many maps it is assumed that the Earth is a sphere. However, because of the Earth’s rotation, the shape of the Earth is not a perfect sphere. Actually, the Earth is slightly flattened towards the poles: the equatorial axis (line from the center to the equator) is longer than the polar axis. The Earth's shape can better be represented by an ellipsoid. Over the years, various different ellipsoids are calculated. Variations in calculated ellipsoids are due to the irregularities in the surface of the Earth. The choice of the ellipsoid which fits best a certain region of the Earth surface to be mapped, depends on the surface curvature and undulations in that region. Hence every country has its own 'best fit' ellipsoid.
+* Geodetic Datum (optional) is a reference from which measurements are made. In surveying and geodesy, a datum is a set of reference points on the Earth's surface against which position measurements are made and (often) an associated model of the shape of the Earth (reference ellipsoid) to define a geodetic coordinate system. Horizontal datums are used for describing a point on the Earth's surface, in latitude and longitude or another coordinate system.
+
+In Ilwis-objects these properties are translated in the classes : Projection, Ellipsoid and GeodeticDatum.
 
 #### FormulaicCoordinateSystems
 
