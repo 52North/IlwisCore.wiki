@@ -7,5 +7,6 @@ The property that distinguishes features from other data-tuples is that it conta
 A FeatureCoverage is derived from the coverage class and is basically a set of features within certain coordinate bounds. There is no direct way to access the features ( the FeatureIterator is doing this). Basically the class is meant to access the general properties of a set of features
 * how many
 * which types (and how many)
-* what type of geometries are created. At the moment it generates non-topological geometries, but potentially it could generate geometries with a full topology. 
+* what type of geometries are created. At the moment it generates non-topological geometries, but potentially it could generate geometries with a full topology.
+* It serves as data-source for the feature iterator
 
