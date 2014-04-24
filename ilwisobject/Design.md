@@ -1,7 +1,7 @@
 * The Ilwis-Objects
     * IlwisObject
     * RasterCoverage
-    * FeatureCoverage
+    * [FeatureCoverage] (https://github.com/52North/IlwisCore/wiki/FeatureCoverages)
     * [Domain](https://github.com/52North/IlwisCore/wiki/Domains)
     * [CoordinateSystem](https://github.com/52North/IlwisCore/wiki/Coordinate-System)
     * Projection
