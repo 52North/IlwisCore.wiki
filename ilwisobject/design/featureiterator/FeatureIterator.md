@@ -35,3 +35,5 @@ The interface of the feature also gives access to the index of geometries that m
      }
 
 prints for every iceberg its identifier and the coordinates it had when drifting over the ocean. We see here accessing the geometries in the track and the use of the use of the implicit iterator ( in the outer for loop).
+
+As most features have only one geometry, the 'geometry(quint32 index)' method of a feature defaults to 0 when no parameter value is given, so it returns the first (and only) geometry then.
