@@ -34,4 +34,4 @@ The interface of the feature also gives access to the index of geometries that m
          cout << std::nl;
      }
 
-prints for every iceberg its identifier and the coordinates it had when drifting over the ocean.
+prints for every iceberg its identifier and the coordinates it had when drifting over the ocean. We see here accessing the geometries in the track and the use of the use of the implicit iterator ( in the outer for loop).
