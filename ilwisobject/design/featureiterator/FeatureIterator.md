@@ -26,7 +26,7 @@ The interface of the feature also gives access to the index of geometries that m
 
      IFeatureCoverage icebergs("http://mydatbase:4032/southpole/icebergtracks");
      for(auto iceberg : icebergs) {
-         cout << iceberg("identifier")->toString();
+         cout << iceberg("identifier")->toString().toStdString();
          for(int index = 0;  index < icebergs->trackSize(); ++index){
              const Coordinate *crd = iceberg->geometry(index)->coordinate();
              cout << crd.x << crd.y;
