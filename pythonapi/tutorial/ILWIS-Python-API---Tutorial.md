@@ -30,7 +30,7 @@ for country in world:
   population_ranking[str(country["iso_a2"])]=int(country["pop_est"])
 print(sorted(population_ranking.items(), key=lambda x: x[1]))
 ```
-To run this script, please open it in IDLE (Python GUI), insert the path to the unzipped data folder into line 2 (in contrary to the code provided in helloworld.py, do not include the last slash / to the path) and hit F5 or `<Run><Run module>`.
+To run this script, please open it in IDLE (Python GUI), insert the path to the unzipped data folder into line 2 (in contrary to the code provided in `helloworld.py`, do not include the last slash `/` to the path) and hit F5 or `<Run><Run module>`.
 
 This script should print the sorted list of tuples representing each country in a rank ordered by its population like:
 
