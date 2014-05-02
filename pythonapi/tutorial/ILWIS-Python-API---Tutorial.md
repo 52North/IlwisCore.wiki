@@ -44,7 +44,7 @@ In line 1 we import the ILWIS library (called ilwisobjects) and assign the alias
 In line 2 we set the current working catalog to a directory in a local file system, indicated by a URL containing of the protocol prefix `file://` followed by a directory path `/D:/<working>/<directory>/` to the place, where the `countries.*` files are.
 In URLs absolute paths always start with `/`, pointing to the file system root. As soon as the working catalog was set, ilwis starts scanning it for relevant items (in this case files) - ilwis internally relies on so called connectors (resource plugins) to detect catalog items as usable (geo-/meta-) data  - and will recognise their names later on. Since the standard installation of ILWIS comes with an ILWIS3- and a GDAL-connector, it will detect common vector and raster formats like `*.shp`, `*.kml` and `*.tif` as well as their ILWIS3 equivalents `*.mpa`, `*.mps`, `*.mpp` and `*.mpr`.
 
-Now we can start analysing the vector map countries.mpa as in line 3 we create a FeatureCoverage from this file, which now manages all the geo-information about the features (countries).
+Now we can start analysing the vector map `countries.mpa` as in line 3 we create a FeatureCoverage from this file, which now manages all the geo-information about the features (countries).
 
 In line 5 our simple analysis uses the standard Python iterator interface (`__iter__()`) of FeatureCoverage to loop over each country in the world and stores (in line 6) the population attribute (`country["pop_est"]`)  as a native Python int object into the dictionary `population_ranking` using the str typed ISO abbreviation attribute (`country["iso_a2"])`) as key.
 
