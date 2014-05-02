@@ -5,7 +5,7 @@ The core/backend of the new ILWIS Objects is a general purpose GIS library writt
 1. **Python 3.3.3 (win32)**
     1. Download http://www.python.org/ftp/python/3.3.3/python-3.3.3.msi and start the installer wizard.   
     1. You might want to enable the option to add the Python installation directory to the **PATH environment** during installation.  
-    1. IDLE (Python GUI) might also be useful if you have no other **Python IDE** installed.
+    1. IDLE (Python GUI) might also be useful if you have no other **Python IDE** installed. IDLE is included in abovementioned installer.
 
 1.  **ILWIS Objects Python extension**
     1. Download the **ILWISObjects-alpha1-forPython3.3.3-32bit.exe** from https://github.com/52North/IlwisCore/releases/tag/v1.0-alpha3
