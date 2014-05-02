@@ -42,7 +42,7 @@ This script should print the sorted list of tuples representing each country in 
 In line 1 we import the ILWIS library (called ilwisobjects) and assign the alias ilwis to it.
 
 In line 2 we set the current working catalog to a directory in a local file system, indicated by a URL containing of the protocol prefix `file://` followed by a directory path `/D:/<working>/<directory>/` to the place, where the `countries.*` files are.
-In URLs absolute paths always start with `/`, pointing to the file system root. As soon as the working catalog was set, ilwis starts scanning it for relevant items (in this case files) - ilwis internally relies on so called connectors (resource plugins) to detect catalog items as usable (geo-/meta-) data  - and will recognise their names later on. Since the standard installation of ILWIS comes with an ILWIS3- and a GDAL-connector, it will detect common vector and raster formats like `*.shp`, `*.kml` and `*.tif` as well as their ILWIS3 equivalents `*.mpa`, `*.mps`, `*.mpp` and `*.mpr`.
+In URLs absolute paths always start with `/`, pointing to the file system root. As soon as the working catalog was set, ilwis starts scanning it for relevant items (in this case files) - ilwis internally relies on so called connectors (resource plugins) to detect catalog items as usable (geo-/meta-) data  - and will recognise their names later on. Since the standard installation of ILWIS Objects comes with an ILWIS3- and a GDAL-connector, it will detect common vector and raster formats like `*.shp`, `*.kml` and `*.tif` as well as their ILWIS3 equivalents `*.mpa`, `*.mps`, `*.mpp` and `*.mpr`.
 
 Now we can start analysing the vector map `countries.mpa` as in line 3 we create a FeatureCoverage from this file, which now manages all the geo-information about the features (countries).
 
@@ -124,7 +124,7 @@ Where `.recordCount()` returns the number of records (rows) and .columnCount() t
 <tbody>
 <tr class="odd">
 <td align="left">!</td>
-<td align="left">Meta data that is not stored in the data header (depends on format), might not be correct if the actual binary data was not yet (fully) loaded, so methods like recordCount(),  featureCount() or envelope() may contain wrong data, before you forced ILWIS to load the binary data, by accessing the first record, feature or pixel.</td>
+<td align="left">Meta data that is not stored in the data header (depends on format), might not be correct if the actual binary data was not yet (fully) loaded, so methods like recordCount(), featureCount() or envelope() may contain wrong data, until ILWIS is forced to load the binary data, by accessing the first record, feature or pixel.</td>
 </tr>
 </tbody>
 </table>
@@ -148,7 +148,7 @@ This way you will get a Tuple of the whole data of a record.
 <tbody>
 <tr class="odd">
 <td align="left">!</td>
-<td align="left">The record will contain the extra column `"feature_id"` when part of a `FeatureCoverage`!</td>
+<td align="left">The record will contain the extra column `"feature_id"` when it is part of a `FeatureCoverage`</td>
 </tr>
 </tbody>
 </table>
