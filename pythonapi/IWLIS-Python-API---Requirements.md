@@ -52,7 +52,7 @@ The next approach for the API is, to replicate the API related ILWIS classes wit
 current versions of all the above mentioned code generators are meant to support Python 2.4 and newer including Python 3.x.
 
 ### Python2.7
-        + some improvements of Python 3.1 where backported  
+        + some improvements of Python 3.1 were backported  
         - no further development except long term support
 
 ### Python3.3
