@@ -97,12 +97,12 @@ Already loaded FeatureCoverages and RasterCoverages allow to access its Attribut
 table = world.attributeTable()
 ```
 
-But you can as well create a stand-alone Table from a file like this:
+But you can also create a stand-alone Table from a file, like this:
 ```python
 table = Table("rainfall.tbt")
 ```
 
-Using the Table class attributes can be manipulated on a cell-by-cell-basis:
+Using the Table class, attributes can be manipulated on a cell-by-cell-basis:
 
 ```python
 value = table.cell("iso_a2", 4)
