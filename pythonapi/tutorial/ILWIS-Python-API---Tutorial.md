@@ -120,12 +120,14 @@ columns = table.columns()  # ('column1','column2',...
 
 Where `.recordCount()` returns the number of records (rows) and .columnCount() the number of columns in the Table. In the last line, `.columns()` will return a tuple of column names (`str`). Instead of column names you can always also use its column index (unsigned integer).
 
+<table>
 <tbody>
 <tr class="odd">
 <td align="left">!</td>
 <td align="left">Meta data that is not stored in the data header (depends on format), might not be correct if the actual binary data was not yet (fully) loaded, so methods like recordCount(),  featureCount() or envelope() may contain wrong data, before you forced ILWIS to load the binary data, by accessing the first record, feature or pixel.</td>
 </tr>
 </tbody>
+</table>
 
 
 ```python
