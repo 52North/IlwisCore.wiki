@@ -59,16 +59,14 @@ fc = ilwis.FeatureCoverage("newFC")
 You can later ask each IlwisObject about it’s name:  
 ```pyhton
 fc.name()
-```
-```python
 'newFC'
 ```
 or change it even:
 ```python
 fc.name("newName")
-fc.name()
 ```  
 ```python
+fc.name()
 'newName'
 ```
 This new FeatureCoverage will stay an internal object until the input connector is set to an external resource by calling `python .setConnection` (line 6) specifying the type of data (`"vectormap"`), the connector to use (`"ilwis3"`) and the connector mode (`cmINPUT`):  
