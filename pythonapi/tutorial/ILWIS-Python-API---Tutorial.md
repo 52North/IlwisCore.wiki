@@ -88,10 +88,10 @@ If you intend to store an IlwisObject to an external resource you can setup the 
 fc.setConnection("file:///D:/<dir>/countries.shp", "ESRI Shapefile", "gdal", IlwisObject.cmOUTPUT)
 fc.store()
 ```  
-Depending on the connectors implementation the given URL can either point to a directory, a file or whatever writable resource. Line 8&9 will cause the GDALConnector to store the typical set of ESRI Shapefile format files (countries.shp, `*.dbf`, `*.prj` and `*.shx`) into `D:/<dir>/`.
+Depending on the connectors implementation the given URL can either point to a directory, a file or whatever writable resource. The lines above will cause the GDALConnector to store the typical set of ESRI Shapefile format files (countries.shp, `*.dbf`, `*.prj` and `*.shx`) into `D:/<dir>/`.
 
 ### Coverage
-#### AttributTable
+#### AttributeTable
 Already loaded FeatureCoverages and RasterCoverages allow to access its AttributeTables as separate IlwisObjects like this:
 ```python
 table = world.attributeTable()
