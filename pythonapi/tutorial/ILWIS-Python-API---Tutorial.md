@@ -118,7 +118,7 @@ colCount = table.columnCount()
 columns = table.columns()  # ('column1','column2',...
 ```
 
-Where `.recordCount()` returns the number of records (rows) and .columnCount() the number of columns in the Table. In line 10 `.columns()` will return a tuple of column names (`str`). Instead of column names you can always also use its column index (unsigned integer).
+Where `.recordCount()` returns the number of records (rows) and .columnCount() the number of columns in the Table. In the last line, `.columns()` will return a tuple of column names (`str`). Instead of column names you can always also use its column index (unsigned integer).
 
 <tbody>
 <tr>
@@ -134,7 +134,7 @@ column = table.column(42)
 columnIndex = table.columnIndex("iso_a2")
 ```
 
-So both of the statements (line 11&12) return the same data of the whole column as a Python Tuple. If you don’t know the index, you can call .columnIndex(`"iso_a2"`)to retrieve the desired index. Similarly you can access the data of a record by index like this:
+The first two statements return exactly the same data, which is the whole column as a Python Tuple. If you don’t know the index, you can call .columnIndex(`"iso_a2"`)to retrieve the desired index. Similarly you can access the data of a record by index like this:
 
 ```python
 record = table.record(4)
