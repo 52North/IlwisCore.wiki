@@ -28,6 +28,7 @@ They most important properties are
 In Ilwis-objects these properties are translated in the classes : Projection, Ellipsoid and GeodeticDatum.
 
 #### BoundsOnlyCoordinateSystem
+As the name implies a BoundsOnly system has only bounds. The unit of those bounds is unknown as were it is on the earth. BoundsOnly system often happen after incorrect imports, usage of unknown reference systems or combining spatial software and non spatial software were the reference system gets lost in the process. You can't combine this data with other spatial data as the relation between them can not be established. Still it is usefull as long as your work only is with the dataset with the BoundsOnlyCoordinateSystem.
 
 #### FormulaicCoordinateSystems
 
