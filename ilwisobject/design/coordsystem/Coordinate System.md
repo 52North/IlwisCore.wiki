@@ -27,6 +27,8 @@ They most important properties are
 
 In Ilwis-objects these properties are translated in the classes : Projection, Ellipsoid and GeodeticDatum.
 
+#### BoundsOnlyCoordinateSystem
+
 #### FormulaicCoordinateSystems
 
 #### TiepointsCoordinateSystems
