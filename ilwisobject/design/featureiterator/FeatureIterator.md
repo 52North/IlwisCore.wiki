@@ -37,3 +37,28 @@ The interface of the feature also gives access to the index of geometries that m
 prints for every iceberg its identifier and the coordinates it had when drifting over the ocean. We see here accessing the geometries in the track and the use of the use of the implicit iterator ( in the outer for loop).
 
 As most features have only one geometry, the 'geometry(quint32 index)' method of a Feature, defaults to 0 when no parameter value is given, so it returns the first (and only) geometry .
+
+#### Spatial Queries
+An important concept in relation to the FeatureIterator are the spatial-queries. Though there is a seperate script statement for it, queries are usually done by using the select method of a feature coverage. This generates an index vector which can be fed to the FeatureIterator.
+
+     IFeatureCoverage fc("kenya.mpa");
+     Indices areas= fc->select("contains(\"multipoint(39.434229 -1.262508,34.560120 -0.212529)\") and SQKM < 17000.00");
+     FeatureIterator(fc, areas); 
+
+In this query the index will be generated for all regions in the kenya polygon map that contain at least one of the two points mentioned in the multipoint and has ann attribute SQKM smaller than 17000. Currently Ilwis-Objects supports the spatial predicates
+* Contains
+* Covered
+* CoveredBy
+* Touches
+* Intersects
+* Disjoint
+* Within
+* Equals
+* Crosses
+* Overlaps
+* Distance
+
+The syntax for all the predicates apart from distance is:  < predicate >(< wkt definition of geometry > ). Important is to know that the geometry definition can be either a single element geometry or a multi geometry. In case of the multi-geometry the predicate is tested against all seperate elements of the multi geometry seperately and if one holds true the relation holds true. So the multi-geometry isnt representing one geometry but a collection of geometries.
+
+
+     
