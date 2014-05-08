@@ -79,7 +79,40 @@ Very similar to NamedIdentifier range. Range construction can be different thoug
      landcover->range(classes);
 
 The items in range can have 1 (only name), 2 ( name and code) or 3( name, code, description) properties, seperated by a '|' symbol.
+
+Thematic domains can also be created by using predefined thematic domains (e.g. Corine).
+
+    IThematicDomain corine("code=domain:corine");
+    IThematicDomain wetlands("code=domain:ramsar");
+
+The definition of these domains can be found under the installation folder of Ilwis-objects. 
+
+Thematic domains respect the normal rules for parent/child relations so
+   
+     IThematicDomain corine("code=domain:corine");
+     classes->parent(corine);
+     if ( classes->contains("vineyards") == Domain::cPARENT)
+        cout << "is in parent";
+
 ### Interval Domain
+Interval domains deal with numerical intervals. The range construction is similar to thematic domains
+
+    IntervalRange range1, rang2;
+    range1 << "first level|0|100" << "second level|101|400" << "end level|401|1000";
+    // or with resolution
+    range1 <<  "low|-200|100|10" << "medium|100|1000|20" << "high|1000|5000|100";
+
+    IIntervalDomain intervals;
+    intervals.prepare();
+    intervals->range(range1);
+
+There are always either 3 or 4 elements(with resolution) in the definition of a interval element. As with all domains there are the usual containment methods
+    
+    if (intervals->contains(145) == Domain::cSELF)
+      cout << "number is allowed";
+   
+    
+ 
 ### Color palette
 
 ## TextDomain
