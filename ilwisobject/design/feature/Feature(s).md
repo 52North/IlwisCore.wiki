@@ -16,6 +16,4 @@ A feature at a certain index is referred to as feature-node and is similar to a 
 
 The index maps onto a domain, defining the semantics of the index. Thus an Index may represent a time dimension, a scale dimension or simply a real 3D height or any other domain type.
 
-### Usage
-Features and Feature-nodes are very similar and we will
 
