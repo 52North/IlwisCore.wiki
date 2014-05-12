@@ -11,6 +11,7 @@
     * The [MasterCatalog](https://github.com/52North/IlwisCore/wiki/MasterCatalog) is a repository were all
 data-sources ilwis has ‘seen’ are registered
     * A Catalog is a representation of the content of a data-source that holds other data that can be represented as Ilwis-Objects.
+    * A CatalogView is basically a query on the mastercatalog that results in a set of data sources. This (sub) set can be viewed as a 'Catalog like' object and used as such.
     * [Resources](https://github.com/52North/IlwisCore/wiki/resource) are references to data-sources that can be represented as Ilwis-objects
 * Accessing data
     * The [PixelIterator](https://github.com/52North/IlwisCore/wiki/pixeliterator)
