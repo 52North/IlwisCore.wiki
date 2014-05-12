@@ -7,7 +7,7 @@ The FeatureIterator iterates over the features of one featurecoverage
     // limit the set of features by a query
     std::vector<quint32> subset1 = features.select("within POLYGON((30 10, 40 40, 20 40, 10 20, 30 10))");
     //or,
-    std::vector<quint32> subset2 = features.select("classification='small stream');
+    std::vector<quint32> subset2 = features.select("classification=\"small stream\"");
     // subset contains the indexes of the features in the bounding box
     FeatureIterator iterLimited1(features,subset1);
     FeatureIterator iterLimited2(features,subset2); 
