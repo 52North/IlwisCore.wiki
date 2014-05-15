@@ -152,9 +152,9 @@ For our example the execute looks like this:
         return res;
      }
 
-1 ensure that the application is prepared before being run
-2 Is a lamba method that is the actual algorithm
-3 Is a helper method that parallelizes the algorithm and executes it
-4 stores the output in the context of ilwis-objects
+1. ensure that the application is prepared before being run
+2. Is a lamba method that is the actual algorithm
+3. Is a helper method that parallelizes the algorithm and executes it
+4. stores the output in the context of ilwis-objects
 
 Note that how 2 and 3 are done is optional. You are free to write your own way of doing things. The method used here conveniantly uses multiple precessing cores to execute the algorithm.
