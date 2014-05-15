@@ -1,5 +1,5 @@
 * Create a connector
-* Create an "application"
+* Create an "[application](https://github.com/52North/IlwisCore/wiki/Create-an-application)"
 * Create a test-case
 * [Connect](https://github.com/52North/IlwisCore/wiki/Connecting-to-Others) to different formats ( read/write)
 * [Iterate](https://github.com/52North/IlwisCore/wiki/Iteration-over-a-raster-coverage) over raster coverages
