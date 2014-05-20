@@ -197,8 +197,20 @@ But CoordinateSystems are used in Coverages, Geometries and Georeferences.
 ### FeatureCoverage
 A FeatureCoverage is a collection of features. Each Feature has one or more geometries and attributes (commonly there is one Geometry per Feature; but multiple Geometries per Feature are supported, allowing for time-series). The Geometry can be set with the 'setGeometry()' function, and accessed by the 'geometry()' function. For defining a Feature with multiple geometries, use the optional `index` parameter of those functions. Attributes can be set with the `setAttribute()` function, and accessed with the `attribute()` function. The Python way of accessing attributes (`myfeature["<attribute_name>"]`) is also supported.
 ```python
-
+myfeature.attribute("pop_est", 0)
+-1e+308
+myfeature["pop_est"]
+-1e+308
+myfeature["pop_est"] = 1000
+myfeature["pop_est"]
+1000
+myfeature.attribute("pop_est", 0)
+1000
+myfeature.setAttribute("pop_est", 2000)
+myfeature["pop_est"]
+2000
 ```
+The attribute accessed (e.g. `pop_est`) must exist. Attributes cannot be added with these functions.
 The function featureCount() returns the number of features of a coverage.
 ```python
 world.featureCount()
