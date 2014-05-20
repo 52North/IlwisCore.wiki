@@ -99,7 +99,7 @@ table = world.attributeTable()
 
 But you can also create a stand-alone Table from a file, like this:
 ```python
-table = Table("rainfall.tbt")
+table = ilwis.Table("rainfall.tbt")
 ```
 
 Using the Table class, attributes can be manipulated on a cell-by-cell-basis:
