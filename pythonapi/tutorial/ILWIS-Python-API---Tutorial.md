@@ -111,7 +111,7 @@ table.setCell("iso_a2", 4, value.upper())
 
 Here we transform the value of record number 4 in column "iso_a2" to an upper case string.
 
-Furthermore its possible to request the structure of the Table, like this:
+Furthermore it is possible to request the structure of the Table, like this:
 ```python
 recCount = table.recordCount()
 colCount = table.columnCount()
