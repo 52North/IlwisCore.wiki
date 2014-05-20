@@ -195,7 +195,11 @@ cs2 != cs3
 But CoordinateSystems are used in Coverages, Geometries and Georeferences.
 
 ### FeatureCoverage
-featureCount()
+The function featureCount() returns the number of features of a coverage.
+```python
+world.featureCount()
+177
+```
 newFeature(Geometry)
 
 #### FeatureIterator
