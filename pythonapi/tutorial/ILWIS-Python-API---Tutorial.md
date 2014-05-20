@@ -214,25 +214,58 @@ world.store()
 Depending on the capabilities of the format chosen with `connectTo()`, the last line `world.store()` will store the coverage as one or more datasets, as not all formats support storing mixed feature types (points, lines and polygons) in the same dataset.
 Attributes can be set with the `setAttribute()` function, and accessed with the `attribute()` function. The Python way of accessing attributes (`myfeature["<attribute_name>"]`) is also supported.
 ```python
+# check the value of pop_est on myfeature (the second parameter of this function is the defaultValue)
 myfeature.attribute("pop_est", 0)
 -1e+308
+# check the value of pop_est on myfeature, python way
 myfeature["pop_est"]
 -1e+308
+# set the value of pop_est on myfeature, python way
 myfeature["pop_est"] = 1000
+# confirm that it is set, python way
 myfeature["pop_est"]
 1000
+# re-check the value, functional way
 myfeature.attribute("pop_est", 0)
 1000
+# set the value of pop_est on myfeature, functional way
 myfeature.setAttribute("pop_est", 2000)
+# re-check the value, python way
 myfeature["pop_est"]
 2000
+# inspect the current geometry
 myfeature.geometry().toWKT()
 'POINT (6.0000000000000000 52.0000000000000000)'
+# set the geometry to a new one
 myfeature.setGeometry(ilwis.Geometry("POINT(6 53)", world.coordinateSystem()))
+# re-inspect the geometry
 myfeature.geometry().toWKT()
 'POINT (6.0000000000000000 53.0000000000000000)'
 ```
-The attribute accessed (e.g. `pop_est`) must exist. These functions will not add new attributes.
+The attribute accessed (e.g. `pop_est`) must exist. These functions will not automatically add new attributes to the attribute table of the FeatureCoverage object. Use the `addColumn()` function on its table for this:
+```python
+# attempt setting a value on a non-existing attribute
+myfeature["mynewvalues"] = 999
+myfeature["mynewvalues"]
+...
+IndexError: No attribute 'mynewvalues' found
+# inspect number of columns
+len(world.attributeTable().columns())
+64
+world.attributeTable().addColumn("mynewvalues", "value")
+# re-inspect number of columns
+len(world.attributeTable().columns())
+65
+# check if myfeature now has a value on the new attribute
+myfeature["mynewvalues"]
+-1e+308
+# yes it does, -1e+308 is the default for value attributes
+# set it to something else
+myfeature["mynewvalues"] = 999
+# read it back
+myfeature["mynewvalues"]
+999
+```
 
 #### FeatureIterator
 
