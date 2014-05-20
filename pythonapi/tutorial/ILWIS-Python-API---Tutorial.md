@@ -177,11 +177,11 @@ time| ISO 8601 compatible times
 
 CoordinateSystem objects are either created from a Proj4 definition:   
 ```python
-cs1 = CoordinateSystem("code=proj4:+proj=utm .... +no_defs")
+cs1 = ilwis.CoordinateSystem("code=proj4:+proj=utm .... +no_defs")
 ```   
 or from their EPSG code:   
 ```python
-cs2 = CoordinateSystem("code=epsg:23035")
+cs2 = ilwis.CoordinateSystem("code=epsg:23035")
 ```   
 or from a file:   
 ```python
