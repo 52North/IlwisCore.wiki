@@ -208,7 +208,7 @@ world.featureCount()
 178
 world.store()
 ```
-Depending on the capabilities of the format chosen with `connectTo()`, the last line `world.store()` will store the coverage as one or more datasets.
+Depending on the capabilities of the format chosen with `connectTo()`, the last line `world.store()` will store the coverage as one or more datasets, as not all formats support storing mixed feature types (points, lines and polygons) in the same dataset.
 
 #### FeatureIterator
 
