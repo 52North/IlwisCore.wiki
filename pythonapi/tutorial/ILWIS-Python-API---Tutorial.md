@@ -227,7 +227,7 @@ myfeature.setAttribute("pop_est", 2000)
 myfeature["pop_est"]
 2000
 myfeature.geometry().toWKT()
-'POINT (6.0000000000000000 53.0000000000000000)'
+'POINT (6.0000000000000000 52.0000000000000000)'
 myfeature.setGeometry(ilwis.Geometry("POINT(6 53)", world.coordinateSystem()))
 myfeature.geometry().toWKT()
 'POINT (6.0000000000000000 53.0000000000000000)'
