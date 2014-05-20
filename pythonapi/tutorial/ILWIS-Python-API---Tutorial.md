@@ -195,6 +195,10 @@ cs2 != cs3
 But CoordinateSystems are used in Coverages, Geometries and Georeferences.
 
 ### FeatureCoverage
+A FeatureCoverage is a collection of features. Each Feature has one or more geometries, and attributes. The Geometry can be set with the 'setGeometry()' function, and accessed by the 'geometry()' function. For defining a Feature with multiple geometries, use the optional `index` parameter of those functions. Attributes can be set with the `setAttribute()` function, and accessed with the `attribute()` function. The Python way of accessing attributes (`myfeature["<attribute_name>"]`) is also supported.
+```python
+
+```
 The function featureCount() returns the number of features of a coverage.
 ```python
 world.featureCount()
