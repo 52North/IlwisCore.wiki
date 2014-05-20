@@ -216,6 +216,12 @@ Depending on the capabilities of the format chosen with `connectTo()`, the last 
 
 #### FeatureIterator
 
+Use the python way to iterate over the features:
+```python
+for country in world:
+  population_ranking[str(country["iso_a2"])]=int(country["pop_est"])
+```
+
 #### Geometry
 fromWKT()
 toWKT()
