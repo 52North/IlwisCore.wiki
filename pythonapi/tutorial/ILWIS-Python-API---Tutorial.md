@@ -269,7 +269,7 @@ myfeature["mynewvalues"]
 
 #### FeatureIterator
 
-Use the python way to iterate over the features. Then use geometry() to get the geometry of the feature.
+Use the python way to iterate over the features. Then use geometry() to access the geometry of the feature.
 ```python
 for country in world:
   country.geometry().toWKT()
