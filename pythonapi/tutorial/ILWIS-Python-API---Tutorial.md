@@ -201,6 +201,10 @@ newFeature(Geometry)
 #### FeatureIterator
 
 #### Geometry
+fromWKT()
+toWKT()
+coordinateSystem()
+setCoordinateSystem()
 
 ### RasterCoverage
 
