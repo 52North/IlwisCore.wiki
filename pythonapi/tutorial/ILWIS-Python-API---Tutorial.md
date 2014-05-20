@@ -195,6 +195,8 @@ cs2 != cs3
 But CoordinateSystems are used in Coverages, Geometries and Georeferences.
 
 ### FeatureCoverage
+featureCount()
+newFeature(Geometry)
 
 #### FeatureIterator
 
