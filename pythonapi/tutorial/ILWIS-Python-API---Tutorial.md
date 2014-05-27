@@ -305,6 +305,27 @@ np_linear_array.reshape( ( <ilwis_raster>.size().ysize, <ilwis_raster>.size().xs
 
 #### Gridding (example)
 
+### Domains
+Domains let you specify a custom range of data from existing values or newly created ones. For this to work every domain needs a specific 'range'. The ranges differ for every kind of domain.
+
+Every domain, except for the ColorDomain, can have a parent and accordingly a child. You can set a domain's parent with 'setParent()'. Yhe relation only works under the circumstance that the range of the child domain is contained within the range of the parent domain. This way you can make quick associations and link sets of data that are similar or belong thematically together.
+
+Every domain has a method 'contains()' which lets you check if certain data is contained within the domain's range. It's returned values are 'cNONE', if the data isn't contained, 'cSELF', it is contained within the domain or 'cPARENT', if the data is contained within the domain's parent. 
+
+#### Numeric Domains
+For the Numeric Domains you need to specify a Numeric Range, which consists of a start value, an end value and a resolution. The resolution defines the step size in the range.
+
+```python
+#Create range from 5 to 60 with steps of 5. (5,10,15,20,25,...,60)
+nr = NumericRange(5, 60, 5)
+
+#Create empty Numeric Domain
+numdom = NumericDomain()
+
+#Set range of new domain
+numdom.setRange(nr)
+```
+
 ### Footnotes
 <a name="a_ref">a</a>: implementation of Domain class for Python API is in planning  
 <a name="b_ref">b</a>: then you can create custom data types
