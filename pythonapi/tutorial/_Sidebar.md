@@ -15,3 +15,5 @@
 1. [Operation](#operation)  
 	1. [Raster operations](#raster-operations)  
 	1. [Gridding (example)](#gridding-example)
+1. [Domains](#domains)
+        1. [Numeric Domains](#numeric-domains)
