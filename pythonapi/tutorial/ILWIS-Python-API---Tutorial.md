@@ -69,7 +69,7 @@ fc.name("newName")
 fc.name()
 'newName'
 ```
-This new FeatureCoverage will stay an internal object until the input connector is set to an external resource by calling `python .setConnection` specifying the type of data (`"vectormap"`), the connector to use (`"ilwis3"`) and the connector mode (`cmINPUT`):  
+This new FeatureCoverage will stay an internal object until the input connector is set to an external resource by calling `python .setInputConnection` specifying the type of data (`"vectormap"`), the connector to use (`"ilwis3"`) and the connector mode (`cmINPUT`):  
 ```python
 fc.isInternal()
 ```
@@ -77,7 +77,7 @@ fc.isInternal()
 True
 ```
 ```python
-fc.setConnection("file:///D:/<dir>/countries.mpa", "vectormap", "ilwis3", ilwis.IlwisObject.cmINPUT)
+fc.setInputConnection("file:///D:/<dir>/countries.mpa", "vectormap", "ilwis3", ilwis.IlwisObject.cmINPUT)
 fc.isInternal()
 ```
 ```python
@@ -85,7 +85,7 @@ False
 ```  
 If you intend to store an IlwisObject to an external resource you can setup the output connector in a similar way to prepare the .store() call:  
 ```python
-fc.setConnection("file:///D:/<dir>/countries.shp", "ESRI Shapefile", "gdal", ilwis.IlwisObject.cmOUTPUT)
+fc.setOutputConnection("file:///D:/<dir>/countries.shp", "ESRI Shapefile", "gdal", ilwis.IlwisObject.cmOUTPUT)
 fc.store()
 ```  
 Depending on the connectors implementation the given URL can either point to a directory, a file or whatever writable resource. The lines above will cause the GDALConnector to store the typical set of ESRI Shapefile format files (countries.shp, `*.dbf`, `*.prj` and `*.shx`) into `D:/<dir>/`.
