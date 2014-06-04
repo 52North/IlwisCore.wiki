@@ -22,3 +22,18 @@ aa7 = (rc + 3) * 5 + rctif / 5
 ```
 
 In the above cases all aa variables represent a new `RasterCoverage`.
+
+### Mathematical Functions
+
+It is also possible to work with more complex operations like sin, cos, log, ln, sqrt etc. For this to work you need to call the method `do` of the `Engine` class and pass the operator as a string and the coverage you want it to use on.
+```python
+Engine.setWorkingCatalog("file:///D:/<working>/<directory>/")
+
+rc = RasterCoverage("n000302.mpr")
+
+aa1 = Engine.do("sin", rc)
+aa2 = Engine.do("acos", rc)
+aa3 = Engine.do("sqrt", rc)
+aa4 = Engine.do("log10", rc)
+aa5 = Engine.do("ln", rc)
+```
