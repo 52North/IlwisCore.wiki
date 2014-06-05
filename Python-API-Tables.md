@@ -6,9 +6,9 @@ from ilwisobjects import *
 
 Engine.setWorkingCatalog("file:///D:/<working>/<directory>/")
 
-rc = RasterCoverage("subkenya.mpr")
+fc = FeatureCoverage("rainfall.shp")
 
-table = rc.attributeTable()
+table = fc.attributeTable()
 ```
 
 ### Standalone Table
