@@ -37,3 +37,8 @@ aa3 = Engine.do("sqrt", rc)
 aa4 = Engine.do("log10", rc)
 aa5 = Engine.do("ln", rc)
 ```
+
+### Algorithms
+Other operations that can be performed on Raster, as well as on Feature Covergase are different predefined algorithms. They work in a similar way to the mathematical functions, but depending on the algorithm you have to pass more input parameters.
+```python
+```
