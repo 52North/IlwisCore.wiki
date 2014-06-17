@@ -1,7 +1,7 @@
 ### Creating Spatial Reference Systems
 In IlwisObjects you have several different ways to create Coordinate Systems. First you can just load a Coordinate System from an existing csy file, by simply setting the working catalog to the right folder and passing the name of the file as an argument to the constructor of the Coordinate System.
 ```python
-Engine.setWorkingCatalog(workingDir + featureDir)
+Engine.setWorkingCatalog("file:///D:/<working>/<directory>/")
 
 csy = CoordinateSystem("Cochabamba.csy")
 ```
