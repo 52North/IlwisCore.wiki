@@ -5,7 +5,7 @@ How to...
       * [Loading of Data](https://github.com/52North/IlwisCore/wiki/Python-API-Loading-of-Data)
       * Initializing Objects
 * make use of Operations for
-      * Features
+      * [FeatureCoverages](https://github.com/52North/IlwisCore/wiki/_new)
       * [RasterCoverages] (https://github.com/52North/IlwisCore/wiki/Python-API-Raster-Operations)
       * [Tables](https://github.com/52North/IlwisCore/wiki/Python-API-Tables)
 * handle Geometries
