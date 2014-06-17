@@ -17,3 +17,18 @@ Another way of loading a Spatial Reference System is by using a custom proj4 def
 csy = CoordinateSystem("code=proj4:+proj=utm +zone=35 +ellps=intl +towgs84=-87,-98,-121,0,0,0,0 +units=m +no_defs")
 ```
 The projection now has the name 'utm', is in the utm zone 35, using the intl ellipsoid, a 7 term datum transformation to WGS84 and has meters as unit. For more detailed information on all possible parameters you can have a look at [this wiki site of Proj.4](https://trac.osgeo.org/proj/wiki/GenParms).
+
+### Transformation
+With the help of IlwisObjects it is also possible to transform geometries from one Coordinate System to another. It is simply done by calling the `.transform()` method on a gemoetry and passing it the Coordinate System to which it should be transformed.
+```python
+pm = CoordinateSystem("code=epsg:3035")
+wgs = CoordinateSystem("code=epsg:4326")
+proj4 = CoordinateSystem("code=proj4:+proj=utm +zone=35 +ellps=intl +towgs84=-87,-98,-121,0,0,0,0 +units=m +no_defs")
+
+g = Geometry("POINT(766489.647 6840642.671)", pm)
+
+g2 = g.transform(wgs)
+# POINT (6.8854936501947668 52.2235232557146460)
+g3 = g.transform(proj4)
+# POINT (-866479.8875676055904478 5979085.6121951946988702)
+```
