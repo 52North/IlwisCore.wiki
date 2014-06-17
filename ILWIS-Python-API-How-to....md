@@ -9,8 +9,8 @@ How to...
       * [RasterCoverages] (https://github.com/52North/IlwisCore/wiki/Python-API-Raster-Operations)
       * [Tables](https://github.com/52North/IlwisCore/wiki/Python-API-Tables)
 * handle Geometries
-      * Spatial Reference Systems
-      * Georeferences
+      * [Spatial Reference Systems](https://github.com/52North/IlwisCore/wiki/Python-API-Spatial-Reference-Systems)
+      * [GeoReferences](https://github.com/52North/IlwisCore/wiki/Python-API-GeoReference)
       * Get Metadata
 * store Data
 * work with Tabular Data
