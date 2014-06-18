@@ -41,3 +41,8 @@ After we have done this for all rows in the table we can't print them. The Numer
 
 
 ### Standalone Table
+If you already have a separate table file that you want to load in IlwisObjects you can simply do so by calling the table constructor `Table()` and pass it the name of your file. Take care that the working catalog is set to the folder where your file can be found, else it won't be able to load.
+```python
+Engine.setWorkingCatalog("file:///D:/<working>/<directory>/")
+table = Table("countries.tbt")
+```
