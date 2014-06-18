@@ -14,7 +14,6 @@ How to...
       * Get Metadata
 * store Data
 * work with Tabular Data
-      * loading
-      * accessing
+      * loading and accessing
       * altering
 * include ilwisobjects with other Python packages
