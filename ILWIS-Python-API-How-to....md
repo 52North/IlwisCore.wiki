@@ -14,6 +14,6 @@ How to...
       * Get Metadata
 * store Data
 * work with Tabular Data
-      * loading and accessing
-      * altering
+      * [loading and accessing](https://github.com/52North/IlwisCore/wiki/Python-API-Load-and-Access-Tabular-Data)
+      * [altering](https://github.com/52North/IlwisCore/wiki/Python-API-Alter-Tabular-Data)
 * include ilwisobjects with other Python packages
