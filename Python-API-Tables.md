@@ -1,5 +1,5 @@
 For the basic operations like loading, accessing and altering of tables, please have a look at the according How to... pages:
-* [loading](https://github.com/52North/IlwisCore/wiki/ILWIS-Python-API-Load-Tabular-Data)
+* [loading](https://github.com/52North/IlwisCore/wiki/Python-API-Load-Tabular-Data)
 * [accessing](https://github.com/52North/IlwisCore/wiki/Python-API-Access-Tabular-Data)
 * [altering](https://github.com/52North/IlwisCore/wiki/Python-API-Alter-Tabular-Data)
 
