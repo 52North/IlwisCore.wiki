@@ -39,6 +39,19 @@ aa5 = Engine.do("ln", rc)
 ```
 
 ### Algorithms
-Other operations that can be performed on Raster, as well as on Feature Covergase are different predefined algorithms. They work in a similar way to the mathematical functions, but depending on the algorithm you have to pass more input parameters.
+Other operations that can be performed on Raster, as well as on Feature Covergase are different predefined algorithms. They work in a similar way to the mathematical functions. You also call them by using the `Engine.do()` function and as a first parameter you always have to pass the name of the operation you want to perform, depending on it you have to pass more input parameters.
+
+To get a list of all available operations and their parameters you first have to create an instance of `Engine()`. Then you can use the method `operations()` to get a list of all existing algorithms you can use. To get the according list of parameters you have to use the `operationsMetaData()` function and pass it the name of a operation.
 ```python
+eng = Engine()
+
+print(eng.operations())
+#'setvaluerange', 'binarymathtable', 'selection', 'mastergeoreference', 'binarymathfeatures', 'binarymathraster',..... 
+
+print(eng.operationMetaData("gridding")
+#gridding(coordinatesystem,top-coordinate,x-cell-size, y-cell-size, horizontal-cells, vertical-cells)
+
+csy = CoordinateSystem("code=proj4:+proj=utm +zone=35 +ellps=intl +towgs84=-87,-98,-121,0,0,0,0 +units=m +no_defs")
+polygongrid = Engine.do("gridding", csy, Coordinate(225358.6605, 3849480.5700), 1000.0, 1000.0, 12, 12)
+# polygongrid is a new FeatureCoverage
 ```
