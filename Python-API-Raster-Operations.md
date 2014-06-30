@@ -41,7 +41,7 @@ aa5 = Engine.do("ln", rc)
 ### Algorithms
 Other operations that can be performed on Raster, as well as on Feature Covergase are different predefined algorithms. They work in a similar way to the mathematical functions. You also call them by using the `Engine.do()` function and as a first parameter you always have to pass the name of the operation you want to perform, depending on it you have to pass more input parameters.
 
-To get a list of all available operations and their parameters you first have to create an instance of `Engine()`. Then you can use the method `operations()` to get a list of all existing algorithms you can use. To get the according list of parameters you have to use the `operationsMetaData()` function and pass it the name of a operation.
+To get a list of all available operations and their parameters you first have to create an instance of `Engine()`. Then you can use the method `operations()` to get a tuple, containing all existing algorithms you can use. To get the according list of parameters you have to use the `operationsMetaData()` function and pass it the name of a operation.
 ```python
 eng = Engine()
 
