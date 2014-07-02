@@ -312,8 +312,10 @@ georef.size().xsize
 georef.size().ysize
 932
 # create a new georeference
+# the following georeference is for a 1800x1380 grid, and the provided lat/lon bounds are assigned to the corners of this grid
 georef = ilwis.GeoReference("code=georef:type=corners,csy=epsg:4326,envelope=32.991677775048 14.900003906339 47.991678557359 3.400003306568,gridsize=1800 1380,cornerofcorners=yes,name=ethnew")
-# assign this new georeference to the raster (note that the gridsize of the georeference must match the gridsize of the raster, otherwise a new empty raster is created with the new gridsize)
+# assign this new georeference to the raster
+# note that the gridsize of the georeference must match the gridsize of the raster, otherwise a new empty raster is created with the new gridsize
 raster.setGeoReference(georef)
 raster.geoReference().name()
 'ethnew'
@@ -338,9 +340,26 @@ The resulting numpy array is only a linear copy of the 2D (or even 3D) raster. T
 ```python
 np_linear_array.reshape( ( <ilwis_raster>.size().ysize, <ilwis_raster>.size().xsize ) )
 ```
-### Operation
+### Operations
 
 #### Raster operations
+All raster operations are accessible through the `Engine.do` construct.
+#### Resampling (example)
+The `resample` operation will transform the geometry of a raster to another geometry. 
+```python
+# open a RasterCoverage
+raster = ilwis.RasterCoverage("SI_2003.bsq")
+# the given RasterCoverage is not georeferenced; create a suitable georeference and assign it
+georef = ilwis.GeoReference("code=georef:type=corners,csy=epsg:28992,envelope=12621.630034 620583.045776 278621.630034 305583.045776,gridsize=266 315,cornerofcorners=yes,name=SI")
+raster.setGeoReference(georef)
+# create a new georeference; this will be the target of the `resample` operation
+georef2 = ilwis.GeoReference("code=georef:type=corners,csy=epsg:28992,envelope=8548.506 621865.797 281548.506 302865.7972,gridsize=273 319,cornerofcorners=yes,name=PR_2003_allyear")
+raster2 = ilwis.Engine.do("resample", raster, georef2, "nearestneighbour")
+# allowed values for the 3rd parameter are `nearestneighbour`, `bilinear` and `bicubic`
+# store raster2 to disk
+raster2.setOutputConnection("file:///D:/ilwis4/claudio", "GTiff", "gdal")
+raster2.store()
+```
 
 #### Gridding (example)
 
