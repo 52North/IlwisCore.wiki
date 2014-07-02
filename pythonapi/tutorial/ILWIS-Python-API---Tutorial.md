@@ -358,13 +358,13 @@ np_linear_array.reshape( ( <ilwis_raster>.size().ysize, <ilwis_raster>.size().xs
 #### Raster operations
 The basic mathematic operations (+, -, *, /) can be executed in the Python way:
 ```python
-raster = ilwis.RasterCoverage("SI_2003.bsq")
+raster = ilwis.RasterCoverage("PR_2003_allyear.bsq")
 raster2 = raster / 2
 # this will divide all pixel values of all bands of "raster" by 2, and assign the result to "raster2"
 ```
 More complicated mathematic operations (`sin`, `cos`, `log` ...), and all other raster operations (`resample` ...) are accessible through the `Engine.do` construct.
 ```python
-raster = ilwis.RasterCoverage("SI_2003.bsq")
+raster = ilwis.RasterCoverage("PR_2003_allyear.bsq")
 raster2 = ilwis.Engine.do("sin", raster)
 # this will compute the sinus of all pixel values of all bands of "raster", and assign the result to "raster2"
 ```
@@ -377,7 +377,7 @@ raster = ilwis.RasterCoverage("SI_2003.bsq")
 georef = ilwis.GeoReference("code=georef:type=corners,csy=epsg:28992,envelope=12621.630034 620583.045776 278621.630034 305583.045776,gridsize=266 315,cornerofcorners=yes,name=SI")
 raster.setGeoReference(georef)
 # create a new georeference; this will be the target of the `resample` operation
-georef2 = ilwis.GeoReference("code=georef:type=corners,csy=epsg:28992,envelope=8548.506 621865.797 281548.506 302865.7972,gridsize=273 319,cornerofcorners=yes,name=PR_2003_allyear")
+georef2 = ilwis.GeoReference("code=georef:type=corners,csy=epsg:28992,envelope=8548.506 621865.797 281548.506 302865.7972,gridsize=273 319,cornerofcorners=yes,name=SI_2003_warped")
 raster2 = ilwis.Engine.do("resample", raster, georef2, "nearestneighbour")
 # allowed values for the 3rd parameter are "nearestneighbour", "bilinear" and "bicubic"
 # store raster2 to disk
