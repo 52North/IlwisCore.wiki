@@ -382,7 +382,7 @@ georef = ilwis.GeoReference("code=georef:type=corners,csy=epsg:28992,envelope=12
 raster.setGeoReference(georef)
 # open a PointCoverage (a pointmap); note that this must be a pointmap, thus not a polygon or segment map
 pointmap = ilwis.FeatureCoverage("cities.mpp")
-# compute the cross
+# perform the pointrastercrossing operation
 pointmap_crossed = ilwis.Engine.do("pointrastercrossing", pointmap, raster)
 # inspect the nr of columns of the original and the result
 pointmap.attributeTable().columnCount()
