@@ -298,7 +298,7 @@ raster.setOutputConnection("aaraster", "GTiff", "gdal")
 raster.store()
 ```
 #### Opening netCDF / HDF5 bands in the RasterCoverage
-For the "container" formats netCDF and HDF5, you must specify the layer name when opening the RasterCoverage
+For the "container" formats netCDF and HDF5, you must specify the layer name after the filename, separated with a slasl ('/') when opening the RasterCoverage
 ```python
 raster = ilwis.RasterCoverage("INTER_OPER_R___TAVGD___L3__20100101T000000_20100102T000000_0003.nc/lat")
 raster.size().xsize
