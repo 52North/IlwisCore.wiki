@@ -297,6 +297,21 @@ raster.pix2value(ilwis.Pixel(600,700))
 raster.setOutputConnection("aaraster", "GTiff", "gdal")
 raster.store()
 ```
+#### Opening netCDF / HDF5 bands in the RasterCoverage
+For the "container" formats netCDF and HDF5, you must specify the layer name when opening the RasterCoverage
+```python
+raster = ilwis.RasterCoverage("INTER_OPER_R___TAVGD___L3__20100101T000000_20100102T000000_0003.nc/lat")
+raster.size().xsize
+273
+raster.size().ysize]
+SyntaxError: invalid syntax
+raster.size().ysize
+319
+raster.size().zsize
+1
+raster.pix2value(ilwis.Pixel(0,0))
+50.70261001586914
+```
 
 #### Georeference
 A georeference defines the relation between rows and columns in a raster map and XY-coordinates. The location of pixels in a raster map is thus defined by a georeference. It is advised that raster maps of the same area use the same georeference. A georeference uses a coordinate system which may contain projection information. Polygon, segment and point maps merely use a coordinate system.
