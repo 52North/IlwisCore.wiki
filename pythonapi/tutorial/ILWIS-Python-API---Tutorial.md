@@ -281,6 +281,20 @@ This object is a placeholder for the type and the geometry data (points, vertice
 To actually transform the geometry to a different coordinate system (assuming that the current coordinate system is correct), use the function `transform()`. This will compute new point or vertex locations. The function `envelope()` returns the bounding-box of the Geometry, and the functions `getArea()` and `getLength()` return the area of polygons or the length of lines/polygons. Use `distance()` to compute the distance from another Geometry object. There are several functions to test the relationship between the current Geometry object and another one (e.g. `within()`, `contains()`, `touches()` etc.), and also several functions that will compute a new Geometry object based on only the current geometry (`buffer()`, `convexHull()`) or based on the current Geometry and another one (`intersection()`, `Union()`, `difference()`, `symDifference()`).
 
 ### [RasterCoverage](https://github.com/52North/IlwisCore/wiki/RasterCoverage)
+
+```python
+# open a raster coverage object:
+raster = ilwis.RasterCoverage("aaraster1.mpr")
+# probe its size
+raster.size().xsize
+1800
+raster.size().ysize
+1380
+# get the value of a specific pixel
+raster.pix2value(ilwis.Pixel(600,700))
+12.201
+```
+
 #### Georeference
 A georeference defines the relation between rows and columns in a raster map and XY-coordinates. The location of pixels in a raster map is thus defined by a georeference. It is advised that raster maps of the same area use the same georeference. A georeference uses a coordinate system which may contain projection information. Polygon, segment and point maps merely use a coordinate system.
 
