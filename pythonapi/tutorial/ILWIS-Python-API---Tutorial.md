@@ -23,7 +23,7 @@ The ILWIS3 data format includes multiple files containing either meta or binary 
 #### A first ILWIS-Objects-Hello-World-Python-script (`helloworld.py`):
 ```python
 import ilwisobjects as ilwis
-ilwis.Engine.setWorkingCatalog("file:///D:/<working>/<directory>/")
+ilwis.Engine.setWorkingCatalog("file:///D:/<working>/<directory>")
 world = ilwis.FeatureCoverage("countries.mpa")
 population_ranking = {}
 for country in world:
