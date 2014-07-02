@@ -85,7 +85,7 @@ False
 ```  
 If you intend to store an IlwisObject to an external resource you can setup the output connector in a similar way to prepare the .store() call:  
 ```python
-fc.setOutputConnection("file:///D:/<dir>/countries.shp", "ESRI Shapefile", "gdal", ilwis.IlwisObject.cmOUTPUT)
+fc.setOutputConnection("file:///D:/<dir>/countries.shp", "ESRI Shapefile", "gdal")
 fc.store()
 ```  
 Depending on the connectors implementation the given URL can either point to a directory, a file or whatever writable resource. The lines above will cause the GDALConnector to store the typical set of ESRI Shapefile format files (countries.shp, `*.dbf`, `*.prj` and `*.shx`) into `D:/<dir>/`.
