@@ -343,9 +343,19 @@ np_linear_array.reshape( ( <ilwis_raster>.size().ysize, <ilwis_raster>.size().xs
 ### Operations
 
 #### Raster operations
-All raster operations are accessible through the `Engine.do` construct.
+The basic mathematic operations (+, -, *, /) can be executed in the Python way:
+```python
+raster = ilwis.RasterCoverage("SI_2003.bsq")
+raster2 = raster / 2
+# this will divide all pixel values of all bands of "raster" by 2, and assign the result to "raster2"
+```
+More complicated mathematic operations (`sin`, `cos`, `log` ...), and all other raster operations (`resample` ...) are accessible through the `Engine.do` construct.
+```python
+raster = ilwis.RasterCoverage("SI_2003.bsq")
+raster2 = ilwis.Engine.do("sin", raster)
+```
 #### Resampling (example)
-The `resample` operation will transform the geometry of a raster to another geometry. 
+The `resample` operation will transform the geometry of a raster to another geometry (in other software this operation might be called "transform" or "warp")
 ```python
 # open a RasterCoverage
 raster = ilwis.RasterCoverage("SI_2003.bsq")
@@ -357,7 +367,7 @@ georef2 = ilwis.GeoReference("code=georef:type=corners,csy=epsg:28992,envelope=8
 raster2 = ilwis.Engine.do("resample", raster, georef2, "nearestneighbour")
 # allowed values for the 3rd parameter are "nearestneighbour", "bilinear" and "bicubic"
 # store raster2 to disk
-raster2.setOutputConnection("file:///D:/ilwis4/claudio", "GTiff", "gdal")
+raster2.setOutputConnection("SI_2003_warped", "GTiff", "gdal")
 raster2.store()
 ```
 
