@@ -304,9 +304,16 @@ A georeference defines the relation between rows and columns in a raster map and
 # check the georeference of the raster
 raster.geoReference().name()
 'ethtemp.grf'
+# load a georeference from disk
+georef = ilwis.GeoReference("Cochabamba.grf")
+# inspect the size of this georeference
+georef.size().xsize
+637
+georef.size().ysize
+932
 # create a new georeference
-georef = ilwis.GeoReference("code=georef:type=corners,csy=epsg:4326,envelope=32.991677775048 14.900003906339 47.991678557359 3.400003306568,gridsize=1800 1380,name=ethnew")
-# assign this new georeference to the raster
+georef = ilwis.GeoReference("code=georef:type=corners,csy=epsg:4326,envelope=32.991677775048 14.900003906339 47.991678557359 3.400003306568,gridsize=1800 1380,cornerofcorners=yes,name=ethnew")
+# assign this new georeference to the raster (note that the gridsize of the georeference must match the gridsize of the raster, otherwise a new empty raster is created with the new gridsize)
 raster.setGeoReference(georef)
 raster.geoReference().name()
 'ethnew'
