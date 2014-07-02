@@ -372,16 +372,16 @@ raster2 = ilwis.Engine.do("sin", raster)
 The `resample` operation will transform the geometry of a raster to another geometry (in other software this operation might be called "transform" or "warp")
 ```python
 # open a RasterCoverage
-raster = ilwis.RasterCoverage("SI_2003.bsq")
+raster = ilwis.RasterCoverage("PR_2003_allyear.bsq")
 # the given RasterCoverage is not georeferenced; create a suitable georeference and assign it
 georef = ilwis.GeoReference("code=georef:type=corners,csy=epsg:28992,envelope=12621.630034 620583.045776 278621.630034 305583.045776,gridsize=266 315,cornerofcorners=yes,name=SI")
 raster.setGeoReference(georef)
 # create a new georeference; this will be the target of the `resample` operation
-georef2 = ilwis.GeoReference("code=georef:type=corners,csy=epsg:28992,envelope=8548.506 621865.797 281548.506 302865.7972,gridsize=273 319,cornerofcorners=yes,name=SI_2003_warped")
+georef2 = ilwis.GeoReference("code=georef:type=corners,csy=epsg:28992,envelope=8548.506 621865.797 281548.506 302865.7972,gridsize=273 319,cornerofcorners=yes,name=PR_2003_warped")
 raster2 = ilwis.Engine.do("resample", raster, georef2, "nearestneighbour")
 # allowed values for the 3rd parameter are "nearestneighbour", "bilinear" and "bicubic"
 # store raster2 to disk
-raster2.setOutputConnection("SI_2003_warped", "GTiff", "gdal")
+raster2.setOutputConnection("PR_2003_warped", "GTiff", "gdal")
 raster2.store()
 ```
 
@@ -389,7 +389,7 @@ raster2.store()
 The `pointrastercrossing` operation will go through all points of a PointCoverage, and for each of them, fetch the pixel value at the point's location, for all raster bands. The output is a new PointCoverage. The attribute table of the PointCoverage is the same as the original, but columns are added, one for each band of the raster.
 ```python
 # open a RasterCoverage
-raster = ilwis.RasterCoverage("SI_2003.bsq")
+raster = ilwis.RasterCoverage("PR_2003_allyear.bsq")
 # the given RasterCoverage is not georeferenced; create a suitable georeference and assign it
 georef = ilwis.GeoReference("code=georef:type=corners,csy=epsg:28992,envelope=12621.630034 620583.045776 278621.630034 305583.045776,gridsize=266 315,cornerofcorners=yes,name=SI")
 raster.setGeoReference(georef)
