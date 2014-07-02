@@ -374,7 +374,7 @@ The `resample` operation will transform the geometry of a raster to another geom
 # open a RasterCoverage
 raster = ilwis.RasterCoverage("PR_2003_allyear.bsq")
 # the given RasterCoverage is not georeferenced; create a suitable georeference and assign it
-georef = ilwis.GeoReference("code=georef:type=corners,csy=epsg:28992,envelope=12621.630034 620583.045776 278621.630034 305583.045776,gridsize=266 315,cornerofcorners=yes,name=SI")
+georef = ilwis.GeoReference("code=georef:type=corners,csy=epsg:28992,envelope=12621.630034 620583.045776 278621.630034 305583.045776,gridsize=266 315,cornerofcorners=yes,name=PR")
 raster.setGeoReference(georef)
 # create a new georeference; this will be the target of the `resample` operation
 georef2 = ilwis.GeoReference("code=georef:type=corners,csy=epsg:28992,envelope=8548.506 621865.797 281548.506 302865.7972,gridsize=273 319,cornerofcorners=yes,name=PR_2003_warped")
@@ -391,7 +391,7 @@ The `pointrastercrossing` operation will go through all points of a PointCoverag
 # open a RasterCoverage
 raster = ilwis.RasterCoverage("PR_2003_allyear.bsq")
 # the given RasterCoverage is not georeferenced; create a suitable georeference and assign it
-georef = ilwis.GeoReference("code=georef:type=corners,csy=epsg:28992,envelope=12621.630034 620583.045776 278621.630034 305583.045776,gridsize=266 315,cornerofcorners=yes,name=SI")
+georef = ilwis.GeoReference("code=georef:type=corners,csy=epsg:28992,envelope=12621.630034 620583.045776 278621.630034 305583.045776,gridsize=266 315,cornerofcorners=yes,name=PR")
 raster.setGeoReference(georef)
 # open a PointCoverage (a pointmap); note that this must be a pointmap, thus not a polygon or segment map
 pointmap = ilwis.FeatureCoverage("cities.mpp")
