@@ -372,6 +372,27 @@ raster2.setOutputConnection("SI_2003_warped", "GTiff", "gdal")
 raster2.store()
 ```
 
+#### Cross all bands of a RasterCoverage with a PointCoverage (example)
+The `pointrastercrossing` operation will go through all points of a PointCoverage, and for each of them, fetch the pixel value at the point's location, for all raster bands. The output is a new PointCoverage. The attribute table of the PointCoverage is the same as the original, but columns are added, one for each band of the raster.
+```python
+# open a RasterCoverage
+raster = ilwis.RasterCoverage("SI_2003.bsq")
+# the given RasterCoverage is not georeferenced; create a suitable georeference and assign it
+georef = ilwis.GeoReference("code=georef:type=corners,csy=epsg:28992,envelope=12621.630034 620583.045776 278621.630034 305583.045776,gridsize=266 315,cornerofcorners=yes,name=SI")
+raster.setGeoReference(georef)
+# open a PointCoverage (a pointmap); note that this must be a pointmap, thus not a polygon or segment map
+pointmap = ilwis.FeatureCoverage("cities.mpp")
+# compute the cross
+pointmap_crossed = ilwis.Engine.do("pointrastercrossing", pointmap, raster)
+# inspect the nr of columns of the original and the result
+pointmap.attributeTable().columnCount()
+30
+pointmap_crossed.attributeTable().columnCount()
+395
+# the raster had 365 bands; those correspond to the added columns in pointmap_crossed.attributeTable()
+raster.size().zsize
+365
+```
 #### Gridding (example)
 
 ### Domains
