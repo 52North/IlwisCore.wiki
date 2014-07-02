@@ -293,10 +293,27 @@ raster.size().ysize
 # get the value of a specific pixel
 raster.pix2value(ilwis.Pixel(600,700))
 12.201
+# store it in GeoTIFF format
+raster.setOutputConnection("aaraster", "GTiff", "gdal")
+raster.store()
 ```
 
 #### Georeference
 A georeference defines the relation between rows and columns in a raster map and XY-coordinates. The location of pixels in a raster map is thus defined by a georeference. It is advised that raster maps of the same area use the same georeference. A georeference uses a coordinate system which may contain projection information. Polygon, segment and point maps merely use a coordinate system.
+```python
+# check the georeference of the raster
+raster.geoReference().name()
+'ethtemp.grf'
+# create a new georeference
+georef = ilwis.GeoReference("code=georef:type=corners,csy=epsg:4326,envelope=32.991677775048 14.900003906339 47.991678557359 3.400003306568,gridsize=1800 1380,name=ethnew")
+# assign this new georeference to the raster
+raster.setGeoReference(georef)
+raster.geoReference().name()
+'ethnew'
+# note that this has only altered the georeference of the in-memory RasterCoverage object, not its source file on disk.
+# store the raster in GeoTIFF format, with the new projection
+raster.setOutputConnection("aaraster", "GTiff", "gdal")
+raster.store()
 
 #### PixelIterator
 
