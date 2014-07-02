@@ -69,7 +69,7 @@ fc.name("newName")
 fc.name()
 'newName'
 ```
-This new FeatureCoverage will stay an internal object until the input connector is set to an external resource by calling `python .setInputConnection` specifying the type of data (`"vectormap"`), the connector to use (`"ilwis3"`) and the connector mode (`cmINPUT`):  
+This new FeatureCoverage will stay an internal object until the input connector is set to an external resource by calling `python .setInputConnection` specifying the type of data (`"vectormap"`) and the connector to use (`"ilwis3"`):  
 ```python
 fc.isInternal()
 ```
@@ -77,7 +77,7 @@ fc.isInternal()
 True
 ```
 ```python
-fc.setInputConnection("file:///D:/<dir>/countries.mpa", "vectormap", "ilwis3", ilwis.IlwisObject.cmINPUT)
+fc.setInputConnection("file:///D:/<dir>/countries.mpa", "vectormap", "ilwis3")
 fc.isInternal()
 ```
 ```python
