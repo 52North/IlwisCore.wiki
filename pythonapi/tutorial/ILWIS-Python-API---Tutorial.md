@@ -321,6 +321,7 @@ raster.geoReference().name()
 # store the raster in GeoTIFF format, with the new projection
 raster.setOutputConnection("aaraster", "GTiff", "gdal")
 raster.store()
+```
 
 #### PixelIterator
 
