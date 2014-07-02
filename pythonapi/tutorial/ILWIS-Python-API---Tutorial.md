@@ -355,7 +355,7 @@ raster.setGeoReference(georef)
 # create a new georeference; this will be the target of the `resample` operation
 georef2 = ilwis.GeoReference("code=georef:type=corners,csy=epsg:28992,envelope=8548.506 621865.797 281548.506 302865.7972,gridsize=273 319,cornerofcorners=yes,name=PR_2003_allyear")
 raster2 = ilwis.Engine.do("resample", raster, georef2, "nearestneighbour")
-# allowed values for the 3rd parameter are `nearestneighbour`, `bilinear` and `bicubic`
+# allowed values for the 3rd parameter are "nearestneighbour", "bilinear" and "bicubic"
 # store raster2 to disk
 raster2.setOutputConnection("file:///D:/ilwis4/claudio", "GTiff", "gdal")
 raster2.store()
