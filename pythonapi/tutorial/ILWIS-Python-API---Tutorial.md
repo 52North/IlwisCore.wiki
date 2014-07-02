@@ -303,8 +303,6 @@ For the "container" formats netCDF and HDF5, you must specify the layer name aft
 raster = ilwis.RasterCoverage("INTER_OPER_R___TAVGD___L3__20100101T000000_20100102T000000_0003.nc/lat")
 raster.size().xsize
 273
-raster.size().ysize]
-SyntaxError: invalid syntax
 raster.size().ysize
 319
 raster.size().zsize
