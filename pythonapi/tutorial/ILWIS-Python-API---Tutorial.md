@@ -353,6 +353,7 @@ More complicated mathematic operations (`sin`, `cos`, `log` ...), and all other 
 ```python
 raster = ilwis.RasterCoverage("SI_2003.bsq")
 raster2 = ilwis.Engine.do("sin", raster)
+# this will compute the sinus of all pixel values of all bands of "raster", and assign the result to "raster2"
 ```
 #### Resampling (example)
 The `resample` operation will transform the geometry of a raster to another geometry (in other software this operation might be called "transform" or "warp")
