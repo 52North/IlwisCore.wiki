@@ -282,6 +282,7 @@ To actually transform the geometry to a different coordinate system (assuming th
 
 ### [RasterCoverage](https://github.com/52North/IlwisCore/wiki/RasterCoverage)
 #### Georeference
+A georeference defines the relation between rows and columns in a raster map and XY-coordinates. The location of pixels in a raster map is thus defined by a georeference. It is advised that raster maps of the same area use the same georeference. A georeference uses a coordinate system which may contain projection information. Polygon, segment and point maps merely use a coordinate system.
 
 #### PixelIterator
 
