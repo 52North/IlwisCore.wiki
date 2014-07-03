@@ -1,5 +1,5 @@
 ### Loading
-There are in general three ways to load your tabular data in IlwisObjects. First by extracting a table from an existing `Feature Coverage` with the function `attributeTable()`, second by initializing a new `Table` object by passing the name of an existing table to it's constructor and third by passing the Table constructor the name of an existing `Feature Coverage`. You can find more information about it in [this How to... chapter](https://github.com/52North/IlwisCore/wiki/Python-API-Tables).
+There are in general three ways to load your tabular data in IlwisObjects. First by extracting a table from an existing `Feature Coverage` with the function `attributeTable()`, second by initializing a new `Table` object by passing the name of an existing table to it's constructor and third by passing the Table constructor the name of an existing `Feature Coverage`. You can find more information about it in [this How to... chapter](https://github.com/52North/IlwisCore/wiki/Python-API-Load-Tabular-Data).
 ```python
 Engine.setWorkingCatalog("file:///D:/<working>/<directory>/")
 
