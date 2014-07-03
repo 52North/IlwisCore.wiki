@@ -1,13 +1,3 @@
-### Loading
-There are in general three ways to load your tabular data in IlwisObjects. First by extracting a table from an existing `Feature Coverage` with the function `attributeTable()`, second by initializing a new `Table` object by passing the name of an existing table to it's constructor and third by passing the Table constructor the name of an existing `Feature Coverage`. You can find more information about it in [this How to... chapter](https://github.com/52North/IlwisCore/wiki/Python-API-Load-Tabular-Data).
-```python
-Engine.setWorkingCatalog("file:///D:/<working>/<directory>/")
-
-fc = FeatureCoverage("rainfall.shp")
-table = fc.attributeTable()
-table2 = Table("countries.tbt")
-table3 = Table("rainfall.shp")
-```
 ### Accessing
 #### Rows and Columns
 As usual in tables you can access either the data of a column or of a row. To access the data in a certain column you can simply use `column()` and then either pass it the name of the column (e.g. `"OCTOBER"`) or the column index (e.g. `10`). The method will then return a tuple with all the values of this column.
