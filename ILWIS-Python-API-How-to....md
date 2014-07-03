@@ -18,3 +18,4 @@ How to...
       * [accessing](https://github.com/52North/IlwisCore/wiki/Python-API-Access-Tabular-Data)
       * [altering](https://github.com/52North/IlwisCore/wiki/Python-API-Alter-Tabular-Data)
 * include ilwisobjects with other Python packages
+* [get Statistics](https://github.com/52North/IlwisCore/wiki/Python-API-Statistics)
