@@ -9,7 +9,7 @@ Engine.setWorkingCatalog("file:///D:/<working>/<directory>/")
 
 rc1 = RasterCoverage("subkenya.mpr")
 ```
-As you can see in the example you need to attach a "file://" to your systems directory path, for the method to correctly detect the folder. A detailed description of the expression and how ILWIS parses the given folder for data can be found in the [Pyhton API Tutorial](https://github.com/52North/IlwisCore/wiki/ILWIS-Python-API---Tutorial#hello-world).
+As you can see in the example you need to attach a "file://" to your systems directory path, for the method to correctly detect the folder. A detailed description of the expression and how ILWIS parses the given folder for data can be found in the [Python API Tutorial](https://github.com/52North/IlwisCore/wiki/ILWIS-Python-API---Tutorial#hello-world).
 
 The example above shows that, once you have set the directory, you can just create a new object like a RasterCoverage by calling it's constructor with the name of the file you want it to load. 
 This way you have easily created a new object you can use for further processing.
