@@ -40,7 +40,6 @@ pixIt = rcTemp.begin()
 #...
 # do some calculations, assign values to pixIt, like for the first band
 #...
-
 # add the new band with addBand(index, PixelIterator)
 #(the already existing first band counts as 0, so this one will have the index 1)
 rcNew.addBand(1, rcTemp.begin())
