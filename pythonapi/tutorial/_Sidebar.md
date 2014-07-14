@@ -3,7 +3,7 @@
 1. [Hello World](#hello-world)  
 1. [IlwisObject](#ilwisobject)  
 1. [Coverage](#coverage)  
-1. [AttributTable](#attributtable)  
+1. [AttributeTable](#attributetable)  
 1. [CoordinateSystem](#coordinatesystem)  
 1. [FeatureCoverage](#featurecoverage)  
 	1. [FeatureIterator](#featureiterator)  
