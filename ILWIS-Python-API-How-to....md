@@ -19,4 +19,6 @@ How to...
       * [altering](https://github.com/52North/IlwisCore/wiki/Python-API-Alter-Tabular-Data)
 * include ilwisobjects with other Python packages
 * [get Statistics](https://github.com/52North/IlwisCore/wiki/Python-API-Statistics)
-* [create a completely new RasterCoverage](https://github.com/52North/IlwisCore/wiki/Python-API-Create-New-RasterCoverage)
+* create 
+      * [a completely new RasterCoverage](https://github.com/52North/IlwisCore/wiki/Python-API-Create-New-RasterCoverage)
+      * [a new DataDefinition]()
