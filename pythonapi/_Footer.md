@@ -1,1 +1,1 @@
-Python API by Heinrich Kießling
+Python API by Heinrich Kießling, Johannes Kolbe
