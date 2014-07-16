@@ -1,4 +1,4 @@
-* Create a connector
+* [Create a connector](https://github.com/52North/IlwisConnectors/wiki/Create-a-Connector) for the ILWIS framework
 * Create an "[application](https://github.com/52North/IlwisCore/wiki/Create-an-application)"
 * Create a test-case
 * [Connect](https://github.com/52North/IlwisCore/wiki/Connecting-to-Others) to different formats ( read/write)
