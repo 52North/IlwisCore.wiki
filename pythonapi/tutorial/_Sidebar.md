@@ -16,4 +16,7 @@
 	1. [Raster operations](#raster-operations)  
 	1. [Gridding (example)](#gridding-example)
 1. [Domains](#domains)  
-	1. [Numeric Domains](#numeric-domains)  
+	1. [Numeric Domains](#numeric-domains)
+	1. [Item Domains](#item-domains)
+           1. [Numeric Item Domains](#numeric-item-domains)
+           1. [Named Identifier Domains](#named-identifier-domains)
