@@ -416,7 +416,7 @@ Every domain, except for the ColorDomain, can have a parent and accordingly a ch
 Every domain has a method `contains()` which lets you check if certain data is contained within the domain's range. It returns a string depending of the containment state. These are: `cNONE`, if the data isn't contained, `cSELF`, it is contained within the domain or `cPARENT`, if the data is contained within the domain's parent. 
 
 #### Numeric Domains
-For the Numeric Domains you need to specify a Numeric Range, which consists of a start value, an end value and a resolution. The resolution defines the step size in the range.
+For the Numeric Domains you need to specify a Numeric Range, which consists of a start value, an end value and a resolution. The resolution defines the step size in the range. If you don't define a resolution it will automatically be set to 0, which results in the highest possible resolution (as precise as a double can get).
 
 ```python
 #Create range from 5 to 60 with steps of 5. (5,10,15,20,25,...,60)
@@ -425,6 +425,37 @@ nr = NumericRange(5, 60, 5)
 numdom = NumericDomain()
 #Set range of new domain
 numdom.setRange(nr)
+```
+
+#### Item Domains
+`Item Domains` in general are, as the name suggests Domains, whose Ranges are made up of several items. These items can have different forms. In our case these are `Interval Items`, `Thematic Items` and `Named Items`.<br>
+All `Item Domains` have the same constructor: `ItemDomain()` As input it takes a range and from this range it will recognize the subtype of ItemDomain it will become.
+You also have the possibility to give the Domain a theme, e.g. "Lake Vegetation". Which becomes importatn if you want to assign a parent, because parent and child need to have the same theme.
+Item Domains also give you the possibility to add and remove items. This is simply done by `.removeItem()` and `.addItem()`. For the remove function you have to provide the name of the item you want to remove. For the add function you have to provide a new valid item, depending on the `Range` the `Domain` got. 
+
+##### Numeric Item Domains
+`Numeric Item Domains` are pretty similar to Numeric Domains. They also have a maximum, minimum and resolution. But additionally you can give them a name. A good use for these Domains would e.g. be to assign vegetation zones to certain heights:
+```python
+# create a new NumericItemRange and fill it with items
+interrange = NumericItemRange()
+interrange.add(("Tierra Caliente", 0.0, 2500.0, 1.0))
+interrange.add(("Tierra Templada", 2500.0, 6000.0, 1.0))
+interrange.add(("Tierra Fria", 6000.0, 12000.0, 1.0))
+
+#assign the range to a new ItemDomain
+interdom = ItemDomain(interrange)
+
+# set a theme
+interdom.setTheme("Mountain Vegetation Zones")
+
+# add an item
+interdom.add(("Tierra Helada", 12000.0, 15000.0, 1.0))
+
+# remove an item
+interdom.remove("Tierra Fria")
+
+# get count (will be 4 in this case 
+interdom.count()
 ```
 
 ### Footnotes
