@@ -4,8 +4,8 @@ Click on the name to get redirected to the according documentation (so far avail
 
 |Domain | Range |
 |-------|-------|
-|NumericDomain|NumericRange|
-|ItemDomain|ThematicRange <br>NumericItemRange <br>NamedItemRange|
+|[NumericDomain](https://github.com/52North/IlwisCore/wiki/ILWIS-Python-API---Tutorial#numeric-domains)|NumericRange|
+|[ItemDomain](https://github.com/52North/IlwisCore/wiki/ILWIS-Python-API---Tutorial#item-domains)|NumericItemRange<br>ThematicRange<br>NamedItemRange|
 |TimeDomain|TimeInterval|
 |ColorDomain|ContinousColorRange|
 |TextDomain|String|
