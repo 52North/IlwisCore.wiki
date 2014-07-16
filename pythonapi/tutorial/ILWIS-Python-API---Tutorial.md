@@ -458,7 +458,7 @@ interdom.remove("Tierra Fria")
 interdom.count()
 ```
 
-#### Named Identifier Domains
+##### Named Identifier Domains
 Named Identifier Domains simply contain Strings as items. The according Range is called `NamedItemRange`.
 ```python
 # create and fill NamedItemRange with strings
@@ -479,6 +479,4 @@ interdom.add("Cairns")
 interdom.remove("Darwin")
 ```
 
-### Footnotes
-<a name="a_ref">a</a>: implementation of Domain class for Python API is in planning  
-<a name="b_ref">b</a>: then you can create custom data types
+### Footnotes 
