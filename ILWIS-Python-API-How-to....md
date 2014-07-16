@@ -21,4 +21,4 @@ How to...
 * [get Statistics](https://github.com/52North/IlwisCore/wiki/Python-API-Statistics)
 * create 
       * [a completely new RasterCoverage](https://github.com/52North/IlwisCore/wiki/Python-API-Create-New-RasterCoverage)
-      * [a new DataDefinition]()
+      * [a new DataDefinition](https://github.com/52North/IlwisCore/wiki/Python-API-New-DataDefinition)
