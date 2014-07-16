@@ -454,8 +454,29 @@ interdom.add(("Tierra Helada", 12000.0, 15000.0, 1.0))
 # remove an item
 interdom.remove("Tierra Fria")
 
-# get count (will be 4 in this case 
+# get count (will be 3 in this case) 
 interdom.count()
+```
+
+#### Named Identifier Domains
+Named Identifier Domains simply contain Strings as items. The according Range is called `NamedItemRange`.
+```python
+# create and fill NamedItemRange with strings
+nr = NamedItemRange()
+nr.add("Perth")
+nr.add("Darwin")
+
+# assign Range to new Domain
+namedIdDom = ItemDomain(nr)
+
+# set a theme
+interdom.setTheme("Australian Cities")
+
+# add an item
+interdom.add("Cairns")
+
+# remove an item
+interdom.remove("Darwin")
 ```
 
 ### Footnotes
