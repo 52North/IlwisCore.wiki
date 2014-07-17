@@ -479,4 +479,9 @@ interdom.add("Cairns")
 interdom.remove("Darwin")
 ```
 
+##### Empty Rasters
+
+Empty raster a useful when generating continuous geographic data from vector data, e. g. euclidean distance around a geographical point.
+The code below defines a function that allow to create an empty raster of any size, and using 
+
 ### Footnotes 
