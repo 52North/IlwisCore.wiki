@@ -410,8 +410,8 @@ raster.size().zsize
 
 #### Empty Rasters
 
-Empty raster a useful when generating continuous geographic data from vector data, e. g. euclidean distance around a geographical point.
-The code below defines a function that allow to create an empty raster with 1 band, using as arguments: the anchor point of the raster,  the pixel size and the spatial reference system:
+Empty raster are useful when generating continuous geographic data from vector data, e. g. euclidean distance around a geographical point.
+The code below defines a function that allow to create an empty raster with 1 band. It uses as arguments the corners of the raster,  the pixel size and the spatial reference system:
 
 ```python
 # importing relevant modules
@@ -424,7 +424,7 @@ def createEmptyRaster(ULc, LRc, pixel_size, srs):
     :param LRc: a 2D tuple containing coordinates of Lower Right corner
     :param pixel_size: size of the pixel in units of spatial reference system
     :param srs: EPSG of Spatial Reference System
-    :return: an empty raster with 1 band
+    :return: an empty raster with 1 band and pixel value set to no data.
     """
     # compute raster dimensions based on resolution. Floating values are rounded UP
     width = math.ceil(math.fabs( (ULc[0] - LRc[0]) / pixel_size))
@@ -437,8 +437,7 @@ def createEmptyRaster(ULc, LRc, pixel_size, srs):
     # NoNameSet will be returned when calling raster.geoRegference().name()
 
     # Data definition for values in the band
-    ## code by J. Kolbe
-    nr = ilw.NumericRange(0.0, 1000000.0, 0.0) #step-wise up to 14 decimal places
+    nr = ilw.NumericRange(0.0, 1000000.0, 0.0)# MinValue = 0.0,  MaxValue = 1 M, precision 14 decimal places 
     #Create empty Numeric Domain
     numdom = ilw.NumericDomain()
     #Set range of new domain
