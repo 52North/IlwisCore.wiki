@@ -13,8 +13,10 @@
 	1. [PixelIterator](#pixeliterator)
 	1. [Numpy](#numpy)
 1. [Operation](#operation)  
-	1. [Raster operations](#raster-operations)  
-	1. [Gridding (example)](#gridding-example)
+	1. [Raster operations](#raster-operations)
+  1. [Empty Rasters](#empty-rasters)
+  1. [Gridding (example)](#gridding-example)
+       
 1. [Domains](#domains)  
 	1. [Numeric Domains](#numeric-domains)
 	1. [Item Domains](#item-domains)
