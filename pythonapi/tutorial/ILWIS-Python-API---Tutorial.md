@@ -406,7 +406,7 @@ pointmap_crossed.attributeTable().columnCount()
 raster.size().zsize
 365
 ```
-#### Gridding (example)
+
 
 #### Empty Rasters
 
@@ -456,6 +456,17 @@ def createEmptyRaster(ULc, LRc, pixel_size, srs):
 
     return raster
 ```
+**Usage:** create an empty raster anchored at `(231700, 485400)` and `(231500, 485100)`, resolution of 1.0 and projection RD New (EPSG: 28992). Units are defined by the spatial reference system used, in this case `meters`.
+
+```python
+myEmptyRaster = createEmptyRaster(
+        (231700, 485400), #ULc
+        (231500, 485100), #LRc
+        1.0, #resolution (pixel size)
+        28992) # EPSG
+```
+
+#### Gridding (example)
 
 ### Domains
 Domains let you specify a custom range of data from existing values or newly created ones. For this to work every domain needs a specific `range`. The ranges differ for every kind of domain.
