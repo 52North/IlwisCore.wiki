@@ -431,7 +431,9 @@ def createEmptyRaster(ULc, LRc, pixel_size, srs):
     height = math.ceil(math.fabs( (ULc[1] - LRc[1]) / pixel_size))
 
     # compose georeference for the raster
-    georef =ilw.GeoReference("code=georef:type=corners,csy=epsg:" + str(srs) + ",envelope=" + str(ULc[0]) + " " + str(ULc[1]) + " " + str(LRc[0]) + " " + str(LRc[1]) + ", gridsize=" + str(width) + " " + str(height) + ",cornerofcorners=yes,name=NoNameSet")
+    georef =ilw.GeoReference("code=georef:type=corners,csy=epsg:" + str(srs) + ",envelope=" + str(ULc[0]) + 
+    " " + str(ULc[1]) + " " + str(LRc[0]) + " " + str(LRc[1]) + ", gridsize=" + str(width) + " " 
+    + str(height) + ",cornerofcorners=yes,name=NoNameSet")
     # NoNameSet will be returned when calling raster.geoRegference().name()
 
     # Data definition for values in the band
