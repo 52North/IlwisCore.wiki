@@ -482,6 +482,51 @@ interdom.remove("Darwin")
 ##### Empty Rasters
 
 Empty raster a useful when generating continuous geographic data from vector data, e. g. euclidean distance around a geographical point.
-The code below defines a function that allow to create an empty raster of any size, and using 
+The code below defines a function that allow to create an empty raster with 1 band, using as arguments: the anchor point of the raster,  the pixel size and the spatial reference system:
+
+```python
+# importing relevant modules
+import ilwisobjects as ilw
+import math
+
+def createEmptyRaster(ULc, LRc, pixel_size, srs):
+    """
+    :param ULc: a 2D tuple containing coordinates of Upper Left corner
+    :param LRc: a 2D tuple containing coordinates of Lower Right corner
+    :param pixel_size: size of the pixel in units of spatial reference system
+    :param srs: EPSG of Spatial Reference System
+    :return: an empty raster with 1 band
+    """
+    # compute raster dimensions based on resolution. Floating values are rounded UP
+    width = math.ceil(math.fabs( (ULc[0] - LRc[0]) / pixel_size))
+    height = math.ceil(math.fabs( (ULc[1] - LRc[1]) / pixel_size))
+
+    # compose georeference for the raster
+    georef =ilw.GeoReference("code=georef:type=corners,csy=epsg:" + str(srs) + ",envelope=" + str(ULc[0]) + " " + str(ULc[1]) + " " + str(LRc[0]) + " " + str(LRc[1]) + ", gridsize=" + str(width) + " " + str(height) + ",cornerofcorners=yes,name=NoNameSet")
+    # NoNameSet will be returned when calling raster.geoRegference().name()
+
+    # Data definition for values in the band
+    ## code by J. Kolbe
+    nr = ilw.NumericRange(0.0, 1000000.0, 0.0) #step-wise up to 14 decimal places
+    #Create empty Numeric Domain
+    numdom = ilw.NumericDomain()
+    #Set range of new domain
+    numdom.setRange(nr)
+    df = ilw.DataDefinition(numdom, nr)
+
+    # instance of raster
+    raster = ilw.RasterCoverage() 
+     # prepare coordinate system
+    csys = ilw.CoordinateSystem("code=epsg:" + str(srs))
+    raster.setCoordinateSystem(csys) # assign coordinate system
+    raster.setGeoReference(georef) # set size, and resolution of raster
+    
+    #set data definition
+    raster.setDataDef(df)
+
+    return raster
+```
+
+
 
 ### Footnotes 
