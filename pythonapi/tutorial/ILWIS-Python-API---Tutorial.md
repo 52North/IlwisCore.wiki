@@ -539,4 +539,27 @@ interdom.add("Cairns")
 interdom.remove("Darwin")
 ```
 
+##### Thematic Domains
+The items of `Thematic Domains` consist of three string in total. These strings are it's name, code and description.
+```python
+#create and fill ThematicRange
+tr = ThematicRange()
+
+tr.add("Sea", "SE", "Area covered by the sea")
+tr.add("Sand", "SA", "Area covered by sand")
+
+# assign Range to new Domain
+themDom = ItemDomain(tr)
+
+# set a theme
+themdom.setTheme("Coast")
+
+# add an item (item to add needs to be a tuple)
+themdom.add(("Port", "PO", "Area covered by a port"))
+
+# remove an item
+themdom.remove("Sand")
+```
+
+
 ### Footnotes 
