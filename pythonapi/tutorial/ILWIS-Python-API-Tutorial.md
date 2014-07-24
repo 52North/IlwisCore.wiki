@@ -540,7 +540,7 @@ interdom.remove("Darwin")
 ```
 
 ##### Thematic Domains
-The items of `Thematic Domains` consist of three string in total. These strings are it's name, code and description.
+The items of `Thematic Domains` consist of three string in total. These strings are its name, code and description.
 ```python
 #create and fill ThematicRange
 tr = ThematicRange()
@@ -561,5 +561,30 @@ themdom.add(("Port", "PO", "Area covered by a port"))
 themdom.remove("Sand")
 ```
 
+### Time Domains
+As you might guess from the name these Domains wrap a certain period of time. As its range it uses the object `TimeInterval`, which simply works with the date, time and datetime types that python provides in its datetime module. As with all the Domains you can use methods like `contains`, `isValid`, `setParent`, `setStrict`. But you can also get its begin and end by simply calling `begin()` or `end()`. You can set the begin and end the same way by just passing these methods a new object from the datetime module. 
+
+```python
+import datetime as dt
+#create e.g. new date objects
+date1 = dt.date(2014, 2, 17)
+date2 = dt.date(2016, 2, 17)
+
+#create new TimeInterval (the Range of Time Domains)
+ti = TimeInterval(date1, date2)
+
+#assign Range to Domain
+td = TimeDomain(ti)
+
+# get begin and end as datetime objects
+tiBeg = ti.begin()
+tiEnd = ti.end()
+
+# set new begin and end (add/substract 14 days)
+newBeg = date1 + dt.timedelta(14)
+newEnd = date2 - dt.timedelta(14)
+ti.begin(newBeg)
+ti.end(newEnd)
+```
 
 ### Footnotes 
