@@ -587,4 +587,16 @@ ti.begin(newBeg)
 ti.end(newEnd)
 ```
 
+#### Color Domains
+At the moment the Python API for Ilwis Objects only supports Continous Color Ranges. Which means, that you can define two colors and set one as the beginning and the other one as the ending.
+In the future we also plan on supporting Color Palletes.
+
+##### Color
+One important thing for these domains is our datatype `Color`. It consists of a color model and a dictionary that holds its values. The available color models that can be set are RGBA, HSLA, CYMKA and GREYSCALE, by default it will be RGBA.
+The elements of the dictionary can be accessed by the `getItem()` method which takes a string as parameter, that is used as a key for the dictionary. What the key is depends on the color model, e.g. at RGBA the keys are "red", "green", "blue" and "alpha".
+```python
+#create a new color with RGBA as color model and set the values
+colorRGBA = Color(ColorModel.cmRGBA, (220.0, 20.0, 30.0, 200.0))
+```
+
 ### Footnotes 
