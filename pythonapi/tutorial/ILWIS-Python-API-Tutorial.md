@@ -561,7 +561,7 @@ themdom.add(("Port", "PO", "Area covered by a port"))
 themdom.remove("Sand")
 ```
 
-### Time Domains
+#### Time Domains
 As you might guess from the name these Domains wrap a certain period of time. As its range it uses the object `TimeInterval`, which simply works with the date, time and datetime types that python provides in its datetime module. As with all the Domains you can use methods like `contains`, `isValid`, `setParent`, `setStrict`. But you can also get its begin and end by simply calling `begin()` or `end()`. You can set the begin and end the same way by just passing these methods a new object from the datetime module. 
 
 ```python
