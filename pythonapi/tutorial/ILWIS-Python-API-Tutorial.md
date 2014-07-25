@@ -596,7 +596,10 @@ One important thing for these domains is our datatype `Color`. It consists of a 
 The elements of the dictionary can be accessed by the `getItem()` method which takes a string as parameter, that is used as a key for the dictionary. What the key is depends on the color model, e.g. at RGBA the keys are "red", "green", "blue" and "alpha".
 ```python
 #create a new color with RGBA as color model and set the values
-colorRGBA = Color(ColorModel.cmRGBA, (220.0, 20.0, 30.0, 200.0))
+colorRGBA = Color(ColorModel.cmRGBA, (220.0, 20.0, 30.0, 1.0))
+
+#create a new color with CYMKA as color model and set the values
+colorCYMKA = Color(ColorModel.cmCYMKA, (0.6, 0.2, 0.16, 0.6, 0.5))
 ```
 
 ### Footnotes 
