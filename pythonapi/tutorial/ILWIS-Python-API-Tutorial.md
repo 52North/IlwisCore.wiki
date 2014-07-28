@@ -638,6 +638,6 @@ colDom.containsColor(color3)
 #### Text Domains
 A very simple kind of domain is a `Text Domain`. It simply consists of a string.
 ```python
-txt = TextDomain('I'm a text domain')
+txt = TextDomain("I'm a text domain")
 ```
 ### Footnotes 
