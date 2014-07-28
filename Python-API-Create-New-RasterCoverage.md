@@ -1,4 +1,4 @@
-In a lot of cases you may want to create a completely new RasterCoverage and fill it with data. To achieve this, you have to consider some characteristics of RasterCoverages. Which are espescially, that they alwazs need to have a valid `GeoReference` and a valid `DataDefinition` attached.
+In a lot of cases you may want to create a completely new RasterCoverage and fill it with data. To achieve this, you have to consider some characteristics of RasterCoverages. Which are espescially, that they always need to have a valid `GeoReference` and a valid `DataDefinition` attached.
 
 The simplest way to get them is from an existing RasterCoverage, which has in general the same properties as your new one will have, e.g. if you try to get values from a Raster, process them and them write them in the new Raster. In this case it is quite easy:
 ```python
