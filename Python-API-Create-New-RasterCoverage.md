@@ -28,7 +28,9 @@ for y in range(rc.size().linearSize()):
 ```
 
 Now you have a new `RasterCoverage` with the values you provided.
-Now we're going to extend this example for multiple bands. We will just build on top of the first example, so we already have the first band and will add some more. For this we need another raster, which will be our temproary storage for the data we're reading before we store it in the `rcNew`. We will create an iterator for it by using the `.begin()` method, which gives us an iterator, that is set right to the beginning of the raster. Than we add a band using the `addBand()` method. As parameters you will need to pass the number the new band will have and a PixelIterator from which it will read the values.
+Now we're going to extend this example for multiple bands. We will just build on top of the first example, so we already have the first band and will add some more. For this we need another raster, which will be our temproary storage for the data we're reading before we store it in the `rcNew`. 
+
+We will create an iterator for it by using the `.begin()` method, which gives us an iterator, that is set right to the beginning of the raster. Than we add a band using the `addBand()` method. As parameters you will need to pass the number the new band will have and a PixelIterator from which it will read the values.
 ```python
 #create a new RasterCovera as temporary storage location (must have the same properties as the RasterCoverage it gets stored to in the end)
 rcTemp = RasterCoverage()
