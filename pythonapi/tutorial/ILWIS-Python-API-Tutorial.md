@@ -590,18 +590,52 @@ ti.end(newEnd)
 #### Color Domains
 At the moment the Python API for Ilwis Objects only supports Continous Color Ranges. Which means, that you can define two colors and set one as the beginning and the other one as the ending.
 In the future we also plan on supporting Color Palletes.
+The conatins function has a slightly different name here, it is called `containsColor()` and takes a `Color` as input.
 
 ##### Color
 To work with Color Domains, it is important that you get to know our datatype `Color`. 
 
-It consists of a color model and a dictionary that holds its values. The available color models that can be set are RGBA, HSLA, CYMKA and GREYSCALE, by default it will be RGBA.
+It consists of a color model and a dictionary that holds its values. The available color models that can be set are RGBA, HSLA and CYMKA, by default it will be RGBA.
 The elements of the dictionary can be accessed by the `getItem()` method which takes a string as parameter, that is used as a key for the dictionary. What the key is depends on the color model, e.g. at RGBA the keys are "red", "green", "blue" and "alpha".
+It is important that, when setting the values, you alwys use double numbers and no integers (`1.0` is recognized, `1` is not recognized)
 ```python
 #create a new color with RGBA as color model and set the values
 colorRGBA = Color(ColorModel.cmRGBA, (220.0, 20.0, 30.0, 1.0))
 
 #create a new color with CYMKA as color model and set the values
 colorCYMKA = Color(ColorModel.cmCYMKA, (0.6, 0.2, 0.16, 0.6, 0.5))
+
+#create a new color with HSLA as color model
+colorHSLA = Color(ColorModel.cmHSLA, (100.0, 0.2, 0.16, 1.0))
 ```
+
+###### Continous Color Range
+As mentioned above these ranges consist of two Colors, which mark the beginning and ending of this range. They will automatically have the same model as the colors. If you want to know the `ColorModel` you can call `defaultColorModel()` on the range. If you pass a new `ColorModel` to the same method you can assign it to the range, but be careful with that as it might confuse the range.
+
+```python
+color1 = Color(ColorModel.cmHSLA, (100.0, 0.2, 0.16, 1.0))
+color2 = Color(ColorModel.cmHSLA, (300.0, 0.7, 0.5, 1.0))
+
+colRan = ContinousColorRange(color1, color2)
+```
+
+###### Color Domain Example
+```python
+color1 = Color(ColorModel.cmRGBA, (220.0, 20.0, 30.0, 200.0))
+color2 = Color(ColorModel.cmRGBA, (255.0, 80.0, 60.0, 240.0))
+
+colRan = ContinousColorRange(color1, color2)
+
+colDom = ColorDomain()
+colDom.setRange(col)
+
+color3 = Color(ColorModel.cmRGBA, (230.0, 60.0, 50.0, 240.0))
+
+# containement check, will return cSELF, as it is in range
+colDom.containsColor(color3)
+
+
+```
+
 
 ### Footnotes 
