@@ -633,8 +633,6 @@ color3 = Color(ColorModel.cmRGBA, (230.0, 60.0, 50.0, 240.0))
 
 # containement check, will return cSELF, as it is in range
 colDom.containsColor(color3)
-
-
 ```
 
 
