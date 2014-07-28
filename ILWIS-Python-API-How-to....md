@@ -7,6 +7,7 @@ How to...
 * make use of Operations for
       * [FeatureCoverages](https://github.com/52North/IlwisCore/wiki/Python-API-Feature-Operations)
       * [RasterCoverages] (https://github.com/52North/IlwisCore/wiki/Python-API-Raster-Operations)
+           * Reproject RasterCoverages
       * [Tables](https://github.com/52North/IlwisCore/wiki/Python-API-Tables)
 * handle Geometries
       * [Spatial Reference Systems](https://github.com/52North/IlwisCore/wiki/Python-API-Spatial-Reference-Systems)
