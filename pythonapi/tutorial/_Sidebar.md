@@ -27,3 +27,4 @@
      1. [Color](#color)
      1. [Continous Color Range](#continous-color-range)
      1. [Color Domain Example](#color-domain-example)
+  1. [Text Domains](#text-domains)
