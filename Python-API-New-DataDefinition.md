@@ -4,11 +4,11 @@ Click on the name to get redirected to the according documentation (so far avail
 
 |Domain | Range |
 |-------|-------|
-|[NumericDomain](https://github.com/52North/IlwisCore/wiki/ILWIS-Python-API---Tutorial#numeric-domains)|NumericRange|
-|[ItemDomain](https://github.com/52North/IlwisCore/wiki/ILWIS-Python-API---Tutorial#item-domains)|NumericItemRange<br>ThematicRange<br>NamedItemRange|
-|[TimeDomain](https://github.com/52North/IlwisCore/wiki/ILWIS-Python-API---Tutorial#time-domains)|TimeInterval|
-|[ColorDomain](https://github.com/52North/IlwisCore/wiki/ILWIS-Python-API---Tutorial#color-domains)|ContinousColorRange|
-|[TextDomain](https://github.com/52North/IlwisCore/wiki/ILWIS-Python-API---Tutorial#text-domains)|String|
+|[NumericDomain](https://github.com/52North/IlwisCore/wiki/ILWIS-Python-API-Tutorial#numeric-domains)|NumericRange|
+|[ItemDomain](https://github.com/52North/IlwisCore/wiki/ILWIS-Python-API-Tutorial#item-domains)|NumericItemRange<br>ThematicRange<br>NamedItemRange|
+|[TimeDomain](https://github.com/52North/IlwisCore/wiki/ILWIS-Python-API-Tutorial#time-domains)|TimeInterval|
+|[ColorDomain](https://github.com/52North/IlwisCore/wiki/ILWIS-Python-API-Tutorial#color-domains)|ContinousColorRange|
+|[TextDomain](https://github.com/52North/IlwisCore/wiki/ILWIS-Python-API-Tutorial#text-domains)|String|
 
 Creating a new `DataDefinition` can now simply be done by passing the domain and the range to it's constructor.
 ```python
