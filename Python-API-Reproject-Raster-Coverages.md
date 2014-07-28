@@ -1,5 +1,5 @@
 The reprojecting of a `RasterCoverage` from one coordinate system to another is a commonly needed operation.
-To make it really simple the Python API of IlwisObjects provides a function that does exactly that. But if you want to know what happens "behind the scenes" further down you can also find a step-by-step guides that leads you through the whole process.
+To make it really simple the Python API of IlwisObjects provides a function that does exactly that. But if you want to know what happens "behind the scenes" further down you can find a step-by-step guide that leads you through the whole process.
 
 ### The Function
 The method IlwisObjects provides is called `.reprojectRaster()` and can be called on an existing `RasterCoverage`. It will produce a new coverage as output. 
@@ -36,3 +36,41 @@ What you need for a new `GeoReference`:
 * The new size of the grid
 
 The EPSG is the easiest part, as you can just lookt it up on the Internet. 
+
+##### New Envelope
+To get the new envelope we first need to get the `CoordinateSystem` and `Envelope` of the original raster. We can simply get them by using the methods `.coordinateSystem()` and `.envelope()` on our original coverage. 
+
+Additionally, we need the new coordinate system. We can create it by calling the constructor `CoordinateSystem()` and pass it the string with the new EPSG number, e.g. `"code=epsg:2050"`.
+
+Once we have it we can call the `.convertEnvelope()` function from the original coordinate system and pass it the new coordinate system as well as the original envelope. As output it will give us our new, converted envelope.
+
+```python
+sourceCsy = rc.coordinateSystem()
+sourceEnv = rc.envelope()
+
+targetCsy = CoordinateSystem("code=epsg:2050")
+
+targetEnv = sourceCsy.convertEnvelope(targetCsy, sourceEnv)
+```
+##### New Grid Size
+Now we still have to get the new grid size. For this we will need our new envelope and the original `GeoReference`, which we get by simply calling `.geoReference()` on the original coverage.
+
+WE can then use the `.envelope2Box()` method from the GeoReference to convert our new envelope into a box, from which we can get the size via `.size()`. From the size we can then get its x and y by using `.xsize` and `.ysize`.
+
+```python
+sourceGeoref = rc.geoReference()
+
+bo = georef.envelope2Box(targetEnv)
+sz = bo.size()
+```
+##### Assembling the new GeoReference
+Now we've got all that is necessary to create a new `GeoReference`, all that is left to do si assemble all the parts togehter in the way IlwisObjects can read them.
+For that we need to create a string in the form of: "code=georef:type=corners,csy=epsg:2050,envelope=-4.48539e+06 -4.57006e+06 5.11477e+06 4.39656e+06,gridsize=1201 1122,name=grf1"
+You can freely choose the name of the GeoReference. To get the corners of the new envelope we can simply call it with the native python function `str()`. As the x and y size of the new box are actually integers, they also have to get turned into strings with the `str()` function.
+```python
+newGeoRefStr = ("code=georef:type=corners,csy=epsg:2050,envelope=" +
+            str(targetEnv) + ",gridsize=" + str(sz.xsize) + " " + str(sz.ysize) +
+            ",name=grf1")
+
+targetGeoRef = GeoReference(newGeoRefStr)
+```
