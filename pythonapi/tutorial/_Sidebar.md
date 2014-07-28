@@ -23,3 +23,7 @@
      1. [Named Identifier Domains](#named-identifier-domains)
      1. [Thematic Domains](#thematic-domains)
   1. [Time Domains](#time-domains)
+  1. [Color Domains](#color-domains)
+     1. [Color](#color)
+     1. [Continous Color Range](#continous-color-range)
+     1. [Color Domain Example](#color-domain-example)
