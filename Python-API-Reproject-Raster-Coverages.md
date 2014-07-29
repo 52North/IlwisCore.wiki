@@ -82,4 +82,4 @@ As mentioned in the beginning, all we have to do now, is use the `Engine.do()` f
 rcReproj = Engine.do("resample", rc.name(), targetGeoRef.name(), "bilinear")
 ```
 
-And this is how you reproject a `RasterCoverage` in IlwisObjects.
+This is how you reproject a `RasterCoverage` in IlwisObjects, now you've got a new coverage for further processing or saving to disk.
