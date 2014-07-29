@@ -11,7 +11,7 @@ rcNew.setGeoReference(rc.geoReference())
 rcNew.setDatadef(rc.datadef())
 ```
 
-If you don't have these values yet, you can create a new `DataDefiniton` and `GeoReference`. (How Tos on that will follow shortly)
+If you don't have these values yet, you can create a new `DataDefiniton` and `GeoReference`. In the wiki you can find instructions on [how to create new DataDefinitons](https://github.com/52North/IlwisCore/wiki/Python-API-New-DataDefinition).
 
 So if you now have your new and empty RasterCoverage it is time to fill it with some data. If your file will only have one band this is a really simple procedure and only slightly more difficult for multi bands.
 The first step in any case is to get a `PixelIterator` from the raster you want to fill. We simply use the `iter()` function for this. You can then loop over all values and assign them directly to the PixelIterator, this will automatically set the values in the `RasterCoverage` the iterator is connected to.
