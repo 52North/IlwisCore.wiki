@@ -3,7 +3,6 @@ This How to explains some steps for working with the ILWIS Python API and gives 
 How to...
 * create IlwisObjects in Python
       * [Loading of Data](https://github.com/52North/IlwisCore/wiki/Python-API-Loading-of-Data)
-      * Initializing Objects
 * [store Data](https://github.com/52North/IlwisCore/wiki/Python-API-Store-Data)
 * make use of Operations for
       * [FeatureCoverages](https://github.com/52North/IlwisCore/wiki/Python-API-Feature-Operations)
