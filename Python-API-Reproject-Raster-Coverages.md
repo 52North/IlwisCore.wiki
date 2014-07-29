@@ -2,7 +2,7 @@ The reprojecting of a `RasterCoverage` from one coordinate system to another is 
 To make it really simple the Python API of IlwisObjects provides a function that does exactly that. But if you want to know what happens "behind the scenes" further down you can find a step-by-step guide that leads you through the whole process.
 
 ### The Function
-The method IlwisObjects provides is called `.reprojectRaster()` and can be called on an existing `RasterCoverage`. It will produce a new coverage as output. 
+The method IlwisObjects provides is called `.reprojectRaster()` and can be used on an existing `RasterCoverage`. It will produce a new coverage as output. 
 
 As input it needs:
 * A name for the new coverage
@@ -74,3 +74,12 @@ newGeoRefStr = ("code=georef:type=corners,csy=epsg:2050,envelope=" +
 
 targetGeoRef = GeoReference(newGeoRefStr)
 ```
+
+#### Reprojecting the Raster Coverage
+As mentioned in the beginning, all we have to do now, is use the `Engine.do()` function with the resample option and pass all arguments it needs.
+```python
+# call Engine.do and give it the name of the operation, the coverage's name, the name of the new georef and the interpolation method
+rcReproj = Engine.do("resample", rc.name(), targetGeoRef.name(), "bilinear")
+```
+
+And this is how you reproject a `RasterCoverage` in IlwisObjects.
