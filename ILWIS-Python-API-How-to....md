@@ -4,6 +4,7 @@ How to...
 * create IlwisObjects in Python
       * [Loading of Data](https://github.com/52North/IlwisCore/wiki/Python-API-Loading-of-Data)
       * Initializing Objects
+* [store Data](https://github.com/52North/IlwisCore/wiki/Python-API-Store-Data)
 * make use of Operations for
       * [FeatureCoverages](https://github.com/52North/IlwisCore/wiki/Python-API-Feature-Operations)
       * [RasterCoverages](https://github.com/52North/IlwisCore/wiki/Python-API-Raster-Operations)
@@ -13,7 +14,6 @@ How to...
       * [Spatial Reference Systems](https://github.com/52North/IlwisCore/wiki/Python-API-Spatial-Reference-Systems)
       * [GeoReferences](https://github.com/52North/IlwisCore/wiki/Python-API-GeoReference)
       * Get Metadata
-* [store Data](https://github.com/52North/IlwisCore/wiki/Python-API-Store-Data)
 * work with Tabular Data
       * [loading](https://github.com/52North/IlwisCore/wiki/Python-API-Load-Tabular-Data) 
       * [accessing](https://github.com/52North/IlwisCore/wiki/Python-API-Access-Tabular-Data)
