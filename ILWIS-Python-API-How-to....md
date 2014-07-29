@@ -21,5 +21,5 @@ How to...
 * include ilwisobjects with other Python packages
 * [get Statistics](https://github.com/52North/IlwisCore/wiki/Python-API-Statistics)
 * create 
-      * [a completely new RasterCoverage](https://github.com/52North/IlwisCore/wiki/https://github.com/52North/IlwisCore/wiki/Python-API-Create-a-new-RasterCoverage)
+      * [a completely new RasterCoverage](https://github.com/52North/IlwisCore/wiki/Python-API-Create-a-new-RasterCoverage)
       * [a new DataDefinition](https://github.com/52North/IlwisCore/wiki/Python-API-Create-a-new-DataDefinition)
