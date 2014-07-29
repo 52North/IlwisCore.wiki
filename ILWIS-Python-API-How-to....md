@@ -13,7 +13,7 @@ How to...
       * [Spatial Reference Systems](https://github.com/52North/IlwisCore/wiki/Python-API-Spatial-Reference-Systems)
       * [GeoReferences](https://github.com/52North/IlwisCore/wiki/Python-API-GeoReference)
       * Get Metadata
-* store Data
+* [store Data](https://github.com/52North/IlwisCore/wiki/Python-API-Store-Data)
 * work with Tabular Data
       * [loading](https://github.com/52North/IlwisCore/wiki/Python-API-Load-Tabular-Data) 
       * [accessing](https://github.com/52North/IlwisCore/wiki/Python-API-Access-Tabular-Data)
