@@ -19,7 +19,7 @@ rcReproj.setOutputConnection(workingDir+rasterDir+"/aa_testreproj", "GTiff", "gd
 rcReproj.store()
 ```
 
-### Step by step
+### Step by Step
 What we actually need to do to resample a `RasterCoverage` is call the resample operation with the help of `Engine.do()`. 
 But what do we need for the resample operation to work?
 
