@@ -6,6 +6,7 @@ How to...
 * [store Data](https://github.com/52North/IlwisCore/wiki/Python-API-Store-Data)
 * make use of Operations for
       * [FeatureCoverages](https://github.com/52North/IlwisCore/wiki/Python-API-Feature-Operations)
+           * [Reproject FeatureCoverages]()
       * [RasterCoverages](https://github.com/52North/IlwisCore/wiki/Python-API-Raster-Operations)
            * [Reproject RasterCoverages](https://github.com/52North/IlwisCore/wiki/Python-API-Reproject-Raster-Coverages)
       * [Tables](https://github.com/52North/IlwisCore/wiki/Python-API-Tables)
