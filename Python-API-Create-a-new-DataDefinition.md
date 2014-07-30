@@ -10,7 +10,7 @@ Click on the name to get redirected to the according documentation (so far avail
 |[ColorDomain](https://github.com/52North/IlwisCore/wiki/ILWIS-Python-API-Tutorial#color-domains)|ContinousColorRange|
 |[TextDomain](https://github.com/52North/IlwisCore/wiki/ILWIS-Python-API-Tutorial#text-domains)|String|
 
-Creating a new `DataDefinition` can now simply be done by passing the domain and the range to it's constructor.
+Creating a new `DataDefinition` can now simply be done by passing the domain and optionally the range to it's constructor.
 ```python
  #Create range
  nr = NumericRange(0.0, 10000.0)
