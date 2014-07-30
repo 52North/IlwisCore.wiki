@@ -1,7 +1,7 @@
 The reprojecting of a `RasterCoverage` from one coordinate system to another is a commonly needed operation.
 To make it really simple the Python API of IlwisObjects provides a function that does exactly that. But if you want to know what happens "behind the scenes" further down you can find a step-by-step guide that leads you through the whole process.
 
-### The Function
+### .reprojectRaster
 The method IlwisObjects provides is called `.reprojectRaster()` and can be used on an existing `RasterCoverage`. It will produce a new coverage as output. 
 
 As input it needs:
