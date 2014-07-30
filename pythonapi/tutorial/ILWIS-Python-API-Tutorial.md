@@ -369,6 +369,7 @@ rcIter[475]
 #set the value at position 475 to 934.0
 rcIter[475] = 934.0
 ```
+##### Box
 Every `PixelIterator` has a `Box`, which indicates how many pixels it can access. In general the box size equals the raster size. You can use the `.box()` function to get the iterators box.
 ```python
 bo = rcIter.box()
@@ -378,7 +379,7 @@ bo.size()
 bo.size().linearSize()
 ```
 
-##### Box, Envelope, Coordinate, Pixel (PixelD), Size
+##### Envelope, Coordinate, Pixel (PixelD), Size
 
 #### Numpy
 The first brief implementation for numpy array support uses the [`fromiter()`](http://docs.scipy.org/doc/numpy/reference/generated/numpy.fromiter.html) factory method to create a numpy array using our PixelIterator via the standard Python __iter__ interface.
