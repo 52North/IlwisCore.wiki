@@ -1,4 +1,5 @@
 These "How to..."s explain some steps for working with the ILWIS Python API and give examples of how you can use it for your work.
+You can find a general overview of all available objects and classes of the Python API in [the tutorial](https://github.com/52North/IlwisCore/wiki/ILWIS-Python-API-Tutorial).
 
 How to...
 * create IlwisObjects in Python
