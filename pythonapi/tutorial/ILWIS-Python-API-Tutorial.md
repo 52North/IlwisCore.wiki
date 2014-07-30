@@ -378,6 +378,17 @@ bo.size()
 #get the linear size
 bo.size().linearSize()
 ```
+##### begin() and end()
+Apart from the `iter()` fucntion there are two more ways to get a `PixelIterator` from `RasterCoverage`. If you want to get a PixelIterator that is set to beginning of your raster (which is also the case when you call iter() for the first time) you can use the function `.begin()`. If you want an iterator at the end of your raster, e.g. if you want to loop over a coverage using a while loop and comparing iterators, yuo can use the `.end()` function.
+```python
+rc = ilwis.RasterCoverage("n000302.mpr")
+
+itBegin = rc.begin()
+itEnd = rc.end()
+
+while(itBegin != itEnd):
+     print(next(itBegin))
+```
 
 ##### Envelope, Coordinate, Pixel (PixelD), Size
 
