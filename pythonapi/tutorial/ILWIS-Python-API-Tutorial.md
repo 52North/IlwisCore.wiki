@@ -339,6 +339,44 @@ raster.store()
 ```
 
 #### PixelIterator
+The `PixelIterator` is a really important part of IlwisObjects. Nearly every time you modify the data of a `RasterCoverage` the iterator is used.
+You can simply creat it by calling the native Python function `iter()` and give it an existing coverage as parameter. The iterator you get back is automatically connected to all the values fo the raster and has a size according to the size of the raster.
+```python
+rc = ilwis.RasterCoverage("n000302.mpr")
+#get the iterator
+rcIter = iter(rc)
+```
+##### Basic Operations
+Like every iterator the `PixelIterator` can be moved over the  the `RasterCoverage` by simply adding integer values. You can also move it with Python's `next()` function, this will move the iterator one step forward an return the value at which it was before it moved. 
+Another way to get the value from the momentary position is to use the `float()` function. If you use the `int()` function you will get back the linear position of the iterator and if you use `.position()` you will also get the position but split up in x, y and z.
+```python
+rcIter.position() #start position is pixel(0,0,0)
+int(rcIter) #start linear position is 0
+
+#move the iterator 4 forwards
+rcIter += 4
+
+#get the value of the 5th pixel (the momentary position)
+float(rcIter)
+
+#get the value and move the iterator one forward
+next(rcIter)
+```
+There is one more way to get the value of a certain pixel and that is with help of the `[]` operator. Just give it the linear position at which the pixel is and it will give you back its value. But you can also use this operator to set a pixel to a new value, by simply using `=` and then assigning the new value.
+```python
+#get the value at position 475
+rcIter[475]
+#set the value at position 475 to 934.0
+rcIter[475] = 934.0
+```
+Every `PixelIterator` has a `Box`, which indicates how many pixels it can access. In general the box size equals the raster size. You can use the `.box()` function to get the iterators box.
+```python
+bo = rcIter.box()
+# get the size split up in x, y, z
+bo.size()
+#get the linear size
+bo.size().linearSize()
+```
 
 ##### Box, Envelope, Coordinate, Pixel (PixelD), Size
 
