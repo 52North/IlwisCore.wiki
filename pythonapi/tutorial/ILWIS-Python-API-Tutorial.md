@@ -472,7 +472,18 @@ myEmptyRaster = createEmptyRaster(
 Every coverage has a `DataDefinition`. With the help of a [Domain](#domains) it defines the type and range of data that is conatined within a raster. It is important to set it to the right range, else IlwisObjects may not be able to process the data contained in the raster and treats it as undefined values.
 `DataDefinition`s are created by calling the constructor `DataDefinition` and passing it a `Domain` and optionally a `Range`. You can find more on the creating of DataDefinitions in [this part of the wiki](https://github.com/52North/IlwisCore/wiki/Python-API-Create-a-new-DataDefinition).
 
+```python
+ #Create range
+ nr = NumericRange(0.0, 10000.0)
+ #Create empty Numeric Domain
+ numdom = NumericDomain()
+ #Set range of new domain
+ numdom.setRange(nr)
+
+ datdef = DataDefinition(numdom, nr)
+```
 ### ColumnDefinition
+Every column in a table has a own definition for its data as well. A `ColumnDefinition` consists of a `DataDefiniton`, a name and an index number.
 
 ### Domains
 Domains let you specify a custom range of data from existing values or newly created ones. For this to work every domain needs a specific `range`. The ranges differ for every kind of domain.
