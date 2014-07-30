@@ -668,8 +668,8 @@ colDom.containsColor(color3)
 ```
 
 #### Text Domains
-A very simple kind of domain is a `Text Domain`. It simply consists of a string.
+A very simple kind of domain is a `Text Domain`. It simply allows strings as values.
 ```python
-txt = TextDomain("I'm a text domain")
+txt = TextDomain()
 ```
 ### Footnotes 
