@@ -1,4 +1,4 @@
-This How to explains some steps for working with the ILWIS Python API and gives examples of how you can use it for your work.
+These "How to..."s explain some steps for working with the ILWIS Python API and give examples of how you can use it for your work.
 
 How to...
 * create IlwisObjects in Python
