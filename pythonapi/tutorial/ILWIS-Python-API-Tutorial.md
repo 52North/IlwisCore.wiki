@@ -468,7 +468,7 @@ myEmptyRaster = createEmptyRaster(
 
 #### Gridding (example)
 
-### DataDefinition
+### Data Definition
 Every coverage has a `DataDefinition`. With the help of a [Domain](#domains) it defines the type and range of data that is conatined within a raster. It is important to set it to the right range, else IlwisObjects may not be able to process the data contained in the raster and treats it as undefined values.
 `DataDefinition`s are created by calling the constructor `DataDefinition` and passing it a `Domain` and optionally a `Range`. You can find more on the creating of DataDefinitions in [this part of the wiki](https://github.com/52North/IlwisCore/wiki/Python-API-Create-a-new-DataDefinition).
 
@@ -482,8 +482,23 @@ Every coverage has a `DataDefinition`. With the help of a [Domain](#domains) it 
 
  datdef = DataDefinition(numdom, nr)
 ```
-### ColumnDefinition
-Every column in a table has a own definition for its data as well. A `ColumnDefinition` consists of a `DataDefiniton`, a name and an index number.
+### Column Definition
+Every column in a table has a own definition for its data as well. A `ColumnDefinition` consists of a `DataDefiniton`, a name and an index number. The [DataDefinition](#data-definition) defines what data can be found in this column, the name is the general name of the column and the index indicates the at which position within the table the column is positioned.
+
+The `ColumnDefinition` can either be created by passing it these three objects, or instead of a DataDefinition you can as well pass a [Domain](#domains)
+```python
+#create a new range and domain
+numRan = NumericRange(0.0, 500.0)
+numDom = NumericDomain()
+numDom.setRange(numRan)
+#create a new datadefinition
+datDef = DataDefinition(numDom)
+
+#create the columndefinition
+colDef = ColumnDefinition("MARCHc", datDef, 3)
+#the same effect:
+colDef2 = ColumnDefinition("MARCHc", numDom, 3)
+```
 
 ### Domains
 Domains let you specify a custom range of data from existing values or newly created ones. For this to work every domain needs a specific `range`. The ranges differ for every kind of domain.
