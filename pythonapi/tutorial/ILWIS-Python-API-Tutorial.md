@@ -468,6 +468,10 @@ myEmptyRaster = createEmptyRaster(
 
 #### Gridding (example)
 
+### DataDefinition
+Every raster has a `DataDefinition. With the help of a domain it defines the type and range of data that is conatined within a raster. It is important to set it to the right range, else IlwisObjects may not be able to process the data contained in the raster and treats it as undefined values.
+`DataDefinition`s are created by calling the constructor `DataDefinition` and passing it a `Domain` and optionally a `Range`. You can find more on the creating of DataDefinitions in [this part of the wiki](https://github.com/52North/IlwisCore/wiki/Python-API-Create-a-new-DataDefinition).
+
 ### Domains
 Domains let you specify a custom range of data from existing values or newly created ones. For this to work every domain needs a specific `range`. The ranges differ for every kind of domain.
 
