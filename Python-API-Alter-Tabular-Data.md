@@ -10,11 +10,11 @@ table.addColumn("date", "time")
 The secon way to use `.addColumn()` is with a `ColumnDefinition`. You can find more about what ColumnDefinitions are in [this part of the Tutorial](https://github.com/52North/IlwisCore/wiki/ILWIS-Python-API-Tutorial#column-definition). You just have to create a new definition and then pass it to the .addColumn() function.
 ```python
 table = Table("newTable")
-# create a new Text Domain, this means there will be only string allowed in this column
+# create a new Text Domain, this means there will be only string values allowed in this column
 txtDom = TextDomain()
 # create a new ColumnDefinition with the domain
 coldef = ColumnDefinition("Cities", txtDom, 0)
-# add a new column, which will in this case be able to hold any string values
+# add a new column
 table.addColumnd(coldef)
 ```
 #### Alter Cell
