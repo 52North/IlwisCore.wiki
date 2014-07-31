@@ -525,13 +525,13 @@ Every coverage has a `DataDefinition`. With the help of a [Domain](#domains) it 
 
 ```python
  #Create range
- nr = NumericRange(0.0, 10000.0)
+ nr = ilwis.NumericRange(0.0, 10000.0)
  #Create empty Numeric Domain
- numdom = NumericDomain()
+ numdom = ilwis.NumericDomain()
  #Set range of new domain
  numdom.setRange(nr)
 
- datdef = DataDefinition(numdom, nr)
+ datdef = ilwis.DataDefinition(numdom, nr)
 ```
 ### Column Definition
 Every column in a table has a own definition for its data as well. A `ColumnDefinition` consists of a `DataDefiniton`, a name and an index number. The [DataDefinition](#data-definition) defines what data can be found in this column, the name is the general name of the column and the index indicates the at which position within the table the column is positioned.
@@ -539,16 +539,16 @@ Every column in a table has a own definition for its data as well. A `ColumnDefi
 The `ColumnDefinition` can either be created by passing it these three objects, or instead of a DataDefinition you can as well pass a [Domain](#domains)
 ```python
 #create a new range and domain
-numRan = NumericRange(0.0, 500.0)
-numDom = NumericDomain()
+numRan = ilwis.NumericRange(0.0, 500.0)
+numDom = ilwis.NumericDomain()
 numDom.setRange(numRan)
 #create a new datadefinition
-datDef = DataDefinition(numDom)
+datDef = ilwis.DataDefinition(numDom)
 
 #create the columndefinition
-colDef = ColumnDefinition("MARCHc", datDef, 3)
+colDef = ilwis.ColumnDefinition("MARCHc", datDef, 3)
 #the same effect:
-colDef2 = ColumnDefinition("MARCHc", numDom, 3)
+colDef2 = ilwis.ColumnDefinition("MARCHc", numDom, 3)
 ```
 
 ### Domains
@@ -563,9 +563,9 @@ For the Numeric Domains you need to specify a Numeric Range, which consists of a
 
 ```python
 #Create range from 5 to 60 with steps of 5. (5,10,15,20,25,...,60)
-nr = NumericRange(5, 60, 5)
+nr = ilwis.NumericRange(5, 60, 5)
 #Create empty Numeric Domain
-numdom = NumericDomain()
+numdom = ilwis.NumericDomain()
 #Set range of new domain
 numdom.setRange(nr)
 ```
@@ -580,13 +580,13 @@ Item Domains also give you the possibility to add and remove items. This is simp
 `Numeric Item Domains` are pretty similar to Numeric Domains. They also have a maximum, minimum and resolution. But additionally you can give them a name. A good use for these Domains would e.g. be to assign vegetation zones to certain heights:
 ```python
 # create a new NumericItemRange and fill it with items
-interrange = NumericItemRange()
+interrange = ilwis.NumericItemRange()
 interrange.add(("Tierra Caliente", 0.0, 2500.0, 1.0))
 interrange.add(("Tierra Templada", 2500.0, 6000.0, 1.0))
 interrange.add(("Tierra Fria", 6000.0, 12000.0, 1.0))
 
 #assign the range to a new ItemDomain
-interdom = ItemDomain(interrange)
+interdom = ilwis.ItemDomain(interrange)
 
 # set a theme
 interdom.setTheme("Mountain Vegetation Zones")
@@ -605,12 +605,12 @@ interdom.count()
 Named Identifier Domains simply contain Strings as items. The according Range is called `NamedItemRange`.
 ```python
 # create and fill NamedItemRange with strings
-nr = NamedItemRange()
+nr = ilwis.NamedItemRange()
 nr.add("Perth")
 nr.add("Darwin")
 
 # assign Range to new Domain
-namedIdDom = ItemDomain(nr)
+namedIdDom = ilwis.ItemDomain(nr)
 
 # set a theme
 interdom.setTheme("Australian Cities")
@@ -626,13 +626,13 @@ interdom.remove("Darwin")
 The items of `Thematic Domains` consist of three string in total. These strings are its name, code and description.
 ```python
 #create and fill ThematicRange
-tr = ThematicRange()
+tr = ilwis.ThematicRange()
 
 tr.add("Sea", "SE", "Area covered by the sea")
 tr.add("Sand", "SA", "Area covered by sand")
 
 # assign Range to new Domain
-themDom = ItemDomain(tr)
+themDom = ilwis.ItemDomain(tr)
 
 # set a theme
 themdom.setTheme("Coast")
@@ -654,10 +654,10 @@ date1 = dt.date(2014, 2, 17)
 date2 = dt.date(2016, 2, 17)
 
 #create new TimeInterval (the Range of Time Domains)
-ti = TimeInterval(date1, date2)
+ti = ilwis.TimeInterval(date1, date2)
 
 #assign Range to Domain
-td = TimeDomain(ti)
+td = ilwis.TimeDomain(ti)
 
 # get begin and end as datetime objects
 tiBeg = ti.begin()
@@ -683,36 +683,36 @@ The elements of the dictionary can be accessed by the `getItem()` method which t
 It is important that, when setting the values, you alwys use double numbers and no integers (`1.0` is recognized, `1` is not recognized)
 ```python
 #create a new color with RGBA as color model and set the values
-colorRGBA = Color(ColorModel.cmRGBA, (220.0, 20.0, 30.0, 1.0))
+colorRGBA = ilwis.Color(ColorModel.cmRGBA, (220.0, 20.0, 30.0, 1.0))
 
 #create a new color with CYMKA as color model and set the values
-colorCYMKA = Color(ColorModel.cmCYMKA, (0.6, 0.2, 0.16, 0.6, 0.5))
+colorCYMKA = ilwis.Color(ColorModel.cmCYMKA, (0.6, 0.2, 0.16, 0.6, 0.5))
 
 #create a new color with HSLA as color model
-colorHSLA = Color(ColorModel.cmHSLA, (100.0, 0.2, 0.16, 1.0))
+colorHSLA = ilwis.Color(ColorModel.cmHSLA, (100.0, 0.2, 0.16, 1.0))
 ```
 
 ###### Continous Color Range
 As mentioned above these ranges consist of two Colors, which mark the beginning and ending of this range. They will automatically have the same model as the colors. If you want to know the `ColorModel` you can call `defaultColorModel()` on the range. If you pass a new `ColorModel` to the same method you can assign it to the range, but be careful with that as it might confuse the range.
 
 ```python
-color1 = Color(ColorModel.cmHSLA, (100.0, 0.2, 0.16, 1.0))
-color2 = Color(ColorModel.cmHSLA, (300.0, 0.7, 0.5, 1.0))
+color1 = ilwis.Color(ColorModel.cmHSLA, (100.0, 0.2, 0.16, 1.0))
+color2 = ilwis.Color(ColorModel.cmHSLA, (300.0, 0.7, 0.5, 1.0))
 
-colRan = ContinousColorRange(color1, color2)
+colRan = ilwis.ContinousColorRange(color1, color2)
 ```
 
 ###### Color Domain Example
 ```python
-color1 = Color(ColorModel.cmRGBA, (220.0, 20.0, 30.0, 200.0))
-color2 = Color(ColorModel.cmRGBA, (255.0, 80.0, 60.0, 240.0))
+color1 = ilwis.Color(ColorModel.cmRGBA, (220.0, 20.0, 30.0, 200.0))
+color2 = ilwis.Color(ColorModel.cmRGBA, (255.0, 80.0, 60.0, 240.0))
 
-colRan = ContinousColorRange(color1, color2)
+colRan = ilwis.ContinousColorRange(color1, color2)
 
-colDom = ColorDomain()
+colDom = ilwis.ColorDomain()
 colDom.setRange(col)
 
-color3 = Color(ColorModel.cmRGBA, (230.0, 60.0, 50.0, 240.0))
+color3 = ilwis.Color(ColorModel.cmRGBA, (230.0, 60.0, 50.0, 240.0))
 
 # containement check, will return cSELF, as it is in range
 colDom.containsColor(color3)
@@ -721,6 +721,6 @@ colDom.containsColor(color3)
 #### Text Domains
 A very simple kind of domain is a `Text Domain`. It simply allows strings as values.
 ```python
-txt = TextDomain()
+txt = ilwis.TextDomain()
 ```
 ### Footnotes 
