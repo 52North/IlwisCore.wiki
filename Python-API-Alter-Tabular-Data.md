@@ -17,7 +17,7 @@ coldef = ColumnDefinition("Cities", txtDom, 0)
 # add a new column
 table.addColumnd(coldef)
 ```
-#### Alter Cell
+#### Alter a Cell
 If you want to alter the data of existing cell you can use the `setCell()` function. The arguments you need to provided are  in the following order: column(name or index), row(index), value
 Like in most cases you choose wether you want to use the column name or it's index to define the target cell.
 As input values there are only integers, doubles, string, dates and times supported so far.
