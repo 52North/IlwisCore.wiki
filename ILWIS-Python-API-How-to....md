@@ -10,6 +10,7 @@ How to...
            * [Reproject FeatureCoverages](https://github.com/52North/IlwisCore/wiki/Python-API-Reproject-Feature-Coverage)
       * [RasterCoverages](https://github.com/52North/IlwisCore/wiki/Python-API-Raster-Operations)
            * [Reproject RasterCoverages](https://github.com/52North/IlwisCore/wiki/Python-API-Reproject-Raster-Coverages)
+           * [Clip a Raster](https://github.com/52North/IlwisCore/wiki/Python-API-Clip-a-Raster)
       * [Tables](https://github.com/52North/IlwisCore/wiki/Python-API-Tables)
 * handle Geometries
       * [Spatial Reference Systems](https://github.com/52North/IlwisCore/wiki/Python-API-Spatial-Reference-Systems)
