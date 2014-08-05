@@ -1,4 +1,5 @@
-In some cases you might have a big map but only want to focus on a certain part or several parts of it. The method that makes this possible in the Python API of IlwisObjects is called `.select()`. You can either pass it a `Geometry` object or direclty give it a WKT string, that defines your wanted geometry.
+In some cases you might have a big map but only want to focus on a certain part or several parts of it. The method that makes this possible in the Python API of IlwisObjects is called `.select()`. You can either pass it a `Geometry` object or directly give it a WKT string, which defines your wanted geometry.
+
 As output the method will give you a new `RasterCoverage` for further processing.
 
 ```python
