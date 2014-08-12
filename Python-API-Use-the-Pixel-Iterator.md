@@ -51,10 +51,9 @@ subbox = gr.envelope2Box(subenv)
 If the area you want to access isn't best fit with a rectangular shape you can also use a custom geometry to define the iterator's range. You can get more information about geometries in [this part of the wiki](https://github.com/52North/IlwisCore/wiki/ILWIS-Python-API-Tutorial#geometry).
 ```python
 rc = RasterCoverage("n000302.mpr")
-
 #create a geometry from WKT
 geom = Geometry("Polygon((495209 80832,927209 -999367, 1887209 -1282307,2184809 311232,495209 80832))", rc.coordinateSystem())
-
+it = PixelIterator(rc, geom)
 ```
 
 ### Position of the Iterator
