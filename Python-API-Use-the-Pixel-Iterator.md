@@ -27,7 +27,35 @@ while(itBegin != itEnd):
      print(next(itBegin))
 ```
 #### Iterate over parts of a Raster Coverage
+In a lot of cases you will only want to access data in a certain part of your whole `RasterCoverage`. For example you have only a small area in a huge map that you want to analyze closer, but don't want to clip the raster to especially that area. For these cases the constructors of the `PixelIterator` give you two options:
 
+##### Using a custom Box or Envelope
+You can create your own Box that defines the range of the `PixelIterator`. You can simply do it by giving the Box constructor two Pixels, the start (upper left corner) and the end (lower right corner).
+```python
+rc = RasterCoverage("n000302.mpr")
+# will create a box with the size (301, 301, 1)
+box = Box(Pixel(200,0,1), Pixel(500, 300, 1))
+it = PixelIterator(rc, bo)
+```
+If you don't know the exact pixels but know the coordinates you can instead create a new envelope, which is the same as a box, but with coordinates and then turn this envelope into a box with the help of the coverage's georeference.
+```python
+#get the georeference
+gr = rc.geoReference()
+#create an envelope
+subenv = Envelope(Coordinate(-1e+06, -1e+06), Coordinate(1e+06, 1e+06))
+#turn the envelope into a box
+subbox = gr.envelope2Box(subenv)
+```
+
+#### Using a Geometry
+If the area you want to access isn't best fit with a rectangular shape you can also use a custom geometry to define the iterator's range. You can get more information about geometries in [this part of the wiki](https://github.com/52North/IlwisCore/wiki/ILWIS-Python-API-Tutorial#geometry).
+```python
+rc = RasterCoverage("n000302.mpr")
+
+#create a geometry from WKT
+geom = Geometry("Polygon((495209 80832,927209 -999367, 1887209 -1282307,2184809 311232,495209 80832))", rc.coordinateSystem())
+
+```
 
 ### Position of the Iterator
 Is is important to know, that not every operation used on the `PixelIterator` changes its position. Sometimes this can become confusing, for this reason you can always ask for the linear position by calling the python native `int()` on the iterator or you can ask for the pixel it is at the moment by calling `.position()`.
