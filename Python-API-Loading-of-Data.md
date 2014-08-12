@@ -15,7 +15,7 @@ The example above shows that, once you have set the directory, you can just crea
 This way you have easily created a new object you can use for further processing.
 
 If you want to know to which location you have set your working catalog at the moment you can call `Engine.getLocation()` and it will return you a string which tells you the catalog's location.
-And if you want to know which items IlwisObjects recognized in your directory you can call `Engine.catalogItems()` and you will get an ordered tuple of all the files IlwisObjects could find your working directory.
+If you want to know which items IlwisObjects recognized in your directory you can call `Engine.catalogItems()` and you will get an ordered tuple of all the files IlwisObjects could find your working directory.
 ```python
 print(Engine.getLocation())
 # will print "file:///D:/<working>/<directory>/"
