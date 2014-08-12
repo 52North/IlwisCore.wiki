@@ -47,7 +47,7 @@ subenv = Envelope(Coordinate(-1e+06, -1e+06), Coordinate(1e+06, 1e+06))
 subbox = gr.envelope2Box(subenv)
 ```
 
-#### Using a Geometry
+##### Using a Geometry
 If the area you want to access isn't best fit with a rectangular shape you can also use a custom geometry to define the iterator's range. You can get more information about geometries in [this part of the wiki](https://github.com/52North/IlwisCore/wiki/ILWIS-Python-API-Tutorial#geometry).
 ```python
 rc = RasterCoverage("n000302.mpr")
@@ -56,5 +56,19 @@ geom = Geometry("Polygon((495209 80832,927209 -999367, 1887209 -1282307,2184809 
 it = PixelIterator(rc, geom)
 ```
 
-### Position of the Iterator
-Is is important to know, that not every operation used on the `PixelIterator` changes its position. Sometimes this can become confusing, for this reason you can always ask for the linear position by calling the python native `int()` on the iterator or you can ask for the pixel it is at the moment by calling `.position()`.
+### Basic Operations
+You can find an overview of the basic operations you can use in [this part of the wiki] (https://github.com/52North/IlwisCore/wiki/ILWIS-Python-API-Tutorial#basic-operations).
+
+### Flow
+By default, the `PixelIterator` first iterates over all pixerls in x direction. Once it as reached the end of a line it goes a step further in the y direction. When it has reached the end of the iterators box like this it changes the z direction, if possible.
+You can check for the switched columns, line or layers with the help of the functions `.xChanged()`, `.yChanged()` and `.zChanged()`, which will always return either true or false.
+
+To make iterators more customizable IlwisObjects also offers you the possibility to switch the flow of the iterator. So instead of first going into the x direction you could go into the y or z direction. All possible flows are: XYZ, YXZ, XZY, YZX, ZXY, ZYX. Theses are all available in an enumeration, so you have to put `Flaw.` in front of them.
+You can simply change the iterator's flow by calling `.setFlow()` on it and then choosing from the available flows like:
+```python
+rc = RasterCoverage("n000302.mpr")
+
+it = iter(rc)
+# change the flow
+it.setFlow(Flow.fYXZ)
+```
