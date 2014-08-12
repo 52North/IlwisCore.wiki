@@ -1,7 +1,7 @@
 In IlwisObjects the `PixelIterator` is an important tool for accessing and modifying data from a `RasterCoverage`. There are several ways to use it and the more you know, the easier it will be for you to process your data.
 
 ### What is an iterator?
-Iterators can be thought of as pointers. They always point to one and only one specific member of a collection. That means, the iterator always has an exact position. This position is within the range of the size of the collection. If it gets to the end of the collection it will automatically stop.
+Iterators can be thought of as pointers. They always point to one and only one specific member of a collection. That means, the iterator always has an exact position. This position is within the range of the size of the collection. If it gets to the end of the collection it will automatically stop. The `PixelIterator` in IlwisObjects has an own bounding box, which has to be in range of the collection but can be smaller, so that it just represents a part of the values.
 Between the start and end it can move freely forwards or backwards. By default it always moves to the next member of the collection but it can as well skip members and jump straight to any member contained within its range.
 
 ### Creating a Pixel Iterator
