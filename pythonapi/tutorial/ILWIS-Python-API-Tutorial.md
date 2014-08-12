@@ -340,7 +340,7 @@ raster.store()
 
 #### PixelIterator
 The `PixelIterator` is a really important part of IlwisObjects. Nearly every time you modify the data of a `RasterCoverage` the iterator is used.
-You can simply creat it by calling the native Python function `iter()` and give it an existing coverage as parameter. The iterator you get back is automatically connected to all the values fo the raster and has a size according to the size of the raster.
+You can simply create it by calling the native Python function `iter()` and give it an existing coverage as parameter. The iterator you get back is automatically connected to all the values fo the raster and has a size according to the size of the raster.
 ```python
 rc = ilwis.RasterCoverage("n000302.mpr")
 #get the iterator
@@ -390,6 +390,8 @@ itEnd = rc.end()
 while(itBegin != itEnd):
      print(next(itBegin))
 ```
+
+You can find more on the `PixelIterator` in [this part of the wiki](https://github.com/52North/IlwisCore/wiki/Python-API-Use-the-Pixel-Iterator).
 
 ##### Envelope, Coordinate, Pixel (PixelD), Size
 
