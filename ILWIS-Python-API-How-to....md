@@ -11,6 +11,7 @@ How to...
       * [RasterCoverages](https://github.com/52North/IlwisCore/wiki/Python-API-Raster-Operations)
            * [Reproject RasterCoverages](https://github.com/52North/IlwisCore/wiki/Python-API-Reproject-Raster-Coverages)
            * [Clip a Raster](https://github.com/52North/IlwisCore/wiki/Python-API-Clip-a-Raster)
+           * [Use the Pixel Iterator](https://github.com/52North/IlwisCore/wiki/Python-API-Use-the-Pixel-Iterator)
       * [Tables](https://github.com/52North/IlwisCore/wiki/Python-API-Tables)
 * handle Geometries
       * [Spatial Reference Systems](https://github.com/52North/IlwisCore/wiki/Python-API-Spatial-Reference-Systems)
