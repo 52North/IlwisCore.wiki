@@ -9,7 +9,7 @@ The core/backend of the new ILWIS Objects is a general purpose GIS library writt
 
 1.  **ILWIS Objects Python extension**
     1. Download the **ILWISObjects-alpha6-forPython3.3-32bit.exe** from https://github.com/52North/IlwisCore/releases/tag/v1.0-alpha6
-    2. Follow the **ILWIS Objects install wizard**, you will be asked to select the Python 3.3.3 installation directory, to configure the extension. This folder is different than the folder where ILWIS Objects is installed.
+    2. Follow the **ILWIS Objects install wizard**, you will be asked to select the Python 3.3.5 installation directory, to configure the extension. This folder is different than the folder where ILWIS Objects is installed.
 
 1. **ILWISObjects-HelloWorld.zip**   
 Download from https://github.com/52North/IlwisCore/releases/tag/v1.0-alpha6
