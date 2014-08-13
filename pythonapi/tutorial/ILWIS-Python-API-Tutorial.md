@@ -831,6 +831,7 @@ PixelD(1.2, 1.0, 4.7) in sz #true
 ```
 
 #### Box and Envelope
+Boxes and envelopes in IlwisObjects always define a certain area. They are in general in a rectangular shape and cover the pixels that are between there defined corners. <br>
 A box and an envelope only differ in the fact, that a box is always working with [Pixels](#pixel), while the envelope always uses [Coordinates](#coordinate). The methods they use are totally identical, you only have to take care about the input, which has to be according to its type a pixel or a coordinate.
 
 You construct a box or envelope by passing it a value for the upper left corner (the start) and for the lower right corner(the end). But you can also create either of them from a WKT string or a [Size](#size). Note that the an envelope needs a SizeD, so it needs to have doubles as values.
