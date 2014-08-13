@@ -761,9 +761,9 @@ pix.setX(34)
 pix.setY(42)
 pix.setZ(5)
 # get
-pix.x()
-pix.y()
-pix.z()
+pix.x
+pix.y
+pix.z
 ```
 You can check if the pixel has a z value (`.is3D()`) and compare it to another pixel.
 ```python
@@ -781,10 +781,53 @@ pix1 != pix2 #true
 As you probably can guess, they are the IwlisObjects Python API way of representing coordinates.
 They are very similar to Pixels, can also be set with x, y and z values or just x and y , but always consist of dooubles as values.
 ```python
-cXY = Coordinate(-1871900.47, 1874237.55)
-cXYZ = Coordinate(-1871900.47, 1874237.55, 2)
+cXY = ilwis.Coordinate(-1871900.47, 1874237.55)
+cXYZ = ilwis.Coordinate(-1871900.47, 1874237.55, 2)
 ```
-The rest of the methods are exactly like the ones from the [Pixels](#pixel)
+The rest of the methods are exactly like the ones from the [Pixel](#pixel)
 
+#### Size
+A size object is used quite often, acutally every time you want to know the size of e.g. a `RasterCoverage`. It can, as well, either be initialized with integer or double values. Is has an x, y and z component, of which the z component is by default set to 1, so you don't necessarily have to set it.
+```python
+sz = ilwis.Size(400, 792) # will be Size(400, 792, 1)
+sz = ilwis.Size(400, 792, 10)
+
+szD = ilwis.SizeD(200.56, 233.91)
+szD = ilwis.SizeD(200.56, 233.91, 2.6)
+```
+Yoo can also get and set the separate size components or get its linear size (x*y*z):
+```python
+sz = ilwis.Size(0, 0, 0)
+#set
+sz.setXsize(230)
+sz.setYsize(453)
+sz.setZsize(12)
+
+#get
+sz.xsize #430
+sz.ysize #453
+sz.zsize #12
+sz.linearsize() #1250280
+```
+You can also add, substract or compare two sizes. You can also multiply it with any double value.
+```python
+sz = Size(2, 4, 5)
+sz += Size(4, 4, 0)
+
+sz == Size(8, 12, 10) #true
+sz != Size(8, 12, 10) #false
+
+sz -= Size(1, 1, 0)
+sz == Size(7, 11, 10) #true
+sz *= 2 #Size(14, 22, 20)
+sz *= 1.5 #Size(21, 33, 30)
+```
+You can also check if a certain Pixel is contained within the size.
+```python
+sz = Size(2, 4, 5)
+Pixel(1, 1, 1) in sz #true
+Pixel(5, 5, 5) in sz #false
+PixelD(1.2, 1.0, 4.7) in sz #true
+```
 
 ### Footnotes 
