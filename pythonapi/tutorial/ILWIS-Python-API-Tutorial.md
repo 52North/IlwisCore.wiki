@@ -740,4 +740,51 @@ A very simple kind of domain is a `Text Domain`. It simply allows strings as val
 ```python
 txt = ilwis.TextDomain()
 ```
+
+### Utilities
+There are several objects that occur quite often and in almost every other class, here is an overview of the most important:
+
+#### Pixel
+As the name suggests it is an object that represents a pixel. Pixel objects can either be created with integer numbers or doubles. In both cases you can either declare it by giving it an x, y and z value or just the x and y values.
+```python
+pix = ilwis.Pixel(3,1,0)
+pixXY = ilwis.Pixel(3,1)
+
+pixD = ilwis.PixelD(0.54, 6.89, 1.2)
+pixDXY = ilwis.PixelD(0.54, 6.89)
+```
+You can get, as well as set its x, y and z values with separate methods.
+```python
+pix = ilwis.Pixel(0,0,0)
+# set
+pix.setX(34)
+pix.setY(42)
+pix.setZ(5)
+# get
+pix.x()
+pix.y()
+pix.z()
+```
+You can check if the pixel has a z value (`.is3D()`) and compare it to another pixel.
+```python
+pix1 = ilwis.Pixel(3,1)
+pix2 = ilwis.Pixel(13,41,7)
+
+pix1.is3D() #false
+pix2.is3D() #true
+
+pix1 == pix2 #false
+pix1 != pix2 #true
+```
+
+#### Coordinates
+As you probably can guess, they are the IwlisObjects Python API way of representing coordinates.
+They are very similar to Pixels, can also be set with x, y and z values or just x and y , but always consist of dooubles as values.
+```python
+cXY = Coordinate(-1871900.47, 1874237.55)
+cXYZ = Coordinate(-1871900.47, 1874237.55, 2)
+```
+The rest of the methods are exactly like the ones from the [Pixels](#pixels)
+
+
 ### Footnotes 
