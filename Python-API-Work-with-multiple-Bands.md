@@ -23,6 +23,7 @@ march = rc.band(2)
 #### Add new bands
 Adding new bands is almost as simple as accessing bands, all you need is the method `.addBand()`. Next you need to know which index the new band will have. It should be according to the once that are already in the raster and thus be in sync with the index domain that is set. If you create a completely new raster you can of course choose your own index domain and indexes. <br>
 Besides the index you also need a `PixelIterator` that you can pass to the addBand() function. It should include all the data you want to add and be set to the beginning of its box. If the iterator is already at the end it won't be able to add the data.
+Example for adding to an existing coverage:
 ```python
 #loading RasterCoverage with 12 bands (one for every month)
 rc = RasterCoverage("average_monthly_temperature.mpl")
@@ -32,4 +33,23 @@ may = rc.band(4)
 rcapril = RasterCoverage("average_monthly_temperature_april_1.mpr")
 # add the may data as second band to the april coverage
 rcapril.addBand(1, may)
+```
+Example for making a new coverage with time domain:
+```python
+#loading RasterCoverage with 12 bands (one for every month)
+rc = RasterCoverage("average_monthly_temperature.mpl")
+#get the band of may
+may = rc.band(4
+
+#make a new time interval and time domain
+interval = TimeInterval(date(2012, 1, 1), date(2012, 12, 31))
+timeDom = TimeDomain(interval)
+
+# create a new and empty RasterCoverage
+newRc = RasterCoverage()
+# set the index domain of the coverage to the timedomain
+newRc.indexDomain(timeDom)
+
+# add a new Band with date in may and the data from may
+newRc.addBand(date(2012, 5, 9), may)
 ```
