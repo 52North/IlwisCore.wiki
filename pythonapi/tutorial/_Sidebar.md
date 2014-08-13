@@ -24,3 +24,8 @@
   1. [Time Domains](#time-domains)
   1. [Color Domains](#color-domains)
   1. [Text Domains](#text-domains)
+1. [Utilities](#utilities)  
+  1. [Pixel](#pixel)
+  1. [Coordinate](#coordinate)
+  1. [Size](#size)
+  1. [Box and Envelope](#box-and-envelope)
