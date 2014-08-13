@@ -187,12 +187,27 @@ or from a file:
 ```python
 cs3 = ilwis.CoordinateSystem("countries.csy")
 ```   
-Until now CoordinateSystem objects themselves can only do simple comparisons like:   
+CoordinateSystem objects themselves can do simple comparisons like:   
 ```python
 cs1 == cs2
 cs2 != cs3
 ```
-But CoordinateSystems are used in Coverages, Geometries and Georeferences.
+CoordinateSystems can also give you the WKT or proj4 definition of the system in a string.
+```python
+cs1.toWKT()
+cs2.toProj4()
+```
+They also have several function for Envelopes. For example you can get and set the envelope of the coordinate system or even transform an envelope to another coordinate system.
+```python
+#set the envlope of cs2 to the same as the envlope of cs1
+cs2.setEnvelope(cs1.envelope())
+
+#transform the envelope of cs3 to be in the cs2 system
+env = cs3.convertEnvelope(cs2, cs3.envelope())
+``` 
+You can do the same transformation for a single Coordinate with `coord2coord`. Instead of passing a whole Envelope, just pass a single coordinate as second parameter.
+
+CoordinateSystems are used in Coverages, Geometries and Georeferences.
 
 ### FeatureCoverage
 A FeatureCoverage is a collection of features. Each Feature has one or more geometries and attributes. Commonly there is one Geometry per Feature; but multiple Geometries per Feature are supported, allowing e.g. for time-series. The Geometry can be set with the `setGeometry()` function, and accessed by the `geometry()` function. For defining a Feature with multiple geometries, use the optional `index` parameter of those functions.
