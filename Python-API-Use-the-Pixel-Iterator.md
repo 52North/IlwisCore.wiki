@@ -48,7 +48,7 @@ subbox = gr.envelope2Box(subenv)
 ```
 
 ##### Using a Geometry
-If the area you want to access isn't best fit with a rectangular shape you can also use a custom geometry to define the iterator's range. You can get more information about geometries in [this part of the wiki](https://github.com/52North/IlwisCore/wiki/ILWIS-Python-API-Tutorial#geometry).
+If the area you want to access is defined by a certain geometry, you can just pass it to the constructor as well. IlwisObjects will then create a box, which approximates the geometry best. You can get more information about geometries in [this part of the wiki](https://github.com/52North/IlwisCore/wiki/ILWIS-Python-API-Tutorial#geometry).
 ```python
 rc = RasterCoverage("n000302.mpr")
 #create a geometry from WKT
