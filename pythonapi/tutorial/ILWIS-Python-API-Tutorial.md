@@ -777,14 +777,14 @@ pix1 == pix2 #false
 pix1 != pix2 #true
 ```
 
-#### Coordinates
+#### Coordinate
 As you probably can guess, they are the IwlisObjects Python API way of representing coordinates.
 They are very similar to Pixels, can also be set with x, y and z values or just x and y , but always consist of dooubles as values.
 ```python
 cXY = Coordinate(-1871900.47, 1874237.55)
 cXYZ = Coordinate(-1871900.47, 1874237.55, 2)
 ```
-The rest of the methods are exactly like the ones from the [Pixels](#pixels)
+The rest of the methods are exactly like the ones from the [Pixels](#pixel)
 
 
 ### Footnotes 
