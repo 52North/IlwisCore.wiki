@@ -68,9 +68,7 @@ Now we've got all that is necessary to create a new `GeoReference`, all that is 
 For that we need to create a string in the form of: "code=georef:type=corners,csy=epsg:2050,envelope=-4.48539e+06 -4.57006e+06 5.11477e+06 4.39656e+06,gridsize=1201 1122,name=grf1"
 You can freely choose the name of the GeoReference. To get the corners of the new envelope we can simply call it with the native python function `str()`. As the x and y size of the new box are actually integers, they also have to get turned into strings with the `str()` function.
 ```python
-newGeoRefStr = ("code=georef:type=corners,csy=epsg:2050,envelope=" +
-            str(targetEnv) + ",gridsize=" + str(sz.xsize) + " " + str(sz.ysize) +
-            ",name=grf1")
+newGeoRefStr = ("code=georef:type=corners,csy=epsg:2050,envelope=" + str(targetEnv) + ",gridsize=" + str(sz.xsize) + " " + str(sz.ysize) + ",name=grf1")
 
 targetGeoRef = GeoReference(newGeoRefStr)
 ```
