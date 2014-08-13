@@ -830,4 +830,40 @@ Pixel(5, 5, 5) in sz #false
 PixelD(1.2, 1.0, 4.7) in sz #true
 ```
 
+#### Box and Envelope
+A box and an envelope only differ in the fact, that a box is always working with [Pixels](#pixel), while the envelope always uses [Coordinates](#coordinate). The methods they use are totally identical, you only have to take care about the input, which has to be according to its type a pixel or a coordinate.
+
+You construct a box or envelope by passing it a value for the upper left corner (the start) and for the lower right corner(the end). But you can also create either of them from a WKT string or a [Size](#size). Note that the an envelope needs a SizeD, so it needs to have doubles as values.
+```python
+bo = Box(Pixel(3, 4, 5), Pixel(4, 5, 6, ))
+bo = Box("POLYGON(3.6111119 4.7 5.9,4.7 5.8 6.9)")
+bo = Box(b.size())
+
+env = Envelope(Coordinate(3.6111119, 4.7, 5.9), Coordinate(4.7, 5.8, 6.9))
+env = Envelope("POLYGON(3.6111119 4.7 5.9,4.7 5.8 6.9)")
+env = Envelope(env.size())
+```
+You can get the minimum and the maximum corner of a box/envelope and also their size.
+```python
+bo.minCorner() #Pixel(3,4,5)
+bo.maxCorner() #Pixel(4,5,6)
+bo.size()
+
+env.minCorner() #Coordinate(3.6111119, 4.7, 5.9)
+env.maxCorner() #Coordinate(4.7, 5.8, 6.9)
+env.size()
+```
+You can check if a Pixel/Coordinate is contained within a Box/Envelope and also if another Box/Envelope is contained in it.
+```python
+bo = Box(Pixel(0,0,0), Pixel(10, 10, 1))
+Pixel(2, 4, 0) in bo #true
+Pixel(34, 21, 4) in bo #false
+subBox = Box(Pixel(3,4,0), Pixel(8, 7, 1))
+subBox in bo #true
+```
+It is also possible to compare boxes with each other and envelopes with each other.
+```python
+bo == subBox #false
+bo != subBox #true
+``` 
 ### Footnotes 
