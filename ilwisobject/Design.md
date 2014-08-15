@@ -15,7 +15,7 @@ data-sources ilwis has ‘seen’ are registered
     * [Resources](https://github.com/52North/IlwisCore/wiki/resource) are references to data-sources that can be represented as Ilwis-objects
 * Accessing data
     * The [PixelIterator](https://github.com/52North/IlwisCore/wiki/pixeliterator)
-    * The FeatureIterator
+    * The [[FeatureIterator]]
     * Accessing vertices of geometries through the [VertextIterator](https://github.com/52North/IlwisCore/wiki/vertextiterator)
     * A [feature](https://github.com/52North/IlwisCore/wiki/Feature(s)) represents a spatial 'thing'.
 
