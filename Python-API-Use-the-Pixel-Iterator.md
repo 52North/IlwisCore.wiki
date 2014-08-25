@@ -63,7 +63,7 @@ You can find an overview of the basic operations you can use in [this part of th
 By default, the `PixelIterator` first iterates over all pixerls in x direction. Once it as reached the end of a line it goes a step further in the y direction. When it has reached the end of the iterators box like this it changes the z direction, if possible.
 You can check for the switched columns, line or layers with the help of the functions `.xChanged()`, `.yChanged()` and `.zChanged()`, which will always return either true or false.
 
-To make iterators more customizable IlwisObjects also offers you the possibility to switch the flow of the iterator. So instead of first going into the x direction you could go into the y or z direction. All possible flows are: XYZ, YXZ, XZY, YZX, ZXY, ZYX. Theses are all available in an enumeration, so you have to put `Flaw.` in front of them.
+To make iterators more customizable IlwisObjects also offers you the possibility to switch the flow of the iterator. So instead of first going into the x direction you could go into the y or z direction. All possible flows are: XYZ, YXZ, ZXY. Theses are all available in an enumeration, so you have to put `Flaw.` in front of them.
 You can simply change the iterator's flow by calling `.setFlow()` on it and then choosing from the available flows like:
 ```python
 rc = RasterCoverage("n000302.mpr")
