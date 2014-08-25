@@ -20,7 +20,7 @@ rcReproj.store()
 ```
 
 ### Step by Step
-What we actually need to do to resample a `RasterCoverage` is call the resample operation with the help of `Engine.do()`. Resample is a bit more flexible as reproject as it can change pixelsizes and sizes of rasters
+What we actually need to do to resample a `RasterCoverage` is call the resample operation with the help of `Engine.do()`. Resample is a bit more flexible as reproject as it can change pixelsizes and sizes of rasters.
 But what do we need for the resample operation to work?
 
 |What we need|How we get it|
