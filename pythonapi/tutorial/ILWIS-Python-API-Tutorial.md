@@ -362,8 +362,9 @@ rc = ilwis.RasterCoverage("n000302.mpr")
 rcIter = iter(rc)
 ```
 ##### Basic Operations
-Like every iterator the `PixelIterator` can be moved over the  the `RasterCoverage` by simply adding integer values. You can also move it with Python's `next()` function, this will move the iterator one step forward an return the value at which it was before it moved. 
-Another way to get the value from the momentary position is to use the `float()` function. If you use the `int()` function you will get back the linear position of the iterator and if you use `.position()` you will also get the position but split up in x, y and z.
+Like every iterator the `PixelIterator` can be moved over the  the `RasterCoverage` by simply adding integer values. You can also move it with Python's `next()` function, this will move the iterator one step forward an return the value at which it was before it moved.<br>
+Another way to get the value from the momentary position is to use the `float()` function. If you use the `int()` function you will get back the linear position of the iterator and if you use `.position()` you will also get the position but split up in x, y and z.<br>
+If you want to move the PixelIterator to a specific pixel you can use `[]` and pass it the pixel you want it to move to.
 ```python
 rcIter.position() #start position is pixel(0,0,0)
 int(rcIter) #start linear position is 0
@@ -376,6 +377,9 @@ float(rcIter)
 
 #get the value and move the iterator one forward
 next(rcIter)
+
+#move iterator to pixel at (324, 124, 0)
+rcIter[Pixel(345, 124, 0)]
 ```
 There is one more way to get the value of a certain pixel and that is with help of the `[]` operator. Just give it the linear position at which the pixel is and it will give you back its value. But you can also use this operator to set a pixel to a new value, by simply using `=` and then assigning the new value.
 ```python
