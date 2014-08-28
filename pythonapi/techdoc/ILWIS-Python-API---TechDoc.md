@@ -186,13 +186,13 @@ A wrapper class consists of a header and a cpp file. The following step by step 
 #### Writing tests
 It is recommended that you ensure correct functionality for all (new) features of the Python API by adding an new test-case (`def test_<selfExplaningName>(self):`) or even a new test-class (`class Test<IlwisClassName>(ut.TestCase):` to the `test.py`. The test framework automatically detects new tests and executes them, see [Python documentation](http://docs.python.org/3.4/library/unittest.html) for more explanation.
 
-#### Debugging
+### Debugging
 It is possible to debug ILWIS due to a convenient feature of the QT Creator, which lets you attach its debugger to another running process.<br>
 First you have to set a breakpoint in the Python IDE of your choice and start the debugging like usually. Once you have reached the breakpoint you have to switch to the Qt Creator, here you also need to set the breakpoints to the places in the code you want to investigate. To connect the debugger to the running Python process you need to do the following in the QT Creator menu bar:<br>
 _Debug >> Start Debugging >> Start Remote Debug Server Attached to Process_<br>
 You will now see a list of running processes. Now you have to look for _python.exe_. Select it and click _Attach to Process_. Now the debugger is starting, once it is ready you have to press F5 to make it listen to the Python process. In your Python IDE you can now step through the code an whenever it encouters a place where you have set a breakpoint in the QT Creator it will switch there.
 
-In general the debugging works quite well. One common mistake is to forget to stop the debugger of the IDE, because it doens't stop automatically once you stop it in the QT Creator, this only works the other way around, once you stop the debugging in the Python IDE the QT Creator stops as well.<br>
+In general the debugging works quite well. One common mistake is to forget to stop the debugger of the IDE, because it doesn't stop automatically once you stop it in the QT Creator, this only works the other way around, once you stop the debugging in the Python IDE the QT Creator stops as well.<br>
 Occasionally it might happen that the debugger crashes. In this case you have to abort the debugging in the QT Creator before you can go on. You do this in the menu bar with _Debug >> Abort Debugging_
 
 ### Footnotes
