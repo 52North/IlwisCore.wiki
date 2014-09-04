@@ -76,7 +76,7 @@ In this chapter we discuss the actual design of the Python API, as well as some 
 
 The Python API is made using SWIG to wrap the ILWIS C++ headers, and this way generating a library usable by Python code as an extension (module). It is however not as easy as it looks to wrap the ILWIS header files with SWIG. Because Python on Windows is compiled using MSVC++ (Microsoft Visual Studio) and ILWIS is compiled using gcc of MinGW for multi-platform purposes. This creates an interesting problem with headers during the SWIG compilation: The generated wrapper code tries to include Python (MSVC-)headers first, which causes gcc to fail on finding some of the required declaration for Qt implementations. The solution was to create separate C++ headers that brake down the ILWIS C++ API and the Python API C API to standard C++, which is supported by both sides: Python and ILWIS(Qt). More detailed information about these decisions can be found in [[ILWIS-Python-API---Requirements]].
 
-[SWIG Toolchain(C++ - Python)](/52North/IlwisCore/wiki/pythonapi/techdoc/SWIG-Toolchain(C++_-_Python).png)"
+[SWIG Toolchain(C++ - Python)](/52North/IlwisCore/wiki/pythonapi/techdoc/SWIG-Toolchain(C++_-_Python).png)
 *The essence of the source tree of the Python API. Blue is python, green is Qt gray is standard C++ only. Source: SWIG-Toolchain(C++_-_Python).vsd on Google Drive.*
 
 #### ILWIS side wrappers
