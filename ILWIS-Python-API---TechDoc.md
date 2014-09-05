@@ -16,7 +16,9 @@ In the following paragraphs we will go over the set-up and configuration of the 
 
 ILWIS Objects is created in QtCreator because of its multi-platform advantage over MS Visual Studio, this however means that in order to run and compile ILWIS Objects you need a Qt installation. And of course the ILWIS Objects project has to be configured correctly within Qt this however will be done in another chapter.
 
-We have to install [QtCreator](http://qt-project.org/downloads#qt-creator). It is recommended to install all packages, this avoids the risk of missing a vital package later on.
+For the moment we recommend to use [Qt 5.1.1 mingw48 version](https://download.qt-project.org/archive/qt/5.1/5.1.1/), of course you can use other versions but some errors may occur. Right now we are working on the code to make it compatible with new Qt 5.3.1. 
+
+in the Qt installation package a distribution of Qt Creator should be included. If this is not the case you will have to install Qt Creator seperately. It is recommended to install all packages, this avoids the risk of missing a vital package later on.
 
 Once installed we have to set up the ILWIS Objects projects within QtCreator:
 
