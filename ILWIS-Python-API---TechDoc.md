@@ -182,7 +182,7 @@ A wrapper class consists of a header and a cpp file. The following step by step 
 1. Copy the source and header file from the original to the pythonapi version. 
 1. Rename the source and header file. We adapted the following naming scheme to prevent debugger confusion: `pythonapi_<class>`. 
 1. If the new class is not derived from `pythonapi::IlwisObject`, the next thing to do is adding a private or protected member (preferably of type `std::unique_ptr<>` or `std::shared_ptr<>`) that points to the instance of the actual ILWIS class.
-1. Remove all the imports to non-standard C++ headers from the wrapper header and replace Qt and ILWIS types by their closest SWIG-able equivalent und by `PyObject*` and take care about the conversion in the source file.
+1. Remove all the imports to non-standard C++ headers from the wrapper header and replace Qt and ILWIS types by their closest SWIG-able equivalent and by `PyObject*` and take care about the conversion in the source file.
 1. Move the wrapper class into the `namespace pythonapi` in which you declare the class you are wrapping. 
 1. Afterwards you have to redirect the function calls to the correct ILWIS class, you can actually refer to those ILWIS classes, but it requires relative path imports. (it is recommended to study the code for examples)
 1. Last thing to do Is register the class in the SWIG interface file (`ilwisobjects.i`). Registering means sometimes only to add the two include statements, but can also mean more specific SWIG declarations (e.g. for Exceptions or template classes), see [SWIG interface file](#swig-interface-file-ilwisobjectsi) for more information.
