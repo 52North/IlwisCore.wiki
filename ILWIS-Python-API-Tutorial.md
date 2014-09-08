@@ -328,6 +328,8 @@ raster.pix2value(ilwis.Pixel(0,0))
 
 #### Georeference
 A georeference defines the relation between rows and columns in a raster map and XY-coordinates. The location of pixels in a raster map is thus defined by a georeference. It is advised that raster maps of the same area use the same georeference. A georeference uses a coordinate system which may contain projection information. Polygon, segment and point maps merely use a coordinate system.
+
+Every georeference has metadata like its name and size. Which can easily be accessed and altered by corresponding method calls
 ```python
 # check the georeference of the raster
 raster.geoReference().name()
@@ -339,9 +341,22 @@ georef.size().xsize
 637
 georef.size().ysize
 932
+```
+
+You can create a new georeference purely from scratch with a string. This string needs to contain certain key-value pairs. The keys, to which you need to provide a value are:
+* type
+* csy (coordinate system)
+* envelope (coordinates of uper left and lower right corner)
+* gridsize (x and y)
+* name
+```python
 # create a new georeference
 # the following georeference is for a 1800x1380 grid, and the provided lat/lon bounds are assigned to the corners of this grid
 georef = ilwis.GeoReference("code=georef:type=corners,csy=epsg:4326,envelope=32.991677775048 14.900003906339 47.991678557359 3.400003306568,gridsize=1800 1380,cornerofcorners=yes,name=ethnew")
+```
+
+After you have created a new georeference you can assign it to a raster by using `setGeoReference()`.
+```python
 # assign this new georeference to the raster
 # note that the gridsize of the georeference must match the gridsize of the raster, otherwise a new empty raster is created with the new gridsize
 raster.setGeoReference(georef)
