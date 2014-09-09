@@ -533,9 +533,6 @@ def createEmptyRaster(ULc, LRc, pixel_size, srs):
 
     # instance of raster
     raster = ilw.RasterCoverage() 
-     # prepare coordinate system
-    csys = ilw.CoordinateSystem("code=epsg:" + str(srs))
-    raster.setCoordinateSystem(csys) # assign coordinate system
     raster.setGeoReference(georef) # set size, and resolution of raster
     
     #set data definition
