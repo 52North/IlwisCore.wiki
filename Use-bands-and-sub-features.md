@@ -47,4 +47,21 @@ which will retrieve the subfeature for the first of march 2009. Adding sub featu
 
 It automatically adds the new feature as subfeature to feature1 with a geometry ( Geometry *). The geometry may be 0 if none is needed (yet).
 
-Attributes are a different matter. There are attributes on general coverage level and attributes on 
+Attributes are a different matter. There are attributes on general coverage level and attributes that are defined on the "sub" level. At coverage level we use 
+
+    featureCoverage->attributeDefinitionsRef().addColumn("sensorid", "count");
+
+to add attribute types. On sub level we use
+
+    auto *attrdef = new Ilwis::FeatureAttributeDefinition();
+    attrdef->addColumn("temperature", "value");
+    featureCoverage->attributeDefinitionsRef().featureAttributeDefinition(attrdef);
+
+note that the FeatureAttributeDefinition has to be added only once when creating the first attribute at sub level. You can always retrieve an existing one of the feature coverage by for example 
+
+    FeatureAttributeDefinition& defintion = featurecoverage->attributeDefinitionsRef().featureAttributeDefinitionRef();
+
+After this attribute values can retrieved by the overloaded () operator. for example
+
+    feature1["20090101"]("temperature", 26.5); // setting
+    double v = feature1["20090101"]("temperature").toDouble(); // getting
