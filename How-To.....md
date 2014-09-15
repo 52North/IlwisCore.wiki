@@ -6,4 +6,4 @@
 * [Iterate](https://github.com/52North/IlwisCore/wiki/FeatureIterator) over feature coverages
 * Iterate over [vertices](https://github.com/52North/IlwisCore/wiki/Using-the-VertexIterator)
 * Use [Domains](https://github.com/52North/IlwisCore/wiki/Use-Domains)
-* Index slicing
+* Use bands and sub features
