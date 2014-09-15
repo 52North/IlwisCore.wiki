@@ -63,5 +63,10 @@ note that the FeatureAttributeDefinition has to be added only once when creating
 
 After this attribute values can retrieved by the overloaded () operator. for example
 
-    feature1["20090101"]("temperature", 26.5); // setting
-    double v = feature1["20090101"]("temperature").toDouble(); // getting
+    feature1["20090101"]("temperature", 26.5); // setting sub feature attribute
+    double v = feature1["20090101"]("temperature").toDouble(); // getting sub feature attribute
+    feature1("sensorid",349); //  setting coverage level (constant over the subfeatures) attribute
+    int id = feature1("sensorid"); // getting coverage level attribute
+ 
+    
+     
