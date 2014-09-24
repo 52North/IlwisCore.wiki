@@ -6,7 +6,8 @@ The "Z" dimension must have a type, a unit to be properly defined. In ilwis term
     ITimeDomain dom;
     dom.prepare();
     dom->range(new Ilwis::TimeInterval("20090101", "20110101"));
-    std::vector<QString> times = {"20090101","20090131","20090602","20090703", "20100109","20110101"};
+    std::vector<QString> times = {"20090101","20090131","20090602", \
+                                  "20090703", "20100109","20110101"};
 
     raster->attributeDefinitionsRef().setSubDefinition(dom,times);
 
