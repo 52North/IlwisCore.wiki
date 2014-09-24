@@ -69,7 +69,8 @@ It automatically adds the new feature as subfeature to feature1 with a geometry.
 Attributes are a different matter. There are attributes on general coverage level and attributes that are defined on the _sub_ level. At coverage level we use 
 
 ```c++
-featureCoverage->attributeDefinitionsRef().addColumn("sensorid", "count");
+FeatureAttributeDefinition def = featureCoverage->attributeDefinitionsRef();
+def.addColumn("sensorid", "count");
 ```
 
 to add attribute types. On sub level we use
@@ -89,10 +90,17 @@ FeatureAttributeDefinition& defintion = featurecoverage->attributeDefinitionsRef
 After this attribute values can retrieved by the overloaded `()` operator. For example
 
 ```c++
-feature1["20090101"]("temperature", 26.5); // setting sub feature attribute
-double v = feature1["20090101"]("temperature").toDouble(); // getting sub feature attribute
-feature1("sensorid",349); //  setting coverage level (constant over the subfeatures) attribute
-int id = feature1("sensorid"); // getting coverage level attribute
+// setting sub feature attribute
+feature1["20090101"]("temperature", 26.5); 
+
+// getting sub feature attribute
+double v = feature1["20090101"]("temperature").toDouble(); 
+
+// setting coverage level (constant over the subfeatures) attribute
+feature1("sensorid",349); 
+
+// getting coverage level attribute
+int id = feature1("sensorid"); 
 ``` 
     
      
