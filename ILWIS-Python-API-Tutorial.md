@@ -144,21 +144,17 @@ record = table.record(4)
 
 This way you will get a Tuple of the whole data of a record.
 
-<table>
-<tbody>
-<tr class="odd">
-<td align="left">!</td>
-<td align="left">The record will contain the extra column `"feature_id"` when it is part of a `FeatureCoverage`</td>
-</tr>
-</tbody>
-</table>
+There are two ways of adding a new column to a table. One way looks like this:
 
-Adding a new column to the Table looks like this:
+```python
+table.addColumn(coldef)
+```
+Here you just pass in a new [ColumnDefinition](#columndefinition).
+And the second way is:
 
 ```python
 table.addColumn("newCol", "value")
 ```
-
 where the first argument defines the name and the second the DataType/Domain of the new column. The codes of the following internal standard Domains can already <sup>[a](#a_ref)</sup><sup>[b](#b_ref)</sup>be used for column definitions:
 
 CODE|DESCRIPTION
@@ -172,6 +168,15 @@ percentage|0.00% to 100.00% (step size 0.01)
 distance|0.00 to 1000000000.00 (step size 0.01)
 NDVI|-1.00 to 1.00 (step size 0.01)
 time| ISO 8601 compatible times
+
+<table>
+<tbody>
+<tr class="odd">
+<td align="left">!</td>
+<td align="left">Trying to add columns to a table that is retrieved from a `FeatureCoverage with `.attributeTable()` will provoke an error.</td>
+</tr>
+</tbody>
+</table>
 
 #### CoordinateSystem
 
