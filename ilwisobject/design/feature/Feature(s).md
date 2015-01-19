@@ -11,7 +11,7 @@ In the Ilwis-Objects terminology an ice berg tracked over time (assuming it does
 
 ![](./ilwisobject/design/feature/feature-model.png)
 
-A feature at a certain index is referred to as feature-node and is similar to a traditional elements of vector maps. Apart from geometries, features also have extensible set of other properties (the attributes) that depend on the nature of the feature and context in which it is used. Features are thus described by
+A feature at a certain index is referred to as sub feature and is similar to a traditional elements of vector maps. Apart from geometries, features also have extensible set of other properties (the attributes) that depend on the nature of the feature and context in which it is used. Features are thus described by
 
 * Per index entry a geometry ( which maybe an empty geometry, but at least one for the whole index)
 * Index dependent attributes
