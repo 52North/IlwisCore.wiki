@@ -1,4 +1,5 @@
-* The Ilwis-Objects
+*  The Framework
+*  The Ilwis-Objects
     * IlwisObject
     * RasterCoverage
     * [FeatureCoverage] (https://github.com/52North/IlwisCore/wiki/FeatureCoverages)
