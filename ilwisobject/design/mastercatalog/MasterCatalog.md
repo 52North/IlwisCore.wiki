@@ -96,3 +96,13 @@ Is Fine
 The MasterCatalog is a key concept in ILWIS NG so its contents must always be correct. But the MasterCatalog, just like IlwisObjects, doesn’t know anything about data-sources. To fill its content it relies on a mechanism that is very similar to the IlwisObject programmatic flow.  The location connector is selected based on the nature of the location. For example, file urls can be read by a location connector for gdal or Ilwis3 format files, while a location based on a OpenDap url can be read by the OpenDap connector. Once the connector is chosen it starts to read the content of its location and translates every data-source it finds in a Resource and adds these to the MasterCatalog. Catalogs are views on the MasterCatalog based on a query
 
 ![](./ilwisobject/design/mastercatalog/mastercatalog.png)
+
+In more detail
+
+1.  Context: We have an url that points to a collection of data(sources). This maybe a simple url to a local folder, GetCapabilities of WMS etc.. 
+1.    There are known two cases. Either the catalog is known with this location or it is a new location. In the first case(not in the diagram), it creates a catalog object and fills it with data as found earlier. This catalog is returned to the client.
+1.     In the second case: The MasterCatalog passes this url to the MasterFactory. The MasterCatalog doesn’t know what this url means but the MasterFactory has access to factories that might know what to do with this url.
+1.     The MasterFactory queries the known (catalog) factories if they have a connector that can handle this kind of url. If so the connector is created and added to the catalog. There is a difference here between IlwisObject and Catalogs. A Catalog may have more than one connector. This is relevant in cases that a location is served by more than one connector. Each connector is valid for a location and might produce additional results. For example. A local directory might be served by a GDAL (catalog) connector and a NetCDF (catalog) connector. The  gdal connector sees only files that can be handled by gdal, the netcdf connector sees only files that are netcdf files. The combination of these two (assuming that there are no further connectors relevant) fills the MasterCatalog (and subsequently the catalog) with (in this case) file based resources. The MasterCatalog has now a format independent view on the underlying data.
+ 
+Note that the filling of the MasterCatalog follows the pointer to the WorkingLocation(s). The WorkingLocation is a location that has now the focus of work (e.g. a working folder). The MasterCatalog will index those locations. So it will see only that which is necessary.
+
