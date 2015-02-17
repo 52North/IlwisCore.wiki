@@ -91,3 +91,8 @@ The "I" objects (e.g. IRasterCoverage, IGeoReference, ...) are safe to use as th
     IGeoReference grf(someResource);
 
 Is Fine
+
+###Contents of the mastercatalog
+The MasterCatalog is a key concept in ILWIS NG so its contents must always be correct. But the MasterCatalog, just like IlwisObjects, doesn’t know anything about data-sources. To fill its content it relies on a mechanism that is very similar to the IlwisObject programmatic flow.  The location connector is selected based on the nature of the location. For example, file urls can be read by a location connector for gdal or Ilwis3 format files, while a location based on a OpenDap url can be read by the OpenDap connector. Once the connector is chosen it starts to read the content of its location and translates every data-source it finds in a Resource and adds these to the MasterCatalog. Catalogs are views on the MasterCatalog based on a query
+
+![](./ilwisobject/design/mastercatalog/mastercatalog.png)
