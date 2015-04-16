@@ -831,13 +831,13 @@ You can also add, substract or compare two sizes. You can also multiply it with 
 sz = ilwis.Size(2, 4, 5)
 sz += ilwis.Size(4, 4, 0)
 
-sz == ilwis.Size(8, 12, 10) #true
-sz != ilwis.Size(8, 12, 10) #false
+sz == ilwis.Size(6, 8, 5) #true
+sz != ilwis.Size(6, 8, 5) #false
 
 sz -= ilwis.Size(1, 1, 0)
-sz == ilwis.Size(7, 11, 10) #true
-sz *= 2 #Size(14, 22, 20)
-sz *= 1.5 #Size(21, 33, 30)
+sz == ilwis.Size(5, 7, 5) #true
+sz *= 2 #Size(10, 14, 10)
+sz *= 1.5 #Size(15, 21, 15)
 ```
 You can also check if a certain Pixel is contained within the size.
 ```python
@@ -855,7 +855,7 @@ You construct a box or envelope by passing it a value for the upper left corner 
 ```python
 bo = ilwis.Box(ilwis.Pixel(3, 4, 5), ilwis.Pixel(4, 5, 6, ))
 bo = ilwis.Box("POLYGON(3.6111119 4.7 5.9,4.7 5.8 6.9)")
-bo = ilwis.Box(b.size())
+bo = ilwis.Box(bo.size())
 
 env = ilwis.Envelope(ilwis.Coordinate(3.6111119, 4.7, 5.9), ilwis.Coordinate(4.7, 5.8, 6.9))
 env = ilwis.Envelope("POLYGON(3.6111119 4.7 5.9,4.7 5.8 6.9)")
@@ -865,11 +865,11 @@ You can get the minimum and the maximum corner of a box/envelope and also their 
 ```python
 bo.minCorner() #Pixel(3,4,5)
 bo.maxCorner() #Pixel(4,5,6)
-bo.size()
+bo.size() #Size(2, 2, 2)
 
 env.minCorner() #Coordinate(3.6111119, 4.7, 5.9)
 env.maxCorner() #Coordinate(4.7, 5.8, 6.9)
-env.size()
+env.size() #Size(2.08889, 2.1, 2)
 ```
 You can check if a Pixel/Coordinate is contained within a Box/Envelope and also if another Box/Envelope is contained in it.
 ```python
