@@ -824,7 +824,7 @@ sz.setZsize(12)
 sz.xsize #430
 sz.ysize #453
 sz.zsize #12
-sz.linearsize() #1250280
+sz.linearSize() #1250280
 ```
 You can also add, substract or compare two sizes. You can also multiply it with any double value.
 ```python
