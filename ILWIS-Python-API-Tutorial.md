@@ -399,7 +399,7 @@ float(rcIter)
 next(rcIter)
 
 #move iterator to pixel at (324, 124, 0)
-rcIter[Pixel(345, 124, 0)]
+rcIter[ilwis.Pixel(345, 124, 0)]
 ```
 There is one more way to get the value of a certain pixel and that is with help of the `[]` operator. Just give it the linear position at which the pixel is and it will give you back its value. But you can also use this operator to set a pixel to a new value, by simply using `=` and then assigning the new value.
 ```python
@@ -816,7 +816,7 @@ sz = ilwis.Size(400, 792, 10)
 szD = ilwis.SizeD(200.56, 233.91)
 szD = ilwis.SizeD(200.56, 233.91, 2.6)
 ```
-Yoo can also get and set the separate size components or get its linear size (x*y*z):
+You can also get and set the separate size components or get its linear size (x*y*z):
 ```python
 sz = ilwis.Size(0, 0, 0)
 #set
@@ -832,23 +832,23 @@ sz.linearsize() #1250280
 ```
 You can also add, substract or compare two sizes. You can also multiply it with any double value.
 ```python
-sz = Size(2, 4, 5)
-sz += Size(4, 4, 0)
+sz = ilwis.Size(2, 4, 5)
+sz += ilwis.Size(4, 4, 0)
 
-sz == Size(8, 12, 10) #true
-sz != Size(8, 12, 10) #false
+sz == ilwis.Size(8, 12, 10) #true
+sz != ilwis.Size(8, 12, 10) #false
 
-sz -= Size(1, 1, 0)
-sz == Size(7, 11, 10) #true
+sz -= ilwis.Size(1, 1, 0)
+sz == ilwis.Size(7, 11, 10) #true
 sz *= 2 #Size(14, 22, 20)
 sz *= 1.5 #Size(21, 33, 30)
 ```
 You can also check if a certain Pixel is contained within the size.
 ```python
-sz = Size(2, 4, 5)
-Pixel(1, 1, 1) in sz #true
-Pixel(5, 5, 5) in sz #false
-PixelD(1.2, 1.0, 4.7) in sz #true
+sz = ilwis.Size(2, 4, 5)
+ilwis.Pixel(1, 1, 1) in sz #true
+ilwis.Pixel(5, 5, 5) in sz #false
+ilwis.PixelD(1.2, 1.0, 4.7) in sz #true
 ```
 
 #### Box and Envelope
@@ -857,13 +857,13 @@ A box and an envelope only differ in the fact, that a box is always working with
 
 You construct a box or envelope by passing it a value for the upper left corner (the start) and for the lower right corner(the end). But you can also create either of them from a WKT string or a [Size](#size). Note that the an envelope needs a SizeD, so it needs to have doubles as values.
 ```python
-bo = Box(Pixel(3, 4, 5), Pixel(4, 5, 6, ))
-bo = Box("POLYGON(3.6111119 4.7 5.9,4.7 5.8 6.9)")
-bo = Box(b.size())
+bo = ilwis.Box(ilwis.Pixel(3, 4, 5), ilwis.Pixel(4, 5, 6, ))
+bo = ilwis.Box("POLYGON(3.6111119 4.7 5.9,4.7 5.8 6.9)")
+bo = ilwis.Box(b.size())
 
-env = Envelope(Coordinate(3.6111119, 4.7, 5.9), Coordinate(4.7, 5.8, 6.9))
-env = Envelope("POLYGON(3.6111119 4.7 5.9,4.7 5.8 6.9)")
-env = Envelope(env.size())
+env = ilwis.Envelope(ilwis.Coordinate(3.6111119, 4.7, 5.9), ilwis.Coordinate(4.7, 5.8, 6.9))
+env = ilwis.Envelope("POLYGON(3.6111119 4.7 5.9,4.7 5.8 6.9)")
+env = ilwis.Envelope(env.size())
 ```
 You can get the minimum and the maximum corner of a box/envelope and also their size.
 ```python
@@ -877,10 +877,10 @@ env.size()
 ```
 You can check if a Pixel/Coordinate is contained within a Box/Envelope and also if another Box/Envelope is contained in it.
 ```python
-bo = Box(Pixel(0,0,0), Pixel(10, 10, 1))
-Pixel(2, 4, 0) in bo #true
-Pixel(34, 21, 4) in bo #false
-subBox = Box(Pixel(3,4,0), Pixel(8, 7, 1))
+bo = ilwis.Box(ilwis.Pixel(0,0,0), ilwis.Pixel(10, 10, 1))
+ilwis.Pixel(2, 4, 0) in bo #true
+ilwis.Pixel(34, 21, 4) in bo #false
+subBox = ilwis.Box(ilwis.Pixel(3,4,0), ilwis.Pixel(8, 7, 1))
 subBox in bo #true
 ```
 It is also possible to compare boxes with each other and envelopes with each other.
