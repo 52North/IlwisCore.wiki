@@ -69,7 +69,7 @@ fc.name("newName")
 fc.name()
 'newName'
 ```
-This new FeatureCoverage will stay an internal object until the input connector is set to an external resource by calling `python .setInputConnection` specifying the type of data (`"vectormap"`) and the connector to use (`"ilwis3"`):  
+This new FeatureCoverage will stay an internal object until the input connector is set to an external resource by calling `python .open` specifying the type of data (`"vectormap"`) and the connector to use (`"ilwis3"`):  
 ```python
 fc.isInternal()
 ```
@@ -77,16 +77,15 @@ fc.isInternal()
 True
 ```
 ```python
-fc.setInputConnection("file:///D:/<dir>/countries.mpa", "vectormap", "ilwis3")
+fc.open("file:///D:/<dir>/countries.mpa", "vectormap", "ilwis3")
 fc.isInternal()
 ```
 ```python
 False
 ```  
-If you intend to store an IlwisObject to an external resource you can setup the output connector in a similar way to prepare the .store() call:  
+If you intend to store an IlwisObject to an external resource you can setup the output connector in a similar way to prepare the .store(...) call:  
 ```python
-fc.setOutputConnection("file:///D:/<dir>/countries.shp", "ESRI Shapefile", "gdal")
-fc.store()
+fc.store("file:///D:/<dir>/countries.shp", "ESRI Shapefile", "gdal")
 ```  
 Depending on the connectors implementation the given URL can either point to a directory, a file or whatever writable resource. The lines above will cause the GDALConnector to store the typical set of ESRI Shapefile format files (countries.shp, `*.dbf`, `*.prj` and `*.shx`) into `D:/<dir>/`.
 
@@ -229,9 +228,9 @@ mygeom.coordinateSystem().name()
 myfeature = world.newFeature(mygeom)
 world.featureCount()
 178
-world.store()
+world.store("countries.shp", "ESRI Shapefile", "gdal")
 ```
-Depending on the capabilities of the format chosen with `connectTo()`, the last line `world.store()` will store the coverage as one or more datasets, as not all formats support storing mixed feature types (points, lines and polygons) in the same dataset.
+Depending on the capabilities of the output format chosen, the last line `world.store()` will store the coverage as one or more datasets, as not all formats support storing mixed feature types (points, lines and polygons) in the same dataset.
 Attributes can be set with the `setAttribute()` function, and accessed with the `attribute()` function. The Python way of accessing attributes (`myfeature["<attribute_name>"]`) is also supported.
 ```python
 # check the value of pop_est on myfeature (the second parameter of this function is the defaultValue)
@@ -314,8 +313,7 @@ raster.size().ysize
 raster.pix2value(ilwis.Pixel(600,700))
 12.201
 # store it in GeoTIFF format
-raster.setOutputConnection("aaraster", "GTiff", "gdal")
-raster.store()
+raster.store("aaraster", "GTiff", "gdal")
 ```
 #### Opening netCDF / HDF5 bands in the RasterCoverage
 For the "container" formats netCDF and HDF5, you must specify the layer name after the filename, separated with a slasl ('/') when opening the RasterCoverage
@@ -369,8 +367,7 @@ raster.geoReference().name()
 'ethnew'
 # note that this has only altered the georeference of the in-memory RasterCoverage object, not its source file on disk.
 # store the raster in GeoTIFF format, with the new projection
-raster.setOutputConnection("aaraster", "GTiff", "gdal")
-raster.store()
+raster.store("aaraster", "GTiff", "gdal")
 ```
 
 #### PixelIterator
@@ -473,8 +470,7 @@ georef2 = ilwis.GeoReference("code=georef:type=corners,csy=epsg:28992,envelope=8
 raster2 = ilwis.Engine.do("resample", raster, georef2, "nearestneighbour")
 # allowed values for the 3rd parameter are "nearestneighbour", "bilinear" and "bicubic"
 # store raster2 to disk
-raster2.setOutputConnection("PR_2003_warped", "GTiff", "gdal")
-raster2.store()
+raster2.store("PR_2003_warped", "GTiff", "gdal")
 ```
 
 #### Cross all bands of a RasterCoverage with a PointCoverage (example)
