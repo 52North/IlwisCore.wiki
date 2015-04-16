@@ -670,7 +670,7 @@ tr.add("Sea", "SE", "Area covered by the sea")
 tr.add("Sand", "SA", "Area covered by sand")
 
 # assign Range to new Domain
-themDom = ilwis.ItemDomain(tr)
+themdom = ilwis.ItemDomain(tr)
 
 # set a theme
 themdom.setTheme("Coast")
