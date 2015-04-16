@@ -748,7 +748,7 @@ color2 = ilwis.Color(ColorModel.cmRGBA, (255.0, 80.0, 60.0, 240.0))
 colRan = ilwis.ContinuousColorRange(color1, color2)
 
 colDom = ilwis.ColorDomain()
-colDom.setRange(col)
+colDom.setRange(colRan)
 
 color3 = ilwis.Color(ColorModel.cmRGBA, (230.0, 60.0, 50.0, 240.0))
 
