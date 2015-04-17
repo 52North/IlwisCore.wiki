@@ -657,13 +657,13 @@ nr.add("Darwin")
 namedIdDom = ilwis.ItemDomain(nr)
 
 # set a theme
-interdom.setTheme("Australian Cities")
+namedIdDom.setTheme("Australian Cities")
 
 # add an item
-interdom.add("Cairns")
+namedIdDom.addItem("Cairns")
 
 # remove an item
-interdom.remove("Darwin")
+namedIdDom.removeItem("Darwin")
 ```
 
 ##### Thematic Domains
