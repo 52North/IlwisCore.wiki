@@ -154,8 +154,8 @@ And the second way is:
 ```python
 world.addColumn("newCol", "value")
 ```
-where the first argument defines the name and the second the DataType/Domain of the new column. Note that the addColumn function is applied to the FeatureCoverage, thus not on the Table!
-For stand-alone tables (not attribute-tables), you can add the columns directly on the table:
+where the first argument defines the name and the second the DataType/Domain of the new column. Note that the addColumn function is applied to the `FeatureCoverage` object, thus not on the `Table` object!
+For stand-alone tables however (thus not attribute-tables!), the `addColumns` is used directly on the `Table` object:
 
 ```python
 table.addColumn(coldef)
