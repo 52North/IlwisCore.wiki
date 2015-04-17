@@ -271,7 +271,7 @@ myfeature.setGeometry(ilwis.Geometry("POINT(6 53)", world.coordinateSystem()))
 myfeature.geometry().toWKT()
 'POINT (6.0000000000000000 53.0000000000000000)'
 ```
-The attribute accessed (e.g. `pop_est`) must exist. These functions will not automatically add new attributes to the attribute table of the FeatureCoverage object. Use the `addColumn()` function on its attribute table for this:
+The attribute accessed (e.g. `pop_est`) must exist. These functions will not automatically add new attributes to the attribute table of the FeatureCoverage object. Use the `addColumn()` function on the feature coverage for this:
 ```python
 # attempt setting a value on a non-existing attribute
 myfeature["mynewvalues"] = 999
@@ -281,7 +281,7 @@ IndexError: No attribute 'mynewvalues' found
 # inspect number of columns
 len(world.attributeTable().columns())
 64
-world.attributeTable().addColumn("mynewvalues", "value")
+world.addColumn("mynewvalues", "value")
 # re-inspect number of columns
 len(world.attributeTable().columns())
 65
