@@ -154,14 +154,14 @@ And the second way is:
 ```python
 world.addColumn("newCol", "value")
 ```
-where the first argument defines the name and the second the DataType/Domain of the new column. Note that the addColumn function is applied to the `FeatureCoverage` object, thus not on the `Table` object!
-For stand-alone tables however (thus not attribute-tables!), the `addColumns` is used directly on the `Table` object:
+where the first argument defines the name and the second the DataType/Domain of the new column. Note that the addColumn function is applied to the `FeatureCoverage` object, thus not on the `Table`!
+For stand-alone tables however (thus not attribute-tables), the `addColumns` is applied directly on the `Table` object:
 
 ```python
 table.addColumn(coldef)
 table.addColumn("newCol", "value")
 ```
-This is not allowed for attribute tables; the table-schema can only be altered through the feature-coverage.
+This last is not allowed for attribute tables; for those, the table-schema can only be altered through the feature-coverage.
 
 
 The codes of the following internal standard Domains can already <sup>[a](#a_ref)</sup><sup>[b](#b_ref)</sup>be used for column definitions:
