@@ -143,18 +143,28 @@ record = table.record(4)
 
 This way you will get a Tuple of the whole data of a record.
 
-There are two ways of adding a new column to a table. One way looks like this:
+There are two ways of adding a new column to an attribute table. One way looks like this:
 
 ```python
-table.addColumn(coldef)
+world.addColumn(coldef)
 ```
 Here you just pass in a new [ColumnDefinition](#columndefinition).
 And the second way is:
 
 ```python
+world.addColumn("newCol", "value")
+```
+where the first argument defines the name and the second the DataType/Domain of the new column. Note that the addColumn function is applied to the FeatureCoverage, thus not on the Table!
+For stand-alone tables (not attribute-tables), you can add the columns directly on the table:
+
+```python
+table.addColumn(coldef)
 table.addColumn("newCol", "value")
 ```
-where the first argument defines the name and the second the DataType/Domain of the new column. The codes of the following internal standard Domains can already <sup>[a](#a_ref)</sup><sup>[b](#b_ref)</sup>be used for column definitions:
+This is not allowed for attribute tables; the table-schema can only be altered through the feature-coverage.
+
+
+The codes of the following internal standard Domains can already <sup>[a](#a_ref)</sup><sup>[b](#b_ref)</sup>be used for column definitions:
 
 CODE|DESCRIPTION
 ----|-----------
