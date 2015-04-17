@@ -636,10 +636,10 @@ interdom = ilwis.ItemDomain(interrange)
 interdom.setTheme("Mountain Vegetation Zones")
 
 # add an item
-interdom.add(("Tierra Helada", 12000.0, 15000.0, 1.0))
+interdom.addItem(("Tierra Helada", 12000.0, 15000.0, 1.0))
 
 # remove an item
-interdom.remove("Tierra Fria")
+interdom.removeItem("Tierra Fria")
 
 # get count (will be 3 in this case) 
 interdom.count()
@@ -682,10 +682,10 @@ themdom = ilwis.ItemDomain(tr)
 themdom.setTheme("Coast")
 
 # add an item (item to add needs to be a tuple)
-themdom.add(("Port", "PO", "Area covered by a port"))
+themdom.addItem(("Port", "PO", "Area covered by a port"))
 
 # remove an item
-themdom.remove("Sand")
+themdom.removeItem("Sand")
 ```
 
 #### Time Domains
