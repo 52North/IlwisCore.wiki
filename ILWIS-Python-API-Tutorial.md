@@ -7,7 +7,7 @@ The core/backend of the new ILWIS Objects is a general purpose GIS library writt
     1. IDLE (Python GUI) might be useful if you have no other **Python IDE** installed. IDLE is included in abovementioned installer, when choosing the default installation.
 
 1.  **ILWIS Objects Python extension**
-    1. Download the **ILWISObjects-beta2.0-forPython3.3-32bit.exe** from https://github.com/52North/IlwisCore/releases/tag/v1.0-beta2.2
+    1. Download the **ILWISObjects-beta2.2-forPython3.x-32bit.exe** from https://github.com/52North/IlwisCore/releases/tag/v1.0-beta2.2
     2. Follow the **ILWIS Objects install wizard**, you will be asked to select the Python 3.3 or 3.4 installation directory, to configure the extension. This folder is different than the folder where ILWIS Objects is installed.
 
 1. **ILWISObjects-HelloWorld.zip**   
