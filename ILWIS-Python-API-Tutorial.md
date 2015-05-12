@@ -29,7 +29,7 @@ for country in world:
   population_ranking[str(country["iso_a2"])]=int(country["pop_est"])
 print(sorted(population_ranking.items(), key=lambda x: x[1]))
 ```
-To run this script, please open it in IDLE (Python GUI), insert the path to the unzipped data folder into line 2 (in contrary to the sample code provided in `helloworld.py`, do not include the last slash `/` to the path) and hit F5 or `<Run><Run module>`.
+To run this script, please open it in IDLE (Python GUI), insert the path to the unzipped data folder into line 2 and hit F5 or `<Run><Run module>`.
 
 This script should print the sorted list of tuples representing each country in a rank ordered by its population like:
 
@@ -325,7 +325,7 @@ raster.pix2value(ilwis.Pixel(600,700))
 raster.store("aaraster", "GTiff", "gdal")
 ```
 #### Opening netCDF / HDF5 bands in the RasterCoverage
-For the "container" formats netCDF and HDF5, you must specify the layer name after the filename, separated with a slasl ('/') when opening the RasterCoverage
+For the "container" formats netCDF and HDF5, you must specify the layer name after the filename, separated with a slash ('/') when opening the RasterCoverage
 ```python
 raster = ilwis.RasterCoverage("INTER_OPER_R___TAVGD___L3__20100101T000000_20100102T000000_0003.nc/lat")
 raster.size().xsize
