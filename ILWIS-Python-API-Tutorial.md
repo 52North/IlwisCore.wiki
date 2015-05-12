@@ -2,8 +2,8 @@
 The core/backend of the new ILWIS Objects is a general purpose GIS library written in C++. Its modular architecture (supported by Qt) allows programmers to write native plugins (C++) to extend the libraries interoperability or processing functionality. Next to native plugins, ILWIS Objects also supports the well documented ILWIS-script, which allows ILWIS users to write processing scripts, instead of hardcoded plugin functionality. Finally the user can import the whole ILWIS functionality into Python, which allows him to write high level scripts for multi source geo processing in a standard scripting environment, possibly running on different platforms. This tutorial provides a brief introduction into the API ILWIS provides as a plugin in Python.
 
 #### Download & Installation
-1. **Python 3.3.5 (win32)**
-    1. Download the 32 bits Python installer from https://www.python.org/downloads/ and start the installer wizard.   
+1. **Python 3.x (win32)**
+    1. Download the latest 32 bits Python 3 installer from https://www.python.org/downloads/ and start the installer wizard.   
     1. IDLE (Python GUI) might be useful if you have no other **Python IDE** installed. IDLE is included in abovementioned installer, when choosing the default installation.
 
 1.  **ILWIS Objects Python extension**
