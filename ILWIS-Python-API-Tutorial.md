@@ -41,9 +41,10 @@ This script should print the sorted list of tuples representing each country in 
 In line 1 we import the ILWIS library (called ilwisobjects) and assign the alias ilwis to it.
 
 In line 2 we set the current working catalog to a directory in a local file system, indicated by a URL containing of the protocol prefix `file://` followed by a directory path `/D:/<working>/<directory>/` to the place, where the `countries.*` files are. For a local file system on Windows, the directory can also be specified as `D:\<working>\<directory>`.
-As soon as the working catalog is set, ilwis scans it for relevant geo-data files. ilwis internally relies on so called connectors (plugins) to detect catalog items as usable (geo-/meta-) data. Since the standard installation of ILWIS Objects comes with an ILWIS3- and a GDAL-connector, it will detect common vector and raster formats like `*.shp`, `*.kml` and `*.tif` as well as their ILWIS3 equivalents `*.mpa`, `*.mps`, `*.mpp` and `*.mpr`.
+As soon as the working catalog is set, ilwis scans it for relevant geo-data files, and probes for their metadata. The metadata is remembered in order to speed-up reading and processing later on.
+In order to recognize catalog items as usable geo-/meta- data, ilwis internally relies on so called connectors (plugins). Since the standard installation of ILWIS Objects comes with an ILWIS3- and a GDAL-connector, it will detect a large number of vector and raster formats, for example `*.shp`, `*.kml` and `*.tif` as well as their ILWIS3 equivalents `*.mpa`, `*.mps`, `*.mpp` and `*.mpr`.
 
-Now we can start analysing the vector map `countries.mpa` as in line 3 we create a FeatureCoverage from this file, which now manages all the geo-information about the features (countries).
+Now we can start analysing the vector file `countries.mpa` as in line 3 we loaded it into a FeatureCoverage object, which now manages all the geo-information about the features contained in the file (in this case countries).
 
 In line 5 our simple analysis uses the standard Python iterator interface (`__iter__()`) of FeatureCoverage to loop over each country in the world and stores (in line 6) the population attribute (`country["pop_est"]`)  as a native Python int object into the dictionary `population_ranking` using the str typed ISO abbreviation attribute (`country["iso_a2"])`) as key.
 
