@@ -18,6 +18,13 @@ The createFromFormat method accepts 3 parameters
 2. The type of output that should be generated. This string is connector dependend and can be found in the documentation of the connector. Ideally this would be connector independ but all libraries use different and often not compatible ways of identifying formats.
 3. Which connector can be used. as 2. is not necessarily unique, this parameter is necessary
 
+There is a convenience method that wraps these things together
+
+    raster->connectTo(QUrl("file:///d:/data/someraster.img"),"map","ilwis3", Ilwis::IlwisObject::cmOUTPUT);
+    raster->store();
+
+The connectTo is very similar to the traditional 'open' methods for files in some programming languages.
+
 Though reading also involves a connector it often is invisible
 
     IRasterCoverage myraster("file:///d:/data/someraster.img");
