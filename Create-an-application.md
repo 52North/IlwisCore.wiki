@@ -56,7 +56,10 @@ A typical implementation of createMetaData
 
 In line 1 a resource is created to describe the whole Application. An OperationResource is basically identical to a Resource but it has some extra interface methods to make it easier to enter the metadata for an Application. The resource can have two parameters. One mandatory, the url under which the application is known to the system, second an optional namespace. By default this is 'ilwis'.
 
-Line 2 describes the syntax of the application. Which parameters are expected and what is possible. It is a purley descriptive text and is not used to parse expressions.
+Line 2 describes the syntax of the application. Which parameters are expected and what is possible. It is not a purley descriptive text and there are certain rules it is has to follow. The text is used in the user interface to create a automatic form. Things like types and labels come from the rest of the metadata but information about the optionality, allowed input lists, default choices come from this text.
+* input lists are sets for strings seperared by '|'. There is always a mandatory default choice identified with the '!' character in front.
+* optional parameter (blocks) are identified with '[]' ( surrounding) brackets
+* a default value can be marker by a '=' character. e.g. distance=400
 
 Line 3 is a (short) description of what the application is supposed to do.
 
