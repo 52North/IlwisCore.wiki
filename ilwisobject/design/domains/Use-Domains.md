@@ -116,6 +116,8 @@ There are always either 3 or 4 elements(with resolution) in the definition of a 
 ### Color palette
 
 ## TextDomain
+A text domain is just a data type marker. The domain itself has no content as basically any thing that can be represented as a text is part of it. So there is no range. A text domain only has meaning in combination with the data source it is attached to. For example a column in a table might have a text domain. The reason a text domain exists is that it provides a common interface to interface with as everything other data source has a domain. There can be no additional information attached to the strings of the text domain. This also means that it is not usable in certain roles. E.g you cant make a raster with a text domain as it would be far too expensive to define  for each pixel a text value. You can do it with for example a NamedIdentifierDomain because it has as attached meaning the raw value (an integer) so the raster can defined efficiently.
+
 ## ColorDomain
 
 
