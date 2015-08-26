@@ -3,7 +3,7 @@ This class describes the metadata of an operation. The metadata is a mandatory p
 <table style="width:500px">
 <tr>
   <td>Url</td>
-  <td>OperationMetadata is an IlwisObject, so it needs an URL. A metadata object 'lives' in the container ilwis://operations. So for example the  resample operation has the URL : `ilwis://operations/resample`</td> 
+  <td>OperationMetadata is an IlwisObject, so it needs an URL. A metadata object 'lives' in the container ilwis://operations. So for example the  resample operation has the URL : ilwis://operations/resample</td> 
 </tr>
 <tr>
   <td>Description</td>
@@ -22,7 +22,7 @@ This class describes the metadata of an operation. The metadata is a mandatory p
   <td>A (potential variabel) number indicating how many output parameters there are. Ilwis can handle optional parameters</td> 
 </tr>
 <tr>
-  <td>`0..n` input parameters</td>
+  <td>0..n input parameters</td>
 <td>
 <table>
 <tr><td>
@@ -49,7 +49,7 @@ optional description of a parameter
 </table></td> 
 </tr>
 <tr>
-  <td>`0..n` output parameters</td>
+  <td>0..n output parameters</td>
 <td>
 <table>
 <tr><td>
