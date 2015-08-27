@@ -50,27 +50,89 @@ Here's an example how to create an NDVI caculation (`NDVI=(NIR-VIS)/(NIR+VIS)`) 
     difference->value = "substract"; // constant assignment
     ```
 
-    The `{ndviDividentNode, 2}` is implicit for `InputAssignment`which is a simple `typedef for `std::make_pair(ndviDividentNode, 2)`.
+    The `{ndviDividentNode, 2}` constructs an `InputAssignment` implicitely, which is a simple `typedef` for `std::make_pair(ndviDividentNode, 2)`.
 
-    Do the same to calculate NDVI divident and the actual ratio:
+    Do the same to calculate NDVI divisor and the actual ratio:
 
     ```
+    // ndvi divisor
     WorkflowNodeProperties divisorProperties;
     divisorProperties.id = binaryOperationId;
     WorkflowNode ndviDivisorNode = ndviWorkflow->addOperation(divisorProperties);
     SPAssignedInputData sum = ndviWorkflow->assignInputData({ndviDivisorNode , 2});
     sum->value = "add"; // constant assignment
 
+    // ndvi ratio
     WorkflowNodeProperties ratioProperties;
     ratioProperties.id = binaryOperationId;
     WorkflowNode ndviRatioNode = ndviWorkflow->addOperation(ratioProperties);
     SPAssignedInputData ratio = ndviWorkflow->assignInputData({ndviRatioNode, 2});
     ratio->value = "divide"; // constant assignment
     ```
-3. Now we want to link the operations to get a workflow calculation
+3. Now we want to link the operations to get a workflow calculation. We need to 1) create the edge and 2) define which output index maps to what input index.
 
+    ```
+    WorkflowEdgeProperties divisorRatioEdgeProperties;
+    divisorRatioEdgeProperties.outputIndexLastOperation = 0;
+    divisorRatioEdgeProperties.inputIndexNextOperation = 0;
+    ndviWorkflow->addOperationFlow(ndviDividentNode, ndviRatioNode, divisorRatioEdgeProperties);
 
-... without input data -> an operation template
-... with some input data -> pre-defining inputs
-... created metadata
-... run workflow
+    WorkflowEdgeProperties dividentRatioEdgeProperties;
+    dividentRatioEdgeProperties.outputIndexLastOperation = 0;
+    dividentRatioEdgeProperties.inputIndexNextOperation = 1;
+    ndviWorkflow->addOperationFlow(ndviDivisorNode , ndviRatioNode, dividentRatioEdgeProperties);
+    ```
+4. We declare expected input data for the divident via
+
+    ```
+    SPAssignedInputData nirInput = ndviWorkflow->assignInputData({ndviDividentNode, 0});
+    SPAssignedInputData visInput = ndviWorkflow->assignInputData({ndviDividentNode, 1});
+    ```
+
+    As divisor and divident operations share the same inputs, we can declare this by
+    ```
+    ndviWorkflow->assignInputData({ndviDivisorNode , 0}, nirInput);
+    ndviWorkflow->assignInputData({ndviDivisorNode , 1}, visInput);
+    ``` 
+5. Set readable syntax names
+    ```
+    nirInput->inputName = "NIR";
+    visInput->inputName = "VIS";
+    ```
+6. Create the metadata (registers itself to be known by the `mastercatalog`)
+
+    ```
+    ndviWorkflow->createMetadata();
+    qDebug() << ndviWorkflow->source()["syntax"]; // ndvi(NIR,VIS)
+    ```
+7. Execute by passing in both raster bands, near infrared (NIR) and visual red (VIS):
+
+    ```
+    IRasterCoverage vis;
+    IRasterCoverage nir;
+    vis.prepare(makeInputPath("b2.tif"));
+    nir.prepare(makeInputPath("b3.tif"));
+
+    QString ndvi = QString("ndvi_out=ndvi(%1,%2)").arg(vis->name()).arg(nir.name());
+
+    ExecutionContext ctx;
+    SymbolTable symbolTable;
+    bool ok = commandhandler()->execute(executeString, &ctx, symbolTable);
+    if ( !ok) {
+        qDebug() << "workflow execution failed.";
+    }
+    ```
+8. Get the result from the `SymbolTable`
+
+    ```
+    Symbol actual = symbolTable.getSymbol("ndvi_out");
+
+    // alternatively get it from mastercatalog
+    IRasterCoverage raster("ilwis://internalcatalog/ndvi_out");
+    QString outFile = QDir::homePath() + "/ndvi_out.tiff"; // in user's home
+    qDebug() << "write ndvi result to " << outFile;
+    raster->connectTo(outFile, "GTiff","gdal",Ilwis::IlwisObject::cmOUTPUT);
+    raster->createTime(Ilwis::Time::now());
+    raster->store();
+    ```
+
