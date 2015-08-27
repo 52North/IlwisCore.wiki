@@ -95,6 +95,7 @@ Here's an example how to create an NDVI caculation (`NDVI=(NIR-VIS)/(NIR+VIS)`) 
     ndviWorkflow->assignInputData({ndviDivisorNode , 1}, visInput);
     ``` 
 5. Set readable syntax names
+
     ```
     nirInput->inputName = "NIR";
     visInput->inputName = "VIS";
@@ -135,4 +136,7 @@ Here's an example how to create an NDVI caculation (`NDVI=(NIR-VIS)/(NIR+VIS)`) 
     raster->createTime(Ilwis::Time::now());
     raster->store();
     ```
+
+## Implementation Details
+
 
