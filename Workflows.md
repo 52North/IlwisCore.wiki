@@ -25,7 +25,9 @@ Assigned inputs can take values from the beginning. If this is the case for an i
 
 ## Example
 
-Here's an example how to create an NDVI caculation (`NDVI=(NIR-VIS)/(NIR+VIS)`) as an Ilwis Workflow:
+Here's an example how to create an NDVI caculation (`NDVI=(NIR-VIS)/(NIR+VIS)`) as an Ilwis Workflow. The intended workflow can be depicted as follows:
+
+[[workflow_diagram.png]]
 
 1. Create `Workflow` instance and set its operation's metadata (`longname`, `keywords`) 
 
@@ -138,5 +140,7 @@ Here's an example how to create an NDVI caculation (`NDVI=(NIR-VIS)/(NIR+VIS)`) 
     ```
 
 ## Implementation Details
+[[workflow_class_diagram.png]]
 
-
+* `Workflow`: Provides a means to compose operations and/or workflows. Creates formal metadata description and registration of these at the `mastercatalog`.
+* `WorkflowOperationImplementation`: Implementation of the Ilwis operation interface to execute a workflow instance. It recursively follows the execution branch(es) starting from each output node until a root node and executes it node by node. Then doing the same for the next output node. Already executed branches are skipped.
