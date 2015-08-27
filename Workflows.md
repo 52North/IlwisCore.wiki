@@ -1,4 +1,3 @@
-# Workflows
 A workflow composes existing operations and integrates into Ilwis transparently as normal operation. That is, a workflow instance can be used as a normal operation and can also be combined within other workflows. A Workflow can be created as a re-usable processing template or just can be run on pre-defined data to produce certain output.
 
 ## More Details
@@ -6,9 +5,9 @@ There are two kind of operations:
 a) `SingleOperation` and
 b) `WorkflowOperation`.
 
-Ilwis ships lots of pre-defined operations, for example resampling, binarymath, etc. Each operation has its own implementation. There is a straight interface so that further operations can be added easily. However, when complex operations and modelling comes into play almost always particular operations may be missing.
+Ilwis ships lots of pre-defined operations. Each operation has its own implementation, for example [[resample|https://github.com/52North/IlwisCore/blob/master/baseoperations/geometry/resampleraster.cpp]], [[binarymathraster|https://github.com/52North/IlwisCore/blob/master/baseoperations/math/binarymathraster.cpp]], etc. (there are further operations in other modules, e.g. the [[rasteroperation|https://github.com/52North/IlwisCore/tree/master/rasteroperations]]s module. In short, there is a straight interface so that further operations can be added easily. However, when complex operations and modelling comes into play almost always particular operations may be missing.
 
-Besides implementing custom operations, the Workflow concept gives all needed flexibility to solve any complex spatial-temporal problem by composing existing operations and workflows. The Ilwis UI provides capabilities to create and edit workflows visually.
+Besides implementing custom operations, Ilwis shares the workflow concept which gives all needed flexibility to solve any complex spatial-temporal problem by composing existing operations and workflows. The Ilwis UI provides capabilities to create and edit workflows visually.
 
 ## Workflow API
 A `Workflow` implements the [[OperationMetadata interface|OperationMetadata]], so it integrates into Ilwis transparently. It is responsible to create the formal operation description and registering itself in the `mastercatalog`. The `commandhandler` then sees and can treat a workflow instance just as a normal operation, like for example the predefined `resample` operation. From the workflow's metadata the `WorkflowOperationImplementation` executes the workflow via the `commandhandler`.
