@@ -24,9 +24,11 @@ Assigned inputs can take values from the beginning. If this is the case for an i
 
 ## Example
 
-Here's an example how to create an NDVI caculation (`NDVI=(NIR-VIS)/(NIR+VIS)`) as an Ilwis Workflow. The intended workflow can be depicted as follows:
+Here's an `c++` code example how to create an NDVI caculation (`NDVI=(NIR-VIS)/(NIR+VIS)`) as an Ilwis Workflow. The intended workflow can be depicted as follows:
 
 [[workflow_diagram.png]]
+
+Step-by-step instruction:
 
 1. Create `Workflow` instance and set its operation's metadata (`longname`, `keywords`) 
 
