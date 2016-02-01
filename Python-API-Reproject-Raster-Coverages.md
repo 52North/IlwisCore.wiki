@@ -15,8 +15,7 @@ rc = RasterCoverage("n000302.mpr")
 # call the reproject method
 rcReproj = rc.reprojectRaster("newraster", 2050, "bilinear")
 # set connection for output and store it
-rcReproj.setOutputConnection(workingDir+rasterDir+"/aa_testreproj", "GTiff", "gdal")
-rcReproj.store()
+rcReproj.store(workingDir+rasterDir+"/aa_testreproj", "GTiff", "gdal")
 ```
 
 ### Step by Step
