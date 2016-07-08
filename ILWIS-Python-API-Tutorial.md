@@ -2,13 +2,16 @@
 The core/backend of the new ILWIS Objects is a general purpose GIS library written in C++. Its modular architecture (supported by Qt) allows programmers to write native plugins (C++) to extend the libraries interoperability or processing functionality. Next to native plugins, ILWIS Objects also supports the well documented ILWIS-script, which allows ILWIS users to write processing scripts, instead of hardcoded plugin functionality. Finally the user can import the whole ILWIS functionality into Python, which allows him to write high level scripts for multi source geo processing in a standard scripting environment, possibly running on different platforms. This tutorial provides a brief introduction into the API ILWIS provides as a plugin in Python.
 
 #### Download & Installation
-1. **Python 3.x (win32)**
-    1. Download the latest 32 bits Python 3 installer from https://www.python.org/downloads/ and start the installer wizard.   
-    1. IDLE (Python GUI) might be useful if you have no other **Python IDE** installed. IDLE is included in abovementioned installer, when choosing the default installation.
 
-1.  **ILWIS Objects Python extension**
-    1. Download the **ILWISObjects-beta3.0-forPython3.x-32bit.exe** from https://github.com/52North/IlwisCore/releases/tag/v1.0-beta3.0
-    2. Follow the **ILWIS Objects install wizard**, you will be asked to select the Python 3.3, 3.4 or 3.5 installation directory, to configure the extension. This folder is different than the folder where ILWIS Objects is installed.
+The ILWIS Objects Python extension is only available for the **32 bits** versions of **Python 3.3, 3.4 and 3.5** on Microsoft Windows. We cannot support **64 bits** Python 3.x yet, nor Linux or Mac, or **Python 2.x**.
+
+1. **Python 3.x (win32)**
+    1. Download the latest **32 bits Python 3** installer from https://www.python.org/downloads/ and start the installer wizard.   
+    2. IDLE (Python GUI) might be useful if you have no other **Python IDE** installed. IDLE is included in abovementioned installer, when choosing the default installation.
+
+2.  **ILWIS Objects Python extension**
+    1. Download **ILWISObjects-beta3.0-forPython3.x-32bit.exe** that corresponds to your Python version from https://github.com/52North/IlwisCore/releases/tag/v1.0-beta3.0
+    2. Follow the **ILWIS Objects install wizard**, you will be asked to select the Python 3.3, 3.4 or 3.5 installation directory of a **32 bits** Python installation, to configure the extension. Note that this folder (usually `C:\Python3x`) is different than the folder where ILWIS Objects is installed (usually `C:\Program Files (x86)\n52\ILWISObjects`).
 
 1. **ILWISObjects-HelloWorld.zip**   
 Download from https://github.com/52North/IlwisCore/releases/tag/v1.0-beta3.0
@@ -38,7 +41,7 @@ This script should print the sorted list of tuples representing each country in 
 ```
 
 #### Explaining the Code
-In line 1 we import the ILWIS library (called ilwisobjects) and assign the alias ilwis to it.
+In line 1 we import the ILWIS library (called ilwis).
 
 In line 2 we set the current working catalog to a directory in a local file system, indicated by a URL containing of the protocol prefix `file://` followed by a directory path `/D:/<working>/<directory>/` to the place, where the `countries.*` files are. For a local file system on Windows, the directory can also be specified as `D:\<working>\<directory>`.
 As soon as the working catalog is set, ilwis scans it for relevant geo-data files, and probes for their metadata. The metadata is remembered in order to speed-up reading and processing later on.
@@ -52,16 +55,17 @@ Line 7 is a very pythonic way of sorting the dictionary `population_ranking` by 
 
 
 ### IlwisObject
-Most IlwisObjects allow to load data from files or other external sources but by default, ILWIS will also create a set of internal objects to be used on the fly. Also you can create a new IlwisObject like a FeatureCoverage just by calling its constructor and giving a new name:  
+Most IlwisObjects allow to load data from files or other external sources but by default, ILWIS will also create a set of internal objects to be used on the fly. Also you can create a new IlwisObject like an empty FeatureCoverage just by calling its constructor and giving a new name:
 ```python
-fc = ilwis.FeatureCoverage("newFC")
+fc = ilwis.FeatureCoverage()
+fc.name("newFC")
 ```  
 You can later ask each IlwisObject about it’s name:  
 ```pyhton
 fc.name()
 'newFC'
 ```
-or change it even:
+or change it to a different one:
 ```python
 fc.name("newName")
 ```  
@@ -69,29 +73,31 @@ fc.name("newName")
 fc.name()
 'newName'
 ```
-This new FeatureCoverage will stay an internal object until the input connector is set to an external resource by calling `python .open` specifying the type of data (`"vectormap"`) and the connector to use (`"ilwis3"`):  
+This new FeatureCoverage can be edited by adding/changing features and attributes. Unless it is stored to disk, it will stay an internal (temporary) object until it is no longer required / runs out-of-scope. You can check if the object was stored:  
 ```python
 fc.isInternal()
-```
-```python
 True
 ```
-```python
-fc.open("file:///D:/<dir>/countries.mpa", "vectormap", "ilwis3")
-fc.isInternal()
-```
-```python
-False
-```  
-If you intend to store an IlwisObject to an external resource you can setup the output connector in a similar way to prepare the .store(...) call:  
+To store an IlwisObject to an external resource, use the .store(...) function:
 ```python
 fc.store("file:///D:/<dir>/countries.shp", "ESRI Shapefile", "gdal")
-```  
-Depending on the connectors implementation the given URL can either point to a directory, a file or whatever writable resource. The lines above will cause the GDALConnector to store the typical set of ESRI Shapefile format files (countries.shp, `*.dbf`, `*.prj` and `*.shx`) into `D:/<dir>/`.
+```
+Depending on the connector's implementation the given URL can either point to a directory, a file or whatever writable resource. The lines above will cause the GDAL connector plugin to store the typical set of ESRI Shapefile format files (countries.shp, `*.dbf`, `*.prj` and `*.shx`) into `D:/<dir>/`.
+To store the same object to the ilwis3 format (ILWIS polygon .mpa files):
+```python
+fc.store("file:///D:/<dir>/countries", "vectormap", "ilwis3")
+```
+Since version Beta 3.0 of the Python extension, it is possible to simplify the store():
+```python
+fc.store("file:///D:/<dir>/countries.shp", "ESRI Shapefile") # will store using gdal
+fc.store("file:///D:/<dir>/countries", "vectormap") # will store in ilwis3 format (because the configured ilwis3 connector recognizes "vectormap" as a valid format)
+fc.store("file:///D:/<dir>/countries") # will use ilwis3 (our default) and automatically determine the format to store
+```
+
 
 ### Coverage
 #### AttributeTable
-Already loaded FeatureCoverages and RasterCoverages allow to access its AttributeTables as separate IlwisObjects like this:
+FeatureCoverages and RasterCoverages allow access to their corresponding AttributeTables as separate IlwisObjects like this:
 ```python
 table = world.attributeTable()
 ```
@@ -114,7 +120,7 @@ Furthermore it is possible to request the structure of the Table, like this:
 ```python
 recCount = table.recordCount()
 colCount = table.columnCount()
-columns = table.columns()  # ('column1','column2',...
+columns = table.columns()  # ('column1','column2',...)
 ```
 
 Where `.recordCount()` returns the number of records (rows) and .columnCount() the number of columns in the Table. In the last line, `.columns()` will return a tuple of column names (`str`). Instead of column names you can always also use its column index (unsigned integer).
@@ -123,7 +129,7 @@ Where `.recordCount()` returns the number of records (rows) and .columnCount() t
 <tbody>
 <tr class="odd">
 <td align="left">!</td>
-<td align="left">Meta data that is not stored in the data header (depends on format), might not be correct if the actual binary data was not yet (fully) loaded, so methods like recordCount(), featureCount() or envelope() may contain wrong data, until ILWIS is forced to load the binary data, by accessing the first record, feature or pixel.</td>
+<td align="left">Metadata that is not stored in the data header (depending on the format), might not be correct if the actual binary data was not yet (fully) loaded, so methods like recordCount(), featureCount() or envelope() may contain wrong data, until ILWIS is forced to load the binary data, by accessing the first record, feature or pixel.</td>
 </tr>
 </tbody>
 </table>
@@ -154,17 +160,25 @@ And the second way is:
 ```python
 world.addColumn("newCol", "value")
 ```
-where the first argument defines the name and the second the DataType/Domain of the new column. Note that the addColumn function is applied to the `FeatureCoverage` object, thus not on the `Table`!
+where the first argument defines the name and the second the DataType/Domain of the new column. Note that the addColumn function is applied to the `FeatureCoverage` object, thus not on the `Table`! This is to make explicit that the schema is to be altered at the `FeatureCoverage`.
 For stand-alone tables however (thus not attribute-tables), the `addColumns` is applied directly on the `Table` object:
 
 ```python
 table.addColumn(coldef)
 table.addColumn("newCol", "value")
 ```
-This last is not allowed for attribute tables; for those, the table-schema can only be altered through the feature-coverage.
+As mentioned, these `addColumn()` calls are not allowed on tables that are attribute-tables; for those, the table-schema can only be altered through the feature-coverage.
 
+<table>
+<tbody>
+<tr class="odd">
+<td align="left">!</td>
+<td align="left">Trying to add columns to a table that is retrieved from a `FeatureCoverage` with `.attributeTable()` will provoke an error.</td>
+</tr>
+</tbody>
+</table>
 
-The codes of the following internal standard Domains can already <sup>[a](#a_ref)</sup><sup>[b](#b_ref)</sup>be used for column definitions:
+The codes of the following internal standard Domains can already be used for column definitions:
 
 CODE|DESCRIPTION
 ----|-----------
@@ -177,15 +191,6 @@ percentage|0.00% to 100.00% (step size 0.01)
 distance|0.00 to 1000000000.00 (step size 0.01)
 NDVI|-1.00 to 1.00 (step size 0.01)
 time| ISO 8601 compatible times
-
-<table>
-<tbody>
-<tr class="odd">
-<td align="left">!</td>
-<td align="left">Trying to add columns to a table that is retrieved from a `FeatureCoverage with `.attributeTable()` will provoke an error.</td>
-</tr>
-</tbody>
-</table>
 
 #### CoordinateSystem
 
@@ -513,7 +518,7 @@ The code below defines a function that allow to create an empty raster with 1 ba
 
 ```python
 # importing relevant modules
-import ilwisobjects as ilwis
+import ilwis
 import math
 
 def createEmptyRaster(ULc, LRc, pixel_size, srs):
