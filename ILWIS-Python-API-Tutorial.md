@@ -218,7 +218,7 @@ cs2.toProj4()
 ```
 They also have several function for Envelopes. For example you can get and set the envelope of the coordinate system or even transform an envelope to another coordinate system.
 ```python
-#set the envlope of cs2 to the same as the envlope of cs1
+#set the envelope of cs2 to the same as the envelope of cs1
 cs2.setEnvelope(cs1.envelope())
 
 #transform the envelope of cs3 to be in the cs2 system
